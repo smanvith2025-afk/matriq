@@ -1,0 +1,449 @@
+{
+  "generated_utc": "2026-12-07T09:50:51.486589+00:00",
+  "bibliographic": {
+    "title": "Creep reference data of single-crystal Ni-based superalloy CMSX-6",
+    "journal": "Data in Brief",
+    "year": 2026,
+    "doi": "10.1016/j.dib.2025.112436",
+    "zenodo_doi": "10.5281/zenodo.13937986",
+    "pmcid": "PMC12856624",
+    "authors": [
+      {
+        "surname": "\u00c1vila Calder\u00f3n",
+        "given_names": "Luis"
+      },
+      {
+        "surname": "Schriever",
+        "given_names": "Sina"
+      },
+      {
+        "surname": "Han",
+        "given_names": "Ying"
+      },
+      {
+        "surname": "Olbricht",
+        "given_names": "J\u00fcrgen"
+      },
+      {
+        "surname": "Portella",
+        "given_names": "Pedro Dolabella"
+      },
+      {
+        "surname": "Skrotzki",
+        "given_names": "Birgit"
+      }
+    ],
+    "standard": "DIN EN ISO 204:2019-04 (ISO 17025 accredited BAM laboratory)"
+  },
+  "manifest_entry": {
+    "dataset": "BAM CMSX-6 Creep Reference Data (PMC12856624)",
+    "doi": "10.1016/j.dib.2025.112436",
+    "zenodo_doi": "10.5281/zenodo.13937986",
+    "local_path": "cmsx6_bam/pmc12856624.xml",
+    "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12856624&retmode=xml",
+    "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+    "retrieved_utc": "2026-12-07T09:50:50.666286+00:00",
+    "size_bytes": 67515,
+    "sha256": "f5bfebcd735afa1190c4ea7bfa7aa1c5cc4bd55868379eff6d14116be11fa398",
+    "md5": "bbe4417ff15cc4f3bc717e2f4e4f1f3d"
+  },
+  "actual_composition_wt_pct": {
+    "Al": 4.82,
+    "B": 0.0,
+    "C": 0.002,
+    "Co": 5.0,
+    "Cr": 9.8,
+    "Hf": 0.05,
+    "Ir": 0.0,
+    "Mo": 3.0,
+    "Nb": 0.0,
+    "Ni": 70.638,
+    "Re": 0.0,
+    "Ru": 0.0,
+    "Si": 0.0,
+    "Ta": 2.0,
+    "Ti": 4.69,
+    "W": 0.0,
+    "Y": 0.0,
+    "Zr": 0.0
+  },
+  "zero_training_overlap_checks": {
+    "headline_creep.csv": {
+      "rows_checked": 377,
+      "name_hits_cmsx6": 0,
+      "within_0p15_wt_tolerance_count": 0,
+      "min_max_element_diff_wt_pct": 4.0,
+      "closest_alloy_name": "Liu2020_Row_3",
+      "closest_alloy_id": 2,
+      "zero_overlap_confirmed": true
+    },
+    "merged_creep.csv": {
+      "rows_checked": 414,
+      "name_hits_cmsx6": 0,
+      "within_0p15_wt_tolerance_count": 0,
+      "min_max_element_diff_wt_pct": 4.0,
+      "closest_alloy_name": "Liu2020_Row_3",
+      "closest_alloy_id": 2,
+      "zero_overlap_confirmed": true
+    }
+  },
+  "dataset_summary": {
+    "total_tests": 12,
+    "ruptured_tests": 9,
+    "right_censored_tests": 3,
+    "temperature_C": 980.0,
+    "stress_levels_MPa": [
+      140.0,
+      170.0,
+      200.0,
+      230.0
+    ],
+    "empirical_n_170_230": 6.203592572155569
+  },
+  "ood_status": {
+    "threshold_p95": 4.059368516947863,
+    "per_stress_knn3": [
+      {
+        "stress_MPa": 140.0,
+        "knn3_distance": 3.7628370323704226,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 140.0,
+        "knn3_distance": 3.7628370323704226,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 140.0,
+        "knn3_distance": 3.7628370323704226,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 170.0,
+        "knn3_distance": 3.75854852518437,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 170.0,
+        "knn3_distance": 3.75854852518437,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 170.0,
+        "knn3_distance": 3.75854852518437,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 200.0,
+        "knn3_distance": 3.759646427965949,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 200.0,
+        "knn3_distance": 3.759646427965949,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 200.0,
+        "knn3_distance": 3.759646427965949,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 230.0,
+        "knn3_distance": 3.766123270317444,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 230.0,
+        "knn3_distance": 3.766123270317444,
+        "is_ood": false
+      },
+      {
+        "stress_MPa": 230.0,
+        "knn3_distance": 3.766123270317444,
+        "is_ood": false
+      }
+    ],
+    "any_ood_flagged": false,
+    "all_ood_flagged": false,
+    "mean_knn3_distance": 3.761788813959546
+  },
+  "trace_w_0p05_max_log10_shift_fixed": 0.0,
+  "models": {
+    "xgb_unconstrained": {
+      "n_ruptured_evaluated": 9,
+      "n_right_censored_evaluated": 3,
+      "ruptured_metrics": {
+        "r2": -0.23765389979776175,
+        "rmse": 0.3707456119596165,
+        "mae": 0.29765660422595375,
+        "within_2x": 0.6666666666666666,
+        "within_3x": 0.6666666666666666,
+        "mean_signed_bias_log10": -0.254060726175932,
+        "median_ratio_pred_over_true": 0.5846644112281094
+      },
+      "implied_n_170_230": 1.177818524427276,
+      "conformal_coverage": {
+        "half_width_80_log10": 0.3816876846300983,
+        "half_width_90_log10": 0.5668176226375579,
+        "ruptured_80pct_covered": 6,
+        "ruptured_80pct_rate": 0.6666666666666666,
+        "ruptured_90pct_covered": 6,
+        "ruptured_90pct_rate": 0.6666666666666666
+      },
+      "right_censored_140MPa": {
+        "stress_MPa": 140.0,
+        "alpha_deg": 3.9,
+        "censoring_min_h": 1000.0,
+        "pred_h": 200.8534698486328,
+        "conformal_90_window_h": [
+          54.45800018310547,
+          740.7933959960938
+        ],
+        "satisfies_point_gt_1000h": false,
+        "satisfies_90pct_hi_gt_1000h": false
+      },
+      "by_stress_level": [
+        {
+          "stress_MPa": 140.0,
+          "n_tests": 3,
+          "is_right_censored": true,
+          "true_mean_h": null,
+          "true_range_h": null,
+          "pred_h": 200.8534698486328,
+          "ood_knn3_distance": 3.7628370323704226,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            54.45800358199746,
+            740.7931561334689
+          ]
+        },
+        {
+          "stress_MPa": 170.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 489.0,
+          "true_range_h": [
+            484.0,
+            492.0
+          ],
+          "pred_h": 124.5130386352539,
+          "ood_knn3_distance": 3.75854852518437,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            33.75959354406045,
+            459.23232961766104
+          ]
+        },
+        {
+          "stress_MPa": 200.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 170.33333333333334,
+          "true_range_h": [
+            161.0,
+            180.0
+          ],
+          "pred_h": 99.39295196533203,
+          "ood_knn3_distance": 3.759646427965949,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            26.94870911731076,
+            366.5837520223541
+          ]
+        },
+        {
+          "stress_MPa": 230.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 75.2,
+          "true_range_h": [
+            72.4,
+            78.7
+          ],
+          "pred_h": 87.36758422851562,
+          "ood_knn3_distance": 3.766123270317444,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            23.688235102199577,
+            322.23146811042915
+          ]
+        }
+      ]
+    },
+    "xgb_fixed_all_rules": {
+      "n_ruptured_evaluated": 9,
+      "n_right_censored_evaluated": 3,
+      "ruptured_metrics": {
+        "r2": -1.5214043376359951,
+        "rmse": 0.5291729792615908,
+        "mae": 0.4652380355300783,
+        "within_2x": 0.3333333333333333,
+        "within_3x": 0.4444444444444444,
+        "mean_signed_bias_log10": -0.4652380355300783,
+        "median_ratio_pred_over_true": 0.3328367411166572
+      },
+      "implied_n_170_230": 1.5259803892796715,
+      "conformal_coverage": {
+        "half_width_80_log10": 0.37262097801737903,
+        "half_width_90_log10": 0.5491200345915421,
+        "ruptured_80pct_covered": 3,
+        "ruptured_80pct_rate": 0.3333333333333333,
+        "ruptured_90pct_covered": 6,
+        "ruptured_90pct_rate": 0.6666666666666666
+      },
+      "right_censored_140MPa": {
+        "stress_MPa": 140.0,
+        "alpha_deg": 3.9,
+        "censoring_min_h": 1000.0,
+        "pred_h": 162.9702606201172,
+        "conformal_90_window_h": [
+          46.02442932128906,
+          577.0697631835938
+        ],
+        "satisfies_point_gt_1000h": false,
+        "satisfies_90pct_hi_gt_1000h": false
+      },
+      "by_stress_level": [
+        {
+          "stress_MPa": 140.0,
+          "n_tests": 3,
+          "is_right_censored": true,
+          "true_mean_h": null,
+          "true_range_h": null,
+          "pred_h": 162.9702606201172,
+          "ood_knn3_distance": 3.7628370323704226,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            46.024420132071576,
+            577.0698635718688
+          ]
+        },
+        {
+          "stress_MPa": 170.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 489.0,
+          "true_range_h": [
+            484.0,
+            492.0
+          ],
+          "pred_h": 83.64152526855469,
+          "ood_knn3_distance": 3.75854852518437,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            23.621197418469674,
+            296.17062273820625
+          ]
+        },
+        {
+          "stress_MPa": 200.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 170.33333333333334,
+          "true_range_h": [
+            161.0,
+            180.0
+          ],
+          "pred_h": 56.582244873046875,
+          "ood_knn3_distance": 3.759646427965949,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            15.97938789656327,
+            200.35501081752983
+          ]
+        },
+        {
+          "stress_MPa": 230.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 75.2,
+          "true_range_h": [
+            72.4,
+            78.7
+          ],
+          "pred_h": 53.123504638671875,
+          "ood_knn3_distance": 3.766123270317444,
+          "is_ood": false,
+          "conformal_90_window_h": [
+            15.002605304028565,
+            188.10777780957736
+          ]
+        }
+      ]
+    },
+    "LarsonMiller_Comp": {
+      "n_ruptured_evaluated": 9,
+      "n_right_censored_evaluated": 3,
+      "ruptured_metrics": {
+        "r2": -1.0756178661619304,
+        "rmse": 0.4801203481853997,
+        "mae": 0.4697433052208114,
+        "within_2x": 0.0,
+        "within_3x": 0.6666666666666666,
+        "mean_signed_bias_log10": -0.4697433052208114,
+        "median_ratio_pred_over_true": 0.35760186420459067
+      },
+      "implied_n_170_230": 4.386014480761227,
+      "conformal_coverage": null,
+      "right_censored_140MPa": {
+        "stress_MPa": 140.0,
+        "alpha_deg": 3.9,
+        "censoring_min_h": 1000.0,
+        "pred_h": 276.96160659472804,
+        "satisfies_point_gt_1000h": false
+      },
+      "by_stress_level": [
+        {
+          "stress_MPa": 140.0,
+          "n_tests": 3,
+          "is_right_censored": true,
+          "true_mean_h": null,
+          "true_range_h": null,
+          "pred_h": 276.96160659472804,
+          "ood_knn3_distance": 3.7628370323704226,
+          "is_ood": false
+        },
+        {
+          "stress_MPa": 170.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 489.0,
+          "true_range_h": [
+            484.0,
+            492.0
+          ],
+          "pred_h": 122.88770108598631,
+          "ood_knn3_distance": 3.75854852518437,
+          "is_ood": false
+        },
+        {
+          "stress_MPa": 200.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 170.33333333333334,
+          "true_range_h": [
+            161.0,
+            180.0
+          ],
+          "pred_h": 60.792316914780436,
+          "ood_knn3_distance": 3.759646427965949,
+          "is_ood": false
+        },
+        {
+          "stress_MPa": 230.0,
+          "n_tests": 3,
+          "is_right_censored": false,
+          "true_mean_h": 75.2,
+          "true_range_h": [
+            72.4,
+            78.7
+          ],
+          "pred_h": 32.62240029911712,
+          "ood_knn3_distance": 3.766123270317444,
+          "is_ood": false
+        }
+      ]
+    }
+  }
+}

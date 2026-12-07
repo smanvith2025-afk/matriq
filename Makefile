@@ -1,6 +1,6 @@
 PYTHON := .venv\Scripts\python.exe
 
-.PHONY: acquire parse merge audit phase0 phase1 phase2 phase3 phase4 test all
+.PHONY: acquire parse merge audit phase0 phase1 phase2 phase3 phase4 phase5 test all
 
 acquire:
 	$(PYTHON) -m matriq.data.acquire
@@ -40,8 +40,12 @@ phase4:
 	$(PYTHON) -m matriq.api.export_static
 	npm --prefix app run build
 
+phase5:
+	$(PYTHON) -m matriq.validation.cmsx6
+	$(PYTHON) -m matriq.reporting.build_docs
+
 test:
 	$(PYTHON) -m pytest -v
 
-# Full reproduction pipeline (expanded in Phase 5)
-all: phase0 phase1 phase2 phase3 phase4 test
+# Full reproduction pipeline (Phases 0-5 + test suite)
+all: phase0 phase1 phase2 phase3 phase4 phase5 test

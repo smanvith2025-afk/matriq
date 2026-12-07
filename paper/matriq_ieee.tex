@@ -1,0 +1,153 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{amsmath,amssymb,graphicx,booktabs,hyperref}
+\title{MATRIQ: Metallurgy-Audited Machine Learning and a Reduced-Order Virtual Creep-Test Lab for Nickel Single-Crystal Superalloys}
+\author{\IEEEauthorblockN{MATRIQ Research Project}
+\IEEEauthorblockA{Reproducible Materials Informatics Benchmark \& Digital Twin (v1.0)}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Machine learning (ML) models for creep rupture life of nickel-based single-crystal (SX) superalloys frequently report inflated accuracy under random train--test splits and learn non-physical compositional trends due to alloying-generation confounding. Using a deduplicated public corpus of 377 tests across 139 distinct SX alloys (Liu et al.\ 2020; Taylor \& Conduit 2023), we show that 5-fold $\times$ 10-repeat random splitting leaks 84.2\% of test rows across splits and inflates XGBoost $R^2$ from 0.647 (alloy-grouped) to 0.763 ($\Delta R^2 = -0.116$). Leave-one-generation-out (LOGO) validation exposes severe cross-family failure (Gen~1 $R^2 = -0.275$, 95\% CI $[-0.645, -0.054]$). TreeSHAP auditing against a curated YAML rule pack (\texttt{nickel\_creep\_v1}) catches an inverted molybdenum response ($S_{\text{SHAP}} = -0.817$, 32.4\% sweep violations). Enforcing monotone XGBoost constraints eliminates all ceteris-paribus violations (0.0\%) across all six rules at no accuracy cost ($R^2 = 0.647 \to 0.665$, Nadeau--Bengio $p = 0.443$). Cross-conformal intervals achieve 90.8\% empirical 90\% coverage and $k$NN-3 out-of-distribution (OOD) detection separates harder alloys (RMSE 0.310 vs.\ 0.379). Crucially, finite-difference physics auditing flags all four ML models outside single-alloy Norton ($n$) and activation-energy ($Q_{\text{app}}$) literature bounds, and zero-retraining external validation on 12 accredited BAM CMSX-6 tests (PMC12856624) confirms these failure modes ($R^2 = -1.521$, RMSE $= 0.529$, 6/9 90\% coverage, 140~MPa run-out bound missed). We package all artifacts into an offline-capable React/Three.js Virtual Creep-Test Lab with explicit reduced-order non-FEA disclaimers.
+\end{abstract}
+
+\section{Introduction}
+Reliable creep rupture prediction is central to screening single-crystal Ni-based superalloys for turbine airfoils. However, two structural flaws undermine naive ML pipelines: (i) random train--test splits place repeated tests and heat-treatment variants of the same alloy in both training and test folds, and (ii) multi-alloy observational databases confound solid-solution elements such as Mo with later-generation Re-rich alloys tested at harsher conditions. MATRIQ addresses both flaws end-to-end with strict alloy/source/generation grouping, formal TreeSHAP and perturbation auditing, monotone-constrained tree regularization, calibrated conformal uncertainty, finite-difference physical-plausibility auditing, and blind external validation.
+
+\section{Datasets, Forensics, and Leakage Audit}
+We merge Dataset~1 (Liu et al.\ 2020 \cite{liu2020}, 266 instances) and the single-crystal creep subset of Dataset~2 (Taylor \& Conduit 2023 \cite{taylor2023}, 414 instances, CC~BY~4.0) using \texttt{merge\_creep\_datasets.py}. All 266 Liu instances appear verbatim inside Taylor \& Conduit and are deduplicated cleanly (`cross_duplicates_removed = 266`). Forensic auditing removes 14 temperature anomalies (10 US4719080 rows stored at $1800$ in $^{\circ}\text{F}$ rather than $982.22\,^{\circ}\text{C}$; 4 rows at $204/315$), 6 composition-sum anomalies outside $[97,103]$~wt\%, and 23 interpolated 100~h / 1000~h commercial datasheet curves, leaving a clean headline set of \textbf{377 rows and 139 distinct alloys} across 20 core predictors (18 active elements in wt\%, $T$ in $^{\circ}\text{C}$, $\sigma$ in MPa) targeting $\log_{10}(t_r/\text{h})$. Across 21 identical-core-input tie groups (47 rows), pooled scatter gives a dataset RMSE floor of 0.0733 $\log_{10}\text{h}$ ($0.1941\ \log_{10}\text{h}$ for pure same-HT repeats). Note that the unverified community Kaggle CSV is omitted for v1 so all claims rest solely on citable public sources.
+
+Random 5-fold $\times$ 10-repeat cross-validation produces a leakage score of \textbf{84.2\%}, whereas grouped splitting guarantees zero alloy overlap between training and validation.
+
+\section{Methodology}
+\subsection{Fair-Testing Protocol and Models}
+We benchmark seven models under identical 5-fold $\times$ 10-repeat CV using random, alloy-grouped, source-grouped (23 connected source--alloy supergroups), and Leave-One-Generation-Out (LOGO) splits: XGBoost (\texttt{exact} trees, nested 3-fold inner `GroupKFold`), Random Forest, OLS Linear Regression, Ridge, pure Larson--Miller ($1/T_K$, $\log_{10}\sigma$), composition-extended Larson--Miller (\texttt{LarsonMiller\_Comp}), and a `StandardScaler` + Matérn-1.5 Gaussian Process. Monotone-constrained models (\texttt{xgb\_fixed\_all\_rules}, default; \texttt{xgb\_fixed\_failed\_only}, ablation) are compared via Nadeau--Bengio corrected resampled $t$-tests ($\text{df}=49$).
+
+\subsection{Metallurgy Rule Pack, TreeSHAP, and Finite-Difference Audits}
+We encode six domain rules in \texttt{rules/nickel\_creep.yaml}: hard thermodynamic rules $T$ ($-1$) and $\sigma$ ($-1$) grounded primarily in Reed \cite[Sec.~1.3.1, Eqs.~1.8 \& 1.11, pp.~14--18]{reed2006} (with CMSX-4 regime context in \cite[Sec.~3.3.1, pp.~171--187]{reed2006}), plus soft refractory rules $\text{Re}$ ($+1$, Giamei \& Anton \cite{giamei1985}), $\text{W}$ ($+1$, Pollock \& Tin \cite{pollock2006}), $\text{Ta}$ ($+1$, Nathal \& Ebert \cite{nathal1985}), and $\text{Mo}$ ($+1$, Zhang et al.\ \cite{zhang2010}). For each rule $f$ with expected sign $d_f$, SHAP consistency is $S_{\text{SHAP}}(f) = d_f \cdot \rho_{\text{Spearman}}(x_f, \phi_f(x))$ (pass threshold $0.50$), paired with direct 25-point ceteris-paribus sweeps. Independently, Phase~3 evaluates centered finite-difference ($\Delta\sigma/\sigma = \pm 15\%$, $\Delta T = \pm 25\text{ K}$) Norton stress exponents $n_{\text{ML}}$ and apparent activation energies $Q_{\text{app,ML}}$ against primary literature bands: $n \in [5.5, 16.0]$ \cite{kamaraj2003,burger2020} and $Q_{\text{app}} \in [460, 690]$~kJ/mol \cite{li2011,burger2020,kamaraj2003}.
+
+\subsection{Uncertainty and Reduced-Order Physics Layer}
+Cross-conformal intervals are calibrated from inner 5-fold alloy-grouped residuals ($\alpha \in \{0.20, 0.10\}$), alongside standardized $k$NN-3 OOD alloy distance against the training leave-one-alloy-out 95th percentile ($4.06$). The digital twin integrates primary transient and Kachanov--Rabotnov damage ODEs ($\nu=3.5, \phi=4.5, \lambda=2.75, n=6.5$) calibrated to match ML $t_r$, plus a 25-section 1D tapered rotating blade approximation ($12{,}000\text{ RPM}$, root stress $227.1$~MPa). \emph{Because damage is calibrated to the ML model's own $t_r$ and the blade is a 1D rod (NOT FEA), this physics layer illustrates mechanical implications rather than independently validating ML accuracy.}
+
+\section{Experimental Results}
+\subsection{Generalization Drop and Generation-Grouped LOGO}
+Table~\ref{tab:cv} summarizes model generalization across splits. Unconstrained XGBoost drops by $\Delta R^2 = -0.116$ ($\Delta\text{RMSE} = +0.052$) from random to unseen alloys, while unregularized OLS diverges ($R^2 = -202.77$) under compositional closure. Under LOGO (Table~\ref{tab:logo}), XGBoost drops to $R^2 = -0.275$ on Gen~1 and $R^2 = -0.196$ on Gen~3, showing that standard alloy-grouped CV understates cross-family extrapolation difficulty.
+
+\begin{table}[t]
+\centering
+\caption{5-Fold $\times$ 10-Repeat Generalization on $\log_{10}(\text{life\_h})$ ($N=377$, 139 Alloys)}
+\label{tab:cv}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Model & Rand $R^2$ & Grouped $R^2$ & Grouped RMSE & W2$\times$ \\
+\midrule
+GaussianProcess & 0.757 & \textbf{0.667} & \textbf{0.306} & 77.3\% \\
+MATRIQ Fixed XGB & --- & 0.665 & 0.310 & 74.2\% \\
+XGBoost (unconst.) & \textbf{0.763} & 0.647 & 0.317 & 74.4\% \\
+LarsonMiller\_Comp & 0.701 & 0.635 & 0.321 & 71.2\% \\
+RandomForest & 0.728 & 0.572 & 0.351 & 71.9\% \\
+Ridge & 0.626 & 0.386 & 0.407 & 63.3\% \\
+LarsonMiller\_Pure & 0.371 & 0.347 & 0.436 & 53.5\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Leave-One-Generation-Out (LOGO) XGBoost Generalization with 95\% CIs}
+\label{tab:logo}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Held-out Generation ($n$ / alloys) & XGB $R^2$ [95\% CI] & RMSE & W2$\times$ \\
+\midrule
+Gen 1 (105 / 33) & \textbf{-0.275} [$-0.645, -0.054$] & 0.570 & 40.0\% \\
+Gen 2 (153 / 72) & 0.345 [$0.215, 0.450$] & 0.464 & 57.5\% \\
+Gen 3 (83 / 23) & -0.196 [$-0.782, 0.169$] & 0.631 & 44.6\% \\
+Gen 4+ (36 / 11) & 0.181 [$-0.397, 0.438$] & 0.361 & 66.7\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{SHAP Audit and Monotone Fix}
+Unconstrained XGBoost passes 5/6 rules by SHAP consistency, failing \texttt{Mo} ($S_{\text{SHAP}} = -0.817$, Table~\ref{tab:audit}) because Mo correlates negatively with Re-rich high-life alloys ($\rho_{\text{Spearman}}(\text{Mo},\log_{10}t_r)=-0.251$). Constraining all six features passes 6/6 rules with 0.0\% sweep violations and $R^2 = 0.647 \to 0.665$ (not statistically significant, $p = 0.443$). Constraining only \texttt{Mo} gives $\Delta R^2 = +0.0036$ ($p = 0.844$) while leaving 12.6\%--21.8\% sweep violations on unconstrained features. Flag validation confirms that sweep-violation (100.0\% FPR) and SHAP-sign flags (25.8\% precision vs.\ 25.2\% base rate) are \emph{model-level diagnostics}, not reliable per-prediction error detectors.
+
+\begin{table}[t]
+\centering
+\caption{Metallurgy Audit Before vs.\ After Monotone Constraints (\texttt{xgb\_fixed\_all\_rules})}
+\label{tab:audit}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rule & Before SHAP & Before Viol & Fixed SHAP & Fixed Viol \\
+\midrule
+temperature\_C ($-1$, hard) & 0.930 & 19.8\% & 0.957 & 0.0\% \\
+stress\_MPa ($-1$, hard) & 0.788 & 23.4\% & 0.935 & 0.0\% \\
+Re ($+1$, soft) & 0.778 & 12.6\% & 0.961 & 0.0\% \\
+W ($+1$, soft) & 0.846 & 22.6\% & 0.966 & 0.0\% \\
+Ta ($+1$, soft) & 0.899 & 23.2\% & 0.956 & 0.0\% \\
+Mo ($+1$, soft) & -0.817 & 32.4\% & 0.952 & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Conformal Uncertainty, OOD Detection, and Error Budget}
+For \texttt{xgb\_fixed\_all\_rules}, cross-conformal 80\% and 90\% intervals achieve \textbf{81.8\%} ($\pm2.36\times$) and \textbf{90.8\%} ($\pm3.54\times$) empirical coverage. Because coverage is calibrated marginally in aggregate rather than guaranteed for every individual alloy, worst-case held-out alloy \texttt{Liu2020\_Row\_88} (truth 90.8~h) falls outside its 90\% interval. The $k$NN-3 OOD detector flags 4.8\% of test evaluations and cleanly separates harder alloys (in-domain RMSE $0.310$, $R^2=0.684$ vs.\ OOD RMSE $0.379$, $R^2=0.513$). Ranked Monte Carlo ($N=2{,}000$) plus empirical variance decomposition (Table~\ref{tab:budget}) shows epistemic and unmodeled heat-treatment scatter dominate measurement noise.
+
+\begin{table}[t]
+\centering
+\caption{Ranked $1\sigma$ Error Budget on $\log_{10}(\text{life\_h})$}
+\label{tab:budget}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+Rank & Uncertainty Source & $\sigma_{\log_{10} t_r}$ & $1\sigma$ Factor \\
+\midrule
+\#1 & Model epistemic uncertainty (unseen alloy RMSE, Phase 1) & 0.3099 & 2.04$\times$ \\
+\#2 & Unmodeled heat-treatment + repeat-test scatter (Phase 0) & 0.2791 & 1.90$\times$ \\
+\#3 & Pure specimen repeat-test scatter (same HT, Phase 0) & 0.1941 & 1.56$\times$ \\
+\#4 & Composition measurement error ($\pm$0.10 wt\% per active element) & 0.0869 & 1.22$\times$ \\
+\#5 & Test temperature error ($\pm$3.0 deg C) & 0.0579 & 1.14$\times$ \\
+\#6 & Crystal misalignment ($\pm$5 deg off [001], reduced-order proxy) & 0.0352 & 1.08$\times$ \\
+\#7 & Applied load / stress error ($\pm$1.0\%) & 0.0349 & 1.08$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Finite-Difference Physics Audit}
+Every ML model triggers the \texttt{outside\_cited\_range\_flag}: unconstrained XGBoost yields median $n = 0.47$ (16.7\% flat stress steps) and $Q_{\text{app}} = 90.8$~kJ/mol; fixed XGBoost reaches $n = 0.92$ (3.2\% flat) and $Q_{\text{app}} = 105.3$~kJ/mol; Gaussian Process reaches $n = 2.63$, $Q_{\text{app}} = 271.8$; and \texttt{LarsonMiller\_Comp} comes closest at $n = 4.46$, $Q_{\text{app}} = 384.9$. Cross-alloy confounding and piecewise-constant tree splits flatten learned physical derivatives.
+
+\subsection{Independent External Validation on BAM CMSX-6}
+Without any CMSX-6 rows in training (`name_hits = 0`, min $L_\infty$ composition distance $= 4.00$~wt\%) and with zero retraining, we evaluate all 12 accredited BAM tests on CMSX-6 at $980\,^{\circ}\text{C}$, $[001]$ \cite{cmsx6_2026} (9 ruptured tests at 170--230~MPa with empirical Norton exponent $n = 6.20$, plus 3 right-censored run-out tests interrupted after $\sim 1000$~h at 140~MPa). Mean $k$NN-3 distance is $3.76$ (just below the $p95 = 4.06$ boundary, \texttt{is\_ood = False}). On the 9 ruptured tests, all models underpredict this Gen-1 W-free, Re-free alloy (Table~\ref{tab:cmsx6}, Fig.~\ref{fig:cmsx6}) and miss the 140~MPa $>1000$~h bound. Notably, tree slope compression ($n_{\text{imp}} = 1.18$--$1.53$ vs.\ $6.20$) and Gen-1 downward bias confirm our Phase~1 LOGO and Phase~3 physics-audit warnings prior to external testing.
+
+\begin{table}[t]
+\centering
+\caption{Blind External Validation on BAM CMSX-6 (9 Ruptured + 3 Censored at 140~MPa)}
+\label{tab:cmsx6}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Model & $R^2$ & RMSE & W2$\times$ & $n_{\text{imp}}$ & 90\% Cov & 140~MPa Pred \\
+\midrule
+XGB (unconst.) & -0.238 & 0.371 & 66.7\% & 1.18 & 6/9 & 200.9~h \\
+MATRIQ Fixed & -1.521 & 0.529 & 33.3\% & 1.53 & 6/9 & 163.0~h \\
+LarsonMiller\_Comp & -1.076 & 0.480 & 0.0\% & 4.39 & --- & 277.0~h \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/cmsx6_external_validation.png}
+\caption{Blind CMSX-6 validation at $980\,^{\circ}\text{C}$ showing underprediction bias and tree slope flattening relative to empirical $n = 6.20$ and the 140~MPa $>1000$~h run-out bound.}
+\label{fig:cmsx6}
+\end{figure}
+
+\section{Virtual Creep-Test Lab Twin}
+We deploy an offline-first React + TypeScript + Three.js twin (\texttt{twin\_bundle.json}) with an optional local FastAPI backend. View~1 renders 25-section 3D tapered blades across four deterministically selected held-out alloys (`q05`, `q50`, `q95`, and max OOD distance \texttt{IN939} at $k$NN-3 $= 21.81$), strictly separating per-prediction trust signals from model-level audit diagnostics and displaying NOT-FEA and calibration-circularity disclaimers directly in view.
+
+\section{Limitations and Future Work}
+Principal limitations include: (1) poor cross-generation extrapolation under LOGO and on blind Gen-1 CMSX-6, (2) compressed tree stress exponents requiring physics-informed hybrid architectures (e.g.\ combining Larson--Miller scaling with constrained residuals), (3) 1.90$\times$ scatter from unmodeled heat treatments, and (4) explicit v1 scope exclusions: the unverified Kaggle CSV is omitted and the secondary-material NIMS Creep Data Sheets rule-pack demonstration is deferred to future work.
+
+\section{Conclusion}
+MATRIQ establishes a fully reproducible, leak-free, metallurgy-audited creep rupture benchmark and honest virtual creep-test lab where cross-validation, physical derivative checks, and blind external validation agree on both strengths and failure boundaries.
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+\end{document}

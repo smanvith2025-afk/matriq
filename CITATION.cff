@@ -5,7 +5,7 @@ type: software
 authors:
   - name: "MATRIQ Research Project"
 license: MIT
-version: 0.1.0-phase0
+version: 1.0.0
 date-released: "2026-12-07"
 references:
   - type: article
@@ -44,3 +44,21 @@ references:
     volume: 227
     year: 2023
     doi: "10.1016/j.commatsci.2023.112265"
+  - type: article
+    title: "Creep reference data of single-crystal Ni-based superalloy CMSX-6"
+    authors:
+      - family-names: "Ávila Calderón"
+        given-names: "Luis"
+      - family-names: Schriever
+        given-names: Sina
+      - family-names: Han
+        given-names: Ying
+      - family-names: Olbricht
+        given-names: Jürgen
+      - family-names: Portella
+        given-names: "Pedro Dolabella"
+      - family-names: Skrotzki
+        given-names: Birgit
+    journal: "Data in Brief"
+    year: 2026
+    doi: "10.1016/j.dib.2025.112436"

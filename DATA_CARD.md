@@ -10,8 +10,9 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Dataset 1: Liu et al. (2020)** | Primary base table (`266` rows) | Liu et al., *Acta Materialia* 195, 454–467 (2020), DOI: `10.1016/j.actamat.2020.05.001` | `https://github.com/wujunming1/mla-shu` (commit `123acdbf5e6fd9a85398e3366fafa6a4aba4d01f`, `creeplife_superalloy.xlsx`) | `2026-12-07T06:59:00Z` | Licence unspecified on GitHub (`wujunming1/mla-shu`); **raw files are git-ignored** (users run `python -m matriq.data.acquire`). |
 | **Dataset 2: Taylor & Conduit (2023)** | Extension & superset (`1,337` alloys; `720` creep entries; `414` `sc` entries) | Taylor & Conduit, *Comput. Mater. Sci.* 227, 112265 (2023), DOI: `10.1016/j.commatsci.2023.112265`; Dataset DOI: `10.17863/CAM.92063` (Apollo `1810/344679`, `1810/350299`) | `https://api.repository.cam.ac.uk/server/api/core/bitstreams/5cf35ed6-2bfc-4cdd-8c5d-d15e365b71a5/content` (`alloy_spreadsheet_v3.1.csv` extracted via HTTP Range, CRC32 `150b726b`); Preprint `https://arxiv.org/pdf/2212.06755` | `2026-12-07T06:59:00Z` | **CC BY 4.0** (attribution required; raw CSVs git-ignored to avoid large-file bloat, fetched via `acquire`). |
-| **Dataset 3: CMSX-6 BAM Reference** | Phase 5 external validation (NOT acquired or touched in Phase 0/1) | `PMC12856624` (`980 °C`, `140–230 MPa`, `[001]`, 12 tests) | — | Pending Phase 5 | — |
-| **Unverified Kaggle CSV** | Optional overlap comparison ONLY (never headline metrics) | Not attached yet (`src/matriq/data/kaggle_overlap.py` ready) | — | Not provided | When attached, overlap with `merged_creep.csv` will be measured and appended here only. |
+| **Dataset 3: CMSX-6 BAM Reference** | Phase 5 external validation (ZERO overlap with training; never used in training) | Ávila Calderón et al., *Data in Brief* (2026), DOI: `10.1016/j.dib.2025.112436`, `PMC12856624`, Zenodo DOI: `10.5281/zenodo.13937986` | `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12856624&retmode=xml` (`980 °C`, `140–230 MPa`, `[001]`, 12 tests) | Verified in [`data/raw/MANIFEST.json`](data/raw/MANIFEST.json) | **CC BY 4.0** (parsed copy saved to `data/processed/cmsx6_external_validation.csv`) |
+| **Unverified Kaggle CSV** | Optional overlap check (explicitly **omitted / not pursued for v1**) | Unverified community CSV | — | Omitted by scope decision | Intentionally omitted for v1 so all results rest strictly on citable public sources; never used in training or headline claims. |
+| **NIMS Creep Data Sheets** | Secondary-material rule-pack demo (**skipped for v1 — future work**) | `https://cds.nims.go.jp/` | — | Deferred to future work | MATRIQ's YAML rule-pack engine is material-agnostic by design, demonstrated in v1 on Ni-SX superalloys only. |
 
 Full SHA-256, MD5, byte sizes, and CRC32 checksums are recorded in [`data/raw/MANIFEST.json`](data/raw/MANIFEST.json).
 
@@ -104,3 +105,14 @@ Raw values are **preserved verbatim** in `data/processed/merged_creep.csv` with 
    - **Heat-Treatment Ablation (`ht_*`):** `ht_solution_temp_C`, `ht_solution_time_h`, `ht_aging1_temp_C`, `ht_aging1_time_h`, etc. Justified as an ablation because heat-treatment differences explain `28/33` internal conflicts, though missingness is high in literature compilations.
    - **CALPHAD / Microstructure Ablation (`calphad_*`):** `τ, DL, G, L, Ni3Al_fraction` (available only on Liu's `266` rows). **Excluded from the main model** because computed/measured microstructure features are unavailable for general unseen alloys, leak phase-equilibrium assumptions computed downstream of composition/heat-treatment, and cannot be audited independently as primary compositional metallurgy rules.
    - **Excluded Post-Test Columns:** `aux_time_1pct_creep_h`, `aux_elongation_pct` are outcomes measured *during/after* the creep test and MUST NEVER be used as predictors.
+
+---
+
+## 6. External Validation Dataset & v1 Scope Exclusions (Phase 5)
+- **BAM CMSX-6 (`PMC12856624`, DOI `10.1016/j.dib.2025.112436`):**
+  - Actual composition (Table 4, wt%): `Cr=9.8, Co=5.0, Al=4.82, Ti=4.69, Mo=3.0, Ta=2.0, C=0.002 (20 ppm), Hf=0.05, W=0.0 (<0.1), Re=0.0, Ru=0.0, Ni=70.438 (balance)`.
+  - Zero-overlap check against BOTH `headline_creep.csv` (377 rows) and `merged_creep.csv` (414 rows): `0` name hits (`CMSX-6`/`CMSX6`), `0` rows within `0.15 wt%`, minimum $L_\infty$ distance = `4.00 wt%` (`Liu2020_Row_3`).
+  - Complete 12-test structure (`980 °C`, `[001]`, DIN EN ISO 204:2019-04): `9` ruptured tests (`170 MPa`: `484, 491, 492 h`; `200 MPa`: `161, 170, 180 h`; `230 MPa`: `72.4, 74.5, 78.7 h`) plus `3` right-censored run-out tests at `140 MPa` interrupted after `~1000 h`. All 12 tests are retained and reported honestly in `results/phase5/cmsx6_validation.json`.
+- **Omitted / Deferred Items for v1 (Explicit Decision):**
+  - **Unverified Kaggle CSV:** Explicitly omitted / not pursued for v1 (`src/matriq/data/kaggle_overlap.py` remains in repo if supplied later).
+  - **NIMS Creep Data Sheets (secondary material demo):** Skipped for v1 and documented as future work; v1 demonstrates the YAML rule-pack system solely on Ni-based SX superalloys.

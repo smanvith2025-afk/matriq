@@ -72,4 +72,23 @@
 - **Limitation of per-row audit flags (`results/phase1/flag_validation.json`):** The global sweep-violation flag fires on `377/377` rows (`~100%` false-positive rate), and the SHAP-sign opposition flag (`precision = 25.8%` vs `25.2%` base rate for `>2x` error, `FPR = 64.2%`) is only marginally above chance. Therefore, sweep and SHAP-sign checks are **model-level diagnostics**, not reliable per-prediction error flags.
 - **Validated Per-Prediction Trust Signal 1 — Cross-conformal intervals (`results/phase1/uncertainty_ood.json`):**
   - `xgb_fixed_all_rules`: **80% nominal $\to$ `81.8%` empirical** (`mean half-width = 2.36×`); **90% nominal $\to$ `90.8%` empirical** (`mean half-width = 3.54×`). Per-generation 90% coverage: Gen 1 `81.8%`, Gen 2 `94.1%`, Gen 3 `96.9%`, Gen 4+ `88.6%`. (Raw Quantile XGBoost under-covered at `65.7%` / `82.2%`.)
+  - *Marginal coverage note:* Conformal coverage is calibrated in aggregate (~`90%` of held-out evaluations), not guaranteed for every individual alloy — for example, the `q95` worst-case held-out row `Liu2020_Row_88` (lab truth `90.8 h`) falls outside its 90% conformal interval (`122.3–1533.9 h`).
+
 - **Validated Per-Prediction Trust Signal 2 — Out-of-Domain detector (`k=3` nearest training alloys, 95th percentile LOO threshold):** Flags **`4.8%`** of test evaluations and genuinely separates harder cases (**In-Domain RMSE = `0.310`**, $R^2 = 0.684$, `74.4%` within 2× vs **OOD-flagged RMSE = `0.379`**, $R^2 = 0.513$, `68.9%` within 2×).
+
+---
+
+## 5. Independent External Validation: BAM CMSX-6 (`PMC12856624`, Zero Retraining)
+
+Evaluated on all `12` BAM reference tests (`980 °C`, `[001]`, `140–230 MPa`, CC BY 4.0) with **zero CMSX-6 data in training** (`min_max_element_diff = 4.00 wt%` vs both `headline_creep.csv` and `merged_creep.csv`). Full results saved to [`results/phase5/cmsx6_validation.json`](results/phase5/cmsx6_validation.json).
+
+- **kNN-3 OOD Distance:** `3.76` (below `p95` training threshold `4.06` $\to$ `is_ood = False`, though close to the boundary because CMSX-6 is a `Re=0, W=0, Mo=3.0, Ti=4.69` Gen-1 blade alloy).
+- **Ruptured Tests (`n = 9` at `170, 200, 230 MPa`, empirical Norton $n = 6.20$):**
+
+| Model (Zero Retraining) | $R^2$ | RMSE (`log10 h`) | MAE | Within 2× | Mean Bias (`log10 h`) | Implied $n_{170\text{–}230}$ | 80% / 90% Conformal Cov | `140 MPa` Pred (`>1000 h` Run-Out) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`xgb_unconstrained`** | `-0.238` | `0.371` | `0.298` | `66.7%` | `-0.254` | `1.18` | `6/9 (66.7%)` / `6/9 (66.7%)` | `200.9 h` (`< 1000 h`, Fails Bound) |
+| **`xgb_fixed_all_rules` (default)** | `-1.521` | `0.529` | `0.465` | `33.3%` | `-0.465` | `1.53` | `3/9 (33.3%)` / `6/9 (66.7%)` | `163.0 h` (`< 1000 h`, Fails Bound) |
+| **`LarsonMiller_Comp`** | `-1.076` | `0.480` | `0.470` | `0.0%` | `-0.470` | `4.39` | — | `277.0 h` (`< 1000 h`, Fails Bound) |
+
+- **Honest Failure Analysis:** All three models underpredict CMSX-6 (`170 MPa` true `489 h` vs `83.6 h` fixed / `124.5 h` unconstrained / `122.9 h` LM) and fail the `140 MPa > 1000 h` run-out bound (`90%` upper conformal bound at `140 MPa` reaches `577.1 h` fixed / `740.8 h` unconstrained). This directly confirms two Phase 1 & Phase 3 warnings: (1) systematic Gen-1 generalization difficulty (`Gen 1 LOGO R² = -0.275`), and (2) severe stress-exponent compression in tree models (`n_imp = 1.18–1.53` vs BAM's `6.20`, already flagged by the Phase 3 finite-difference physics audit). Constraining `W >= 0` & `Re >= 0` slightly increased downward bias on this `W=0, Re=0` Gen-1 chemistry (`-0.465` vs `-0.254`).

@@ -97,6 +97,9 @@ export const EvidencePanels: React.FC<Props> = ({ alloy, physicsModels, evidence
               )}
             </span>
           </div>
+          <p className="panel-subtitle" style={{ marginTop: "0.1rem" }}>
+            Note: Conformal coverage is calibrated in aggregate (~90% across held-out cases), not guaranteed for every individual alloy — e.g. worst-case held-out alloy Liu2020_Row_88 (90.8 h) falls outside its 90% interval.
+          </p>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: "0.3rem", fontSize: "0.8rem" }}>

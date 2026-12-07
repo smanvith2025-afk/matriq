@@ -138,3 +138,22 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 - **What:** Separated View 1's evidence cards into **Per-Prediction Reliability Signal** (held-out ground truth, 80%/90% cross-conformal intervals, kNN-3 OOD novelty distance) and **Model-Level Physics & Metallurgy Audit** (TreeSHAP contributions, global 6/6 monotone rule pass, finite-difference $n/Q_{\text{app}}$ flags), and pinned the NOT-FEA and calibration-circularity banners directly above the 3D blade & creep view.
 - **Why:** Reflects Phase 1's flag-validation finding that SHAP-sign/sweep flags are model diagnostics rather than reliable per-row error detectors, and makes physics calibration circularity transparent at point of use.
 - **Effect:** Prevents conflating model-level plausibility with instance-level prediction confidence.
+
+---
+
+## Phase 5 — Independent CMSX-6 Validation, Scope Finalization & v1.0 Release
+
+### D5.1 — Blind External Validation on BAM CMSX-6 (`PMC12856624`) Without Retraining
+- **What:** Acquired `PMC12856624` XML (`10.1016/j.dib.2025.112436`, Zenodo `10.5281/zenodo.13937986`), verified zero overlap with both `headline_creep.csv` and `merged_creep.csv` (`0` name hits, `min_max_element_diff = 4.00 wt%`), and evaluated all 12 tests (`9` ruptured at `170–230 MPa` + `3` right-censored run-outs `>1000 h` at `140 MPa`) using models fitted strictly on `headline_creep.csv`.
+- **Why:** Provides an out-of-study accredited-lab test (`DIN EN ISO 204:2019-04`) across a clean isothermal stress sweep where `n_true = 6.20`.
+- **Effect:** Models underpredict CMSX-6 (`xgb_unconstrained R² = -0.238`, `RMSE = 0.371`, `6/9` 90% conformal coverage; `xgb_fixed_all_rules R² = -1.521`, `RMSE = 0.529`, `6/9` 90% coverage; `LarsonMiller_Comp R² = -1.076`, `RMSE = 0.480`) and miss the `140 MPa > 1000 h` censoring bound, directly corroborating the Phase 1 Gen-1 LOGO failure (`R² = -0.275`) and Phase 3 FD slope-compression audit (`n_imp = 1.18–1.53` vs `6.20`).
+
+### D5.2 — Explicit v1 Scope Decisions (Kaggle CSV Omitted; NIMS Deferred to Future Work)
+- **What:** Recorded openly in `DATA_CARD.md`, `README.md`, and `paper/matriq_ieee.tex` that the unverified Kaggle CSV is omitted for v1 and the NIMS Creep Data Sheets secondary-material demo is skipped for v1 (deferred to future work).
+- **Why:** Keeps v1 strictly grounded in citable public sources and focuses release rigor on Ni-SX superalloys and external CMSX-6 verification.
+- **Effect:** Clean, honest v1.0 scope without silent omissions.
+
+### D5.3 — Programmatic Generation of `README.md` and `paper/matriq_ieee.tex` from `results/`
+- **What:** Implemented `src/matriq/reporting/build_docs.py` (`python -m matriq.reporting.build_docs`) to populate every metric, CI, $p$-value, error-budget entry, and CMSX-6 number in `README.md` and `paper/matriq_ieee.tex` directly from `results/` JSON files, alongside `tests/test_phase5_release.py` drift guards.
+- **Why:** Enforces Non-Negotiable Rule #1 (zero hand-typed numbers in reports or manuscript).
+- **Effect:** `README.md` and `paper/matriq_ieee.tex` stay bit-exact with `results/`.

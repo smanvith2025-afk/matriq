@@ -105,6 +105,18 @@
       "size_bytes": 2588169,
       "sha256": "fb15b237073a1cae3375118bf9a28fcd1245d1f28e7ffb8738fdd1add71fcd30",
       "md5": "619a0bd198152d2d720c23f8c2444f29"
+    },
+    {
+      "dataset": "BAM CMSX-6 Creep Reference Data (PMC12856624)",
+      "doi": "10.1016/j.dib.2025.112436",
+      "zenodo_doi": "10.5281/zenodo.13937986",
+      "local_path": "cmsx6_bam/pmc12856624.xml",
+      "source_url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pmc&id=12856624&retmode=xml",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "retrieved_utc": "2026-12-07T09:50:50.666286+00:00",
+      "size_bytes": 67515,
+      "sha256": "f5bfebcd735afa1190c4ea7bfa7aa1c5cc4bd55868379eff6d14116be11fa398",
+      "md5": "bbe4417ff15cc4f3bc717e2f4e4f1f3d"
     }
   ]
 }
