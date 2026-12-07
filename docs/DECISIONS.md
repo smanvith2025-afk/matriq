@@ -73,4 +73,24 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 - **Why:** Although only `Mo` failed observational SHAP consistency (`-0.817`), the other 5 unconstrained features still exhibited `12.6%–23.4%` wrong-direction ceteris-paribus perturbation moves.
 - **Effect:** `xgb_fixed_all_rules` eliminates all ceteris-paribus violations (`0.0%` across all 6 rules) and improves mean alloy-grouped accuracy ($R^2: 0.647 \to 0.665$, `RMSE: 0.317 -> 0.310`, statistically indistinguishable from unconstrained at $p = 0.443$, i.e. zero accuracy penalty for physical consistency).
 
+---
+
+## Phase 2 — Reusable Tool (YAML Rule Packs, CLI, Trust Report, & Reframing)
+
+### D2.1 — Default Model & Honest Statistical Framing
+- **What:** Designated `xgb_fixed_all_rules` as MATRIQ's default model (keeping `xgb_fixed_failed_only` as a comparison ablation) and framed the monotone fix strictly as eliminating all audit violations at no accuracy cost ($p = 0.443$, not claimed statistically superior). Promoted Generation-Grouped LOGO (`Gen 1 R² = -0.275`) as a headline fair-testing finding.
+- **Why:** Prevents overclaiming statistical significance on $R^2$ while highlighting that cross-generation extrapolation remains far harder than alloy-grouped interpolation.
+- **Effect:** Aligns `MODEL_CARD.md`, Trust Reports, and Phase 4 twin framing with verified Phase 1 statistics.
+
+### D2.2 — Verified Rule Citations & YAML Rule Pack Schema (`rules/nickel_creep.yaml`)
+- **What:** Verified each rule's primary literature source against CrossRef/OpenAlex metadata and NASA/AIAA abstracts, replacing `Caron 2000` (which focused on Re+Ru in MC-NG) on `Ta` with `Nathal & Ebert (1985)` and `Pollock & Tin (2006)`, and encoding exact empirical ranges from `headline_creep.csv` into `rules/nickel_creep.yaml`.
+- **Why:** Every metallurgical rule in a scientific audit tool must trace directly to a verified claim in the cited reference without fabricating page quotes from paywalled texts.
+- **Effect:** `src/matriq/audit/rule_pack.py` validates YAML rule packs and drives `shap_audit.py` and the CLI dynamically.
+
+### D2.3 — Reframing Per-Row Audit Flags vs. OOD & Conformal Trust Signals
+- **What:** Documented explicitly in `docs/AUDIT.md`, `MODEL_CARD.md`, and the Trust Report that global sweep-violation flags (`~100%` FPR) and SHAP-sign flags (`25.8%` vs `25.2%` base rate) are **model-level diagnostics**, whereas **OOD kNN-3 alloy distance** and **cross-conformal intervals** are the two validated per-prediction trust signals.
+- **Why:** Empirically honest evaluation showed per-row sweep/SHAP-sign flags do not selectively detect large errors.
+- **Effect:** Trust Report separates model-level audit checks from per-prediction trust signals, and Phase 4's digital twin verdict will be designed around ground truth, conformal intervals, and OOD flags.
+
+
 

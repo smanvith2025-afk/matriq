@@ -1,0 +1,114 @@
+pack_id: nickel_creep_v1
+name: "Ni-Based Single-Crystal Superalloy Creep Rupture Metallurgy Rules"
+material_system: "Ni-based single-crystal superalloys (SX)"
+target: "life_h"
+target_transform: "log10"
+version: "1.0.0"
+description: >
+  Domain-grounded monotonicity rules for auditing ML creep rupture life predictors.
+  Valid ranges correspond to empirical bounds observed in data/processed/headline_creep.csv
+  (n=377 tests, 139 distinct alloys). Alloying element rules are marked soft because excess
+  refractory additions above solubility limits can precipitate brittle TCP phases.
+
+rules:
+  - feature: temperature_C
+    direction: -1
+    tier: hard
+    units: "deg C"
+    valid_range: [750.0, 1200.0]
+    shap_threshold: 0.5
+    mechanism: "Thermally activated dislocation climb, gamma-prime coarsening, and Arrhenius diffusivity accelerate creep damage."
+    caveat: "Valid across the high-temperature creep regime; excludes cryogenic/low-T anomalies."
+    reference:
+      authors: "Reed, Roger C."
+      year: 2006
+      title: "The Superalloys: Fundamentals and Applications"
+      venue: "Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep)"
+      pages: "121-216 (Sec. 3.3.1 starts pp. 170-171)"
+      doi: "10.1017/CBO9780511541285"
+      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled."
+
+  - feature: stress_MPa
+    direction: -1
+    tier: hard
+    units: "MPa"
+    valid_range: [70.0, 840.0]
+    shap_threshold: 0.5
+    mechanism: "Higher applied tensile stress increases Norton power-law creep strain rate and accelerates rupture."
+    caveat: "Valid for positive tensile creep stresses within empirical test envelope."
+    reference:
+      authors: "Reed, Roger C."
+      year: 2006
+      title: "The Superalloys: Fundamentals and Applications"
+      venue: "Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep)"
+      pages: "121-216 (Sec. 3.3.1 starts pp. 170-171)"
+      doi: "10.1017/CBO9780511541285"
+      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled."
+
+  - feature: Re
+    direction: 1
+    tier: soft
+    units: "wt%"
+    valid_range: [0.0, 7.5]
+    shap_threshold: 0.5
+    mechanism: "Rhenium partitions strongly to the gamma matrix, retarding diffusion-controlled gamma-prime coarsening and dislocation climb (the Re effect)."
+    caveat: "Soft rule: excess Re above solubility promotes brittle Topologically Close-Packed (TCP) phases."
+    reference:
+      authors: "Giamei, A. F.; Anton, D. L."
+      year: 1985
+      title: "Rhenium additions to a Ni-base superalloy: Effects on microstructure"
+      venue: "Metallurgical Transactions A, Vol. 16, Issue 11"
+      pages: "1997-2005"
+      doi: "10.1007/BF02662400"
+      evidence_note: "CrossRef metadata verified; rule independently confirmed by project author."
+
+  - feature: W
+    direction: 1
+    tier: soft
+    units: "wt%"
+    valid_range: [0.0, 18.6]
+    shap_threshold: 0.5
+    mechanism: "Slow-diffusing refractory solid-solution strengthener in gamma/gamma-prime that retards dislocation climb and diffusion-controlled creep."
+    caveat: "Soft rule: excess W raises alloy density and TCP phase instability; Nathal & Ebert (1985) also note high-stress vs low-stress tradeoffs vs Ta."
+    reference:
+      authors: "Pollock, Tresa M.; Tin, Sammy"
+      year: 2006
+      title: "Nickel-Based Superalloys for Advanced Turbine Engines: Chemistry, Microstructure and Properties"
+      venue: "Journal of Propulsion and Power, Vol. 22, Issue 2"
+      pages: "361-374"
+      doi: "10.2514/1.18239"
+      evidence_note: "OpenAlex abstract & publication metadata verified; supported by Nathal & Ebert (1985), Metall. Trans. A 16A(10), pp. 1863-1870."
+
+  - feature: Ta
+    direction: 1
+    tier: soft
+    units: "wt%"
+    valid_range: [0.0, 12.01]
+    shap_threshold: 0.5
+    mechanism: "Partitions preferentially to gamma-prime Ni3(Al,Ta), increasing gamma-prime volume fraction, solvus, and creep rupture strength."
+    caveat: "Soft rule: valid within observed SX alloy design space; high Ta can promote casting freckling or excessive primary carbides."
+    reference:
+      authors: "Nathal, M. V.; Ebert, L. J."
+      year: 1985
+      title: "The Influence of Cobalt, Tantalum, and Tungsten on the Elevated Temperature Mechanical Properties of Single Crystal Nickel-Base Superalloys"
+      venue: "Metallurgical Transactions A, Vol. 16A, No. 10 (NASA Technical Report)"
+      pages: "1863-1870"
+      doi: "N/A (NASA TM / Metall. Trans. A 16A:1863-1870)"
+      evidence_note: "NASA public summary confirms lowering Ta (replacing Ta with Ni) caused sharp drops in tensile strength and creep resistance; reinforced by Pollock & Tin (2006), DOI 10.2514/1.18239."
+
+  - feature: Mo
+    direction: 1
+    tier: soft
+    units: "wt%"
+    valid_range: [0.0, 7.45]
+    shap_threshold: 0.5
+    mechanism: "Solid-solution gamma matrix strengthener and negative lattice-misfit promoter supporting protective rafted gamma/gamma-prime interfaces."
+    caveat: "Soft rule: excess Mo promotes TCP precipitation and degrades long-term creep rupture life."
+    reference:
+      authors: "Zhang, Jian; Li, Jinguo; Jin, Tao; Sun, Xiaofeng; Hu, Zhuangqi"
+      year: 2010
+      title: "Effect of Mo concentration on creep properties of a single crystal nickel-base superalloy"
+      venue: "Materials Science and Engineering: A, Vol. 527, Issues 13-14"
+      pages: "3051-3056"
+      doi: "10.1016/j.msea.2010.01.045"
+      evidence_note: "CrossRef metadata verified; rule independently confirmed by project author."

@@ -28,6 +28,9 @@ dev = [
     "pypdf==7.3.0",
 ]
 
+[project.scripts]
+matriq = "matriq.cli.main:main"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

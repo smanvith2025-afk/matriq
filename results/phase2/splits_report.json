@@ -1,0 +1,35 @@
+{
+  "dataset_path": "data/processed/headline_creep.csv",
+  "rows": 377,
+  "distinct_groups": 139,
+  "group_col": "alloy_id",
+  "folds": 5,
+  "repeats": 10,
+  "seed": 42,
+  "random_split_leakage": 0.8503929824561404,
+  "grouped_splits_verified_zero_overlap": true,
+  "rows_per_group": {
+    "min": 1,
+    "median": 2.0,
+    "mean": 2.712230215827338,
+    "max": 11
+  },
+  "rows_per_generation": {
+    "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 153,
+    "Gen 1 (Re = 0, Ru = 0)": 105,
+    "Gen 3 (Re > 4 wt%, Ru = 0)": 83,
+    "Gen 4+ (Ru > 0)": 36
+  },
+  "alloys_per_generation": {
+    "Gen 1 (Re = 0, Ru = 0)": 33,
+    "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 72,
+    "Gen 3 (Re > 4 wt%, Ru = 0)": 23,
+    "Gen 4+ (Ru > 0)": 11
+  },
+  "source_supergroups": {
+    "distinct_alloys": 139,
+    "distinct_sources": 27,
+    "alloys_spanning_multiple_sources": 8,
+    "connected_supergroups": 23
+  }
+}

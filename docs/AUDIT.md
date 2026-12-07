@@ -1,21 +1,23 @@
 # Metallurgy Audit Protocol (`docs/AUDIT.md`)
 
-MATRIQ audits machine-learning creep rupture predictors against established single-crystal nickel-base superalloy metallurgy before trusting any model on unseen alloys.
+MATRIQ audits machine-learning creep rupture predictors against established single-crystal nickel-base superalloy metallurgy.
 
 ---
 
 ## 1. Audited Metallurgical Rules
 
-| Feature | Expected Direction ($d_f$) | Tier | Valid Scope | Physical Basis & Literature Citation | Confirmation Status |
-| :--- | :---: | :---: | :--- | :--- | :--- |
-| `temperature_C` | **$-1$** (higher $T \to$ shorter life) | **Hard** | `600–1300 °C` | Thermally activated dislocation climb, $\gamma'$ coarsening, and Arrhenius diffusivity $\propto \exp(-Q/RT)$ (Reed 2006, *The Superalloys: Fundamentals and Applications*, Ch. 2 & 4). | Confirm with advisor |
-| `stress_MPa` | **$-1$** (higher $\sigma \to$ shorter life) | **Hard** | `> 0 MPa` | Norton power-law creep rate $\dot{\varepsilon} \propto \sigma^n$ accelerates damage accumulation and rupture (Reed 2006, Ch. 4). | Confirm with advisor |
-| `Re` (wt%) | **$+1$** (more Re $\to$ longer life) | **Soft** | Within data range (`0–6.6 wt%`) | "Rhenium effect": partitions strongly to $\gamma$ matrix and slows diffusion-controlled $\gamma'$ coarsening and dislocation climb. **Soft rule:** excess Re above solubility promotes brittle TCP phases ($\sigma, P, \mu$) (Giamei & Anton 1985; Reed 2006, Ch. 2 & 4). | Confirm with advisor |
-| `W` (wt%) | **$+1$** (more W $\to$ longer life) | **Soft** | Within data range (`0–12.0 wt%`) | Heavy refractory solid-solution strengthener in $\gamma$ (and $\gamma'$), lowering diffusivity and raising creep resistance. **Soft rule:** excessive W increases density and TCP instability (Reed 2006, Ch. 2). | Confirm with advisor |
-| `Ta` (wt%) | **$+1$** (more Ta $\to$ longer life) | **Soft** | Within data range (`0–11.9 wt%`) | Partitions to $\gamma'$ ($\text{Ni}_3(\text{Al,Ta})$), raising $\gamma'$ volume fraction, APB energy, and $\gamma'$ solvus without severe TCP tendency (Caron 2000; Reed 2006, Ch. 2). | Confirm with advisor |
-| `Mo` (wt%) | **$+1$** (more Mo $\to$ longer life) | **Soft** | Within data range (`0–6.0 wt%`) | Solid-solution $\gamma$ strengthener and negative lattice-misfit promoter (promoting protective rafted $\gamma/\gamma'$ interfaces). **Soft rule:** excess Mo promotes TCP formation (Zhang et al. 2010, *MSEA* 527; Reed 2006). | Confirm with advisor |
+All empirical valid ranges below are measured directly on [`data/processed/headline_creep.csv`](../data/processed/headline_creep.csv) (`n = 377` tests, `139` distinct alloys).
 
-> **Why element rules are `soft`:** Unlike temperature and applied stress (thermodynamically hard across the creep regime), refractory additions (`Re, W, Ta, Mo`) improve creep life up to phase-stability limits, above which brittle Topologically Close-Packed (TCP) precipitates can degrade rupture life. Rules are therefore audited strictly within the observed empirical range.
+| Feature | Expected Direction ($d_f$) | Tier | Valid Empirical Range | Primary Literature Reference & Evidence |
+| :--- | :---: | :---: | :---: | :--- |
+| `temperature_C` | **$-1$** (higher $T \to$ shorter life) | **Hard** | `750.0–1200.0 °C` | **Reed (2006)**, *The Superalloys: Fundamentals and Applications*, Cambridge Univ. Press, DOI `10.1017/CBO9780511541285`, Ch. 3 (*Single-crystal superalloys for blade applications*, pp. 121–216), Sec. 3.3.1 (*Performance in creep*, pp. 170–171). Thermally activated dislocation climb, $\gamma'$ coarsening, and Arrhenius diffusivity $\propto \exp(-Q/RT)$ accelerate creep rate and shorten rupture life with increasing temperature. *(Note: TOC/chapter metadata verified publicly; book full text is paywalled.)* |
+| `stress_MPa` | **$-1$** (higher $\sigma \to$ shorter life) | **Hard** | `70.0–840.0 MPa` | **Reed (2006)**, DOI `10.1017/CBO9780511541285`, Ch. 3, Sec. 3.3.1 (pp. 170–171). Norton power-law creep ($\dot{\varepsilon} \propto \sigma^n$) drives faster creep strain and damage accumulation under higher applied stress. *(TOC/chapter metadata verified publicly; book full text is paywalled.)* |
+| `Re` (wt%) | **$+1$** (more Re $\to$ longer life) | **Soft** | `0.0–7.5 wt%` (`q95 = 6.50`) | **Giamei & Anton (1985)**, *"Rhenium additions to a Ni-base superalloy: Effects on microstructure"*, *Metallurgical Transactions A* 16(11), pp. 1997–2005, DOI `10.1007/BF02662400` (independently confirmed by project author); **Reed (2006)**, Ch. 3 (pp. 121–216). Re partitions strongly to $\gamma$ and retards diffusion-controlled coarsening/climb. **Soft rule:** excess Re above solubility promotes brittle TCP phases. |
+| `W` (wt%) | **$+1$** (more W $\to$ longer life) | **Soft** | `0.0–18.6 wt%` (`q95 = 9.50`) | **Pollock & Tin (2006)**, *"Nickel-Based Superalloys for Advanced Turbine Engines: Chemistry, Microstructure and Properties"*, *J. Propulsion and Power* 22(2), pp. 361–374, DOI `10.2514/1.18239` (reviews slow-diffusing refractory solutes W and Re retarding dislocation climb and enhancing creep resistance); **Nathal & Ebert (1985)**, *Metall. Trans. A* 16A(10), pp. 1863–1870 (NASA Lewis MAR-M247 SX variations: substituting W for Ta improved creep life at low stress, though reducing life at high stress); **Reed (2006)**, Ch. 3. **Soft rule:** excess W raises density and TCP instability. |
+| `Ta` (wt%) | **$+1$** (more Ta $\to$ longer life) | **Soft** | `0.0–12.01 wt%` (`q95 = 9.50`) | **Nathal & Ebert (1985)**, *"The Influence of Cobalt, Tantalum, and Tungsten on the Elevated Temperature Mechanical Properties of Single Crystal Nickel-Base Superalloys"*, *Metall. Trans. A* 16A(10), pp. 1863–1870 (NASA summary: lowering Ta by replacing it with Ni caused sharp drops in tensile strength and creep resistance); **Pollock & Tin (2006)**, DOI `10.2514/1.18239` (Ta partitions to $\gamma'$ strengthening precipitates); **Reed (2006)**, Ch. 3. *(Note: Caron 2000, Superalloys 2000 pp. 737–746, DOI `10.7449/2000/Superalloys_2000_737_746`, focused on Re+Ru in MC-NG and was intentionally excluded from Ta/W.)* |
+| `Mo` (wt%) | **$+1$** (more Mo $\to$ longer life) | **Soft** | `0.0–7.45 wt%` (`q95 = 3.13`) | **Zhang et al. (2010)**, *"Effect of Mo concentration on creep properties of a single crystal nickel-base superalloy"*, *Materials Science and Engineering: A* 527(13–14), pp. 3051–3056, DOI `10.1016/j.msea.2010.01.045` (independently confirmed by project author); **Reed (2006)**, Ch. 3. Mo provides $\gamma$ solid-solution strengthening and negative lattice misfit, **up to** TCP-formation limits. |
+
+> **Why element rules are `soft`:** Unlike temperature and applied stress (thermodynamically hard across the creep regime), refractory additions (`Re, W, Ta, Mo`) improve creep life up to phase-stability limits, above which brittle Topologically Close-Packed (TCP) precipitates can degrade rupture life. Rules are audited strictly within the empirical data range.
 
 ---
 
@@ -24,28 +26,27 @@ MATRIQ audits machine-learning creep rupture predictors against established sing
 ### 2.1 SHAP Consistency Score (`TreeSHAP`)
 For each held-out test prediction $i = 1, \dots, N$ (aggregated across all 50 alloy-grouped out-of-fold evaluations using exact `shap.TreeExplainer` values $\phi_f(x_i)$):
 
-$$S_{\text{SHAP}}(f) = d_f \cdot \rho_{\text{Spearman}}\big(x_{f}, \phi_f(x)\big)$$
+$$S_{\text{SHAP}}(f) = d_f \cdot \rho_{\text{Spearman}}\big(x_f, \phi_f(x)\big)$$
 
 where $d_f \in \{+1, -1\}$ is the expected metallurgical sign and $\rho_{\text{Spearman}}$ is Spearman's rank correlation between feature value $x_f$ and its SHAP attribution $\phi_f(x)$.
 - **Pass threshold:** $S_{\text{SHAP}}(f) \ge 0.50$.
-- **Sparse alloying elements:** Because many alloys contain `0 wt%` of a given refractory element (e.g., Gen 1 has `Re = 0`), we report $S_{\text{SHAP}}(f)$ **both** over all held-out samples and conditioned on active rows ($x_f > 0$), plus 95% confidence intervals across the 10 CV repeats.
-- **Limitation of observational SHAP:** TreeSHAP depends on the empirical correlation structure of the training data (e.g., if `Mo` is negatively correlated with `Re` across alloy generations, an unconstrained tree can assign negative SHAP slope to `Mo` as a proxy!). That is why we pair SHAP with a direct interventional perturbation test.
+- **Sparse alloying elements:** Reported **both** over all held-out rows and over active rows ($x_f > 0$), plus 95% CI across the 10 CV repeats.
 
 ### 2.2 Direct Perturbation Test (Input Sweep)
 For each held-out test row $x_i$ and each audited feature $f$:
-1. Construct a 25-point linearly spaced grid $g_1 < g_2 < \dots < g_{25}$ spanning $[q_{0.05}, q_{0.95}]$ of the training fold (or $[0, q_{0.95}]$ if $q_{0.05} = 0$).
-2. Evaluate $\hat{y}(x_i^{(f \leftarrow g_k)})$ across $k = 1, \dots, 25$ under two modes:
-   - **Ceteris paribus sweep:** hold all other features fixed (directly tests tree-model monotonicity constraints).
-   - **Ni-balanced sweep (elements only):** adjust Ni by $\Delta\text{Ni} = -(g_k - x_{i,f})$ so total alloy mass remains $100\text{ wt}\%$ (skipped if $\text{Ni}$ would become negative).
-3. Count adjacent steps moving in the wrong metallurgical direction:
-   $$\text{violation}_{i,k} = \mathbb{I}\!\left[d_f \cdot \big(\hat{y}(x_i^{(f \leftarrow g_{k+1})}) - \hat{y}(x_i^{(f \leftarrow g_k)})\big) < -10^{-6}\right]$$
-4. Report the **wrong-direction step rate (%)** across all `(row, step)` transitions and the **fraction of test rows with $\ge 1$ violation**.
+1. Sweep $x_f$ across 25 linearly spaced values spanning $[q_{0.05}, q_{0.95}]$ of the training fold (or $[0, q_{0.95}]$ if $q_{0.05} = 0$).
+2. Evaluate $\hat{y}(x_i^{(f \leftarrow g_k)})$ under both **ceteris paribus** (all other inputs held fixed) and **Ni-balanced** ($\Delta\text{Ni} = -\Delta x_f$ for alloying elements).
+3. Count adjacent steps moving in the wrong direction: $d_f \cdot (\hat{y}_{k+1} - \hat{y}_k) < -10^{-6}$.
 
 ---
 
-## 3. Per-Prediction Audit Flag (Flag Validation Protocol)
-To test whether local metallurgical rule violations predict large prediction errors on unseen alloys, each unconstrained held-out prediction $x_i$ is flagged under two pre-declared criteria:
-1. **Local perturbation violation flag:** sweeping any audited feature within $\pm 1\text{ SD}$ (or local neighborhood) around $x_i$ produces a wrong-direction step ($d_f \Delta\hat{y} < -10^{-6}$).
-2. **SHAP sign-opposition flag:** for at least one audited feature $f$, $(x_{i,f} - \text{median}(x_f)) \cdot d_f \cdot \phi_f(x_i) < -0.02$ (attributing the opposite effect to an active/extreme feature).
+## 3. Audit Scope & Empirical Limitation (Model-Level Diagnostics vs. Per-Prediction Trust)
 
-We measure **precision**, **recall**, **F1**, and **false-alarm rate (FPR)** against large errors ($|\hat{y}_i - y_i| > \log_{10}(2)$ and $> \log_{10}(3)$) in `results/phase1/flag_validation.json`.
+Phase 1 flag validation ([`results/phase1/flag_validation.json`](../results/phase1/flag_validation.json)) demonstrated an important boundary on what these audit checks can and cannot do:
+- **Global sweep-violation flag:** Unconstrained XGBoost exhibits non-monotone wiggles somewhere along $[q_{0.05}, q_{0.95}]$ on **`377/377` (`100%`)** of held-out rows (`FPR = 100.0%`, `precision = 25.2%` = base error rate for `>2x` error).
+- **SHAP-sign opposition flag:** Flags `244/377` rows (`precision = 25.8%` vs `25.2%` base rate for `>2x` error, `FPR = 64.2%`; for `>3x` error, `precision = 9.4%` vs `11.1%` base rate).
+- **Conclusion:** Sweep-violation and SHAP-sign checks are **model-level physical diagnostics** (exposing global proxy inversion like `Mo: -0.817` and motivating monotone constraints), **NOT** selective per-prediction error flags.
+- **Validated Per-Prediction Trust Signals:** The two empirically validated per-prediction reliability signals are:
+  1. **Out-of-Domain (OOD) detector** (`k=3` nearest training alloys in standardized space, 95th percentile LOO threshold): genuinely separates harder cases (**In-Domain RMSE = `0.310`**, $R^2 = 0.684$ vs **OOD RMSE = `0.379`**, $R^2 = 0.513$).
+  2. **Cross-conformal prediction intervals**: achieves calibrated empirical coverage (**`81.8%`** at 80% nominal, **`90.8%`** at 90% nominal).
+- Accordingly, the Phase 4 digital twin's verdict card centers on **ground truth (when available), conformal prediction interval, and OOD status** rather than sweep/SHAP-sign error flags.

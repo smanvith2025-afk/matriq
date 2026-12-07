@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MATRIQ Trust Report — nickel_creep_v1</title>
+<style>
+  :root { --bg:#f8fafc; --fg:#0f172a; --card:#ffffff; --border:#cbd5e1; --muted:#475569; --pass-bg:#dcfce7; --pass-fg:#166534; --fail-bg:#fee2e2; --fail-fg:#991b1b; --warn-bg:#fef3c7; --warn-bd:#f59e0b; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#0f172a; --fg:#f1f5f9; --card:#1e293b; --border:#334155; --muted:#94a3b8; --pass-bg:#14532d; --pass-fg:#bbf7d0; --fail-bg:#7f1d1d; --fail-fg:#fecaca; --warn-bg:#451a03; --warn-bd:#d97706; }
+  }
+  body { font-family: system-ui, -apple-system, sans-serif; background:var(--bg); color:var(--fg); margin:0; padding:2rem 1rem; line-height:1.5; }
+  main { max-width: 1120px; margin: 0 auto; }
+  h1, h2 { margin-top: 0; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:1.25rem; margin-bottom:1.25rem; }
+  .card.warn { border-left:5px solid var(--warn-bd); background: color-mix(in srgb, var(--warn-bg) 28%, var(--card)); }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap:1rem; margin-bottom:1rem; }
+  .kpi { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:0.9rem; }
+  .kpi .lbl { font-size:0.8rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.04em; }
+  .kpi .val { font-size:1.55rem; font-weight:700; margin:0.2rem 0; }
+  .kpi .sub { font-size:0.82rem; color:var(--muted); }
+  table { width:100%; border-collapse:collapse; font-size:0.9rem; }
+  th, td { border-bottom:1px solid var(--border); padding:0.55rem 0.5rem; text-align:left; vertical-align:top; }
+  th { font-size:0.8rem; text-transform:uppercase; color:var(--muted); }
+  .badge { display:inline-block; padding:0.1rem 0.45rem; border-radius:999px; font-size:0.75rem; font-weight:700; }
+  .badge.pass { background:var(--pass-bg); color:var(--pass-fg); }
+  .badge.fail { background:var(--fail-bg); color:var(--fail-fg); }
+  .note { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header class="card">
+    <h1>MATRIQ Trust Report</h1>
+    <p class="note">Rule Pack: <strong>Ni-Based Single-Crystal Superalloy Creep Rupture Metallurgy Rules</strong> (<code>nickel_creep_v1</code> v1.0.0) |
+       Default Model: <code>xgb_fixed_all_rules</code> | Generated: 2026-12-07T09:09:01.952165+00:00</p>
+  </header>
+
+  <section class="grid">
+    <div class="kpi"><div class="lbl">Dataset Size</div><div class="val">377 tests</div><div class="sub">139 distinct alloys</div></div>
+    <div class="kpi"><div class="lbl">Random-Split Leakage</div><div class="val">84.2%</div><div class="sub">Test rows sharing alloy with train</div></div>
+    <div class="kpi"><div class="lbl">Rules Passed (Before &rarr; Fixed)</div><div class="val">5/6 &rarr; 6/6</div><div class="sub">Threshold: SHAP consistency &ge; 0.50</div></div>
+    <div class="kpi"><div class="lbl">Alloy-Grouped R² (Before &rarr; Fixed)</div><div class="val">0.647 &rarr; 0.665</div><div class="sub">RMSE: 0.317 &rarr; 0.310</div></div>
+  </section>
+
+  
+        <section class="card warn">
+          <h2>Headline Fair-Testing Finding: Cross-Generation Extrapolation (LOGO)</h2>
+          <p>Generation-grouped LOGO drops unconstrained XGBoost to R2 = -0.275 (95% CI [-0.645, -0.054]) on Gen 1 (Re = 0, Ru = 0), proving standard alloy-grouped CV still understates real cross-generation extrapolation difficulty.</p>
+          <table>
+            <thead><tr><th>Held-Out Generation</th><th>Tests (Alloys)</th><th>XGBoost R² [95% CI]</th><th>RMSE (log10 h)</th><th>Within 2×</th></tr></thead>
+            <tbody><tr><td>Gen 1 (Re = 0, Ru = 0)</td><td>105 (33)</td><td>-0.275 [-0.645, -0.054]</td><td>0.570</td><td>40.0%</td></tr><tr><td>Gen 2 (0 &lt; Re &lt;= 4 wt%, Ru = 0)</td><td>153 (72)</td><td>0.345 [0.215, 0.450]</td><td>0.464</td><td>57.5%</td></tr><tr><td>Gen 3 (Re &gt; 4 wt%, Ru = 0)</td><td>83 (23)</td><td>-0.196 [-0.782, 0.169]</td><td>0.631</td><td>44.6%</td></tr><tr><td>Gen 4+ (Ru &gt; 0)</td><td>36 (11)</td><td>0.181 [-0.397, 0.438]</td><td>0.361</td><td>66.7%</td></tr></tbody>
+          </table>
+        </section>
+
+  <section class="card">
+    <h2>Metallurgy Rule Audit Scorecard</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Feature &amp; Range</th><th>Expected Dir</th>
+          <th>Before SHAP</th><th>Before Sweep Viol.</th>
+          <th>Fixed SHAP</th><th>Fixed Sweep Viol.</th>
+          <th>Primary Literature Reference</th>
+        </tr>
+      </thead>
+      <tbody><tr><td><strong>temperature_C</strong><br><small>HARD | 750.0–1200.0 deg C</small></td><td>-1 (shortens life)</td><td>+0.930 <span class="badge pass">PASS</span></td><td>19.8%</td><td>+0.957 <span class="badge pass">PASS</span></td><td>0.0%</td><td><small>Reed, Roger C. (2006). The Superalloys: Fundamentals and Applications. Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep) [DOI: 10.1017/CBO9780511541285]</small></td></tr><tr><td><strong>stress_MPa</strong><br><small>HARD | 70.0–840.0 MPa</small></td><td>-1 (shortens life)</td><td>+0.788 <span class="badge pass">PASS</span></td><td>23.4%</td><td>+0.935 <span class="badge pass">PASS</span></td><td>0.0%</td><td><small>Reed, Roger C. (2006). The Superalloys: Fundamentals and Applications. Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep) [DOI: 10.1017/CBO9780511541285]</small></td></tr><tr><td><strong>Re</strong><br><small>SOFT | 0.0–7.5 wt%</small></td><td>+1 (increases life)</td><td>+0.778 <span class="badge pass">PASS</span></td><td>12.6%</td><td>+0.961 <span class="badge pass">PASS</span></td><td>0.0%</td><td><small>Giamei, A. F.; Anton, D. L. (1985). Rhenium additions to a Ni-base superalloy: Effects on microstructure. Metallurgical Transactions A, Vol. 16, Issue 11 [DOI: 10.1007/BF02662400]</small></td></tr><tr><td><strong>W</strong><br><small>SOFT | 0.0–18.6 wt%</small></td><td>+1 (increases life)</td><td>+0.846 <span class="badge pass">PASS</span></td><td>22.6%</td><td>+0.966 <span class="badge pass">PASS</span></td><td>0.0%</td><td><small>Pollock, Tresa M.; Tin, Sammy (2006). Nickel-Based Superalloys for Advanced Turbine Engines: Chemistry, Microstructure and Properties. Journal of Propulsion and Power, Vol. 22, Issue 2 [DOI: 10.2514/1.18239]</small></td></tr><tr><td><strong>Ta</strong><br><small>SOFT | 0.0–12.01 wt%</small></td><td>+1 (increases life)</td><td>+0.899 <span class="badge pass">PASS</span></td><td>23.2%</td><td>+0.956 <span class="badge pass">PASS</span></td><td>0.0%</td><td><small>Nathal, M. V.; Ebert, L. J. (1985). The Influence of Cobalt, Tantalum, and Tungsten on the Elevated Temperature Mechanical Properties of Single Crystal Nickel-Base Superalloys. Metallurgical Transactions A, Vol. 16A, No. 10 (NASA Technical Report) [DOI: N/A (NASA TM / Metall. Trans. A 16A:1863-1870)]</small></td></tr><tr><td><strong>Mo</strong><br><small>SOFT | 0.0–7.45 wt%</small></td><td>+1 (increases life)</td><td>-0.817 <span class="badge fail">FAIL</span></td><td>32.4%</td><td>+0.952 <span class="badge pass">PASS</span></td><td>0.0%</td><td><small>Zhang, Jian; Li, Jinguo; Jin, Tao; Sun, Xiaofeng; Hu, Zhuangqi (2010). Effect of Mo concentration on creep properties of a single crystal nickel-base superalloy. Materials Science and Engineering: A, Vol. 527, Issues 13-14 [DOI: 10.1016/j.msea.2010.01.045]</small></td></tr></tbody>
+    </table>
+  </section>
+
+  
+        <section class="card">
+          <h2>Monotone Fix Impact (Nadeau–Bengio Corrected t-Test)</h2>
+          <p>Applying monotone constraints across all 6 rules (`xgb_fixed_all_rules`, default) eliminates all ceteris-paribus audit violations (0.0% wrong-direction steps) at no accuracy cost, with a small (R2 +0.0178, RMSE -0.0073), not statistically significant (p=0.443, Nadeau-Bengio df=49) difference — not claimed as statistically proven more accurate.</p>
+          <p><strong>Default Model (xgb_fixed_all_rules):</strong>
+             R² 0.647 &rarr; 0.665 (+0.0178, p = 0.443) |
+             RMSE 0.3172 &rarr; 0.3099 (-0.0073)</p>
+        </section>
+  
+        <section class="card">
+          <h2>Per-Prediction Trust Signals vs. Model-Level Diagnostics</h2>
+          <p class="note">Global perturbation-sweep flags (~100% FPR) and SHAP-sign flags (precision 25.8% vs 25.2% base rate for &gt;2x error) are model-level diagnostics, NOT reliable per-prediction error flags. Use cross-conformal intervals and the kNN-3 OOD detector as per-prediction trust signals.</p>
+          <div class="grid">
+            <div class="kpi"><div class="lbl">Cross-Conformal 80% / 90% Coverage</div><div class="val">81.8% / 90.8%</div><div class="sub">Half-width: 2.36× / 3.54×</div></div>
+            <div class="kpi"><div class="lbl">In-Domain RMSE (95.2% evals)</div><div class="val">0.310</div><div class="sub">R² = 0.684 | Within 2×: 74.4%</div></div>
+            <div class="kpi"><div class="lbl">OOD-Flagged RMSE (4.8% evals)</div><div class="val">0.379</div><div class="sub">R² = 0.513 | Within 2×: 68.9%</div></div>
+          </div>
+        </section>
+</main>
+</body>
+</html>

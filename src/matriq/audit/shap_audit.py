@@ -49,7 +49,7 @@ def run_perturbation_sweep(
       - per_rule_counts: dict keyed by feature with step/row counts for ceteris_paribus and ni_balanced
       - row_cp_violation: boolean matrix (len(X_te), len(rules)) indicating >=1 CP violation on that row
     """
-    ni_idx = feature_names.index("Ni")
+    ni_idx = feature_names.index("Ni") if "Ni" in feature_names else None
     n_te = len(X_te)
     row_cp_violation = np.zeros((n_te, len(rules)), dtype=bool)
     counts = {}
@@ -81,7 +81,7 @@ def run_perturbation_sweep(
         ni_wrong_steps = 0
         ni_total_steps = 0
         ni_rows_viol = 0
-        if feat not in ("temperature_C", "stress_MPa", "Ni"):
+        if ni_idx is not None and feat not in ("temperature_C", "stress_MPa", "Ni"):
             X_ni = np.repeat(X_te, n_grid, axis=0)
             orig_f = np.repeat(X_te[:, f_idx], n_grid)
             new_f = np.tile(grid, n_te)
@@ -117,8 +117,10 @@ def evaluate_models_audit(
     seed: int = 42,
     label: str = "xgb_unconstrained",
     fold_params_list: list[dict] | None = None,
+    rules: list[dict] | None = None,
 ) -> tuple[dict, pd.DataFrame, pd.DataFrame, list[dict]]:
     """Fit XGBoost across alloy-grouped 5x10 folds and run SHAP + perturbation audits."""
+    active_rules = rules if rules is not None else AUDITED_RULES
     X = df[feature_names].to_numpy(dtype=float)
     y = np.log10(df["life_h"].to_numpy(dtype=float))
     groups = df["alloy_id"].to_numpy()
@@ -128,13 +130,13 @@ def evaluate_models_audit(
     # Accumulators per repeat for SHAP consistency CIs and perturbation totals
     shap_per_repeat = np.zeros((n_repeats, n, len(feature_names)), dtype=float)
     pred_per_repeat = np.zeros((n_repeats, n), dtype=float)
-    cp_viol_per_repeat = np.zeros((n_repeats, n, len(AUDITED_RULES)), dtype=bool)
+    cp_viol_per_repeat = np.zeros((n_repeats, n, len(active_rules)), dtype=bool)
     pert_totals = {
         r["feature"]: {
             "cp_wrong_steps": 0, "cp_total_steps": 0, "cp_rows_violated": 0, "cp_rows_total": 0,
             "ni_wrong_steps": 0, "ni_total_steps": 0, "ni_rows_violated": 0,
         }
-        for r in AUDITED_RULES
+        for r in active_rules
     }
     fold_records = []
 
@@ -163,7 +165,7 @@ def evaluate_models_audit(
         sv = explainer.shap_values(X[te])
         shap_per_repeat[rep, te, :] = sv
 
-        fold_counts, row_viol = run_perturbation_sweep(model, X[te], X[tr], feature_names, AUDITED_RULES)
+        fold_counts, row_viol = run_perturbation_sweep(model, X[te], X[tr], feature_names, active_rules)
         cp_viol_per_repeat[rep, te, :] = row_viol
         for feat, d in fold_counts.items():
             for k, v in d.items():
@@ -176,7 +178,7 @@ def evaluate_models_audit(
 
     # Score each rule
     rules_report = []
-    for r_i, rule in enumerate(AUDITED_RULES):
+    for r_i, rule in enumerate(active_rules):
         feat = rule["feature"]
         d_exp = rule["direction"]
         f_idx = feature_names.index(feat)
@@ -206,12 +208,14 @@ def evaluate_models_audit(
             "shap_consistency_all": mean_score_all,
             "shap_consistency_all_repeat_mean": float(np.nanmean(rep_scores_all)),
             "shap_consistency_all_repeat_ci95": [
-                float(np.nanmean(rep_scores_all) - 1.96 * np.nanstd(rep_scores_all, ddof=1) / np.sqrt(n_repeats)),
-                float(np.nanmean(rep_scores_all) + 1.96 * np.nanstd(rep_scores_all, ddof=1) / np.sqrt(n_repeats)),
+                float(np.nanmean(rep_scores_all) - 1.96 * np.nanstd(rep_scores_all, ddof=1) / np.sqrt(n_repeats))
+                if n_repeats > 1 else mean_score_all,
+                float(np.nanmean(rep_scores_all) + 1.96 * np.nanstd(rep_scores_all, ddof=1) / np.sqrt(n_repeats))
+                if n_repeats > 1 else mean_score_all,
             ],
             "shap_consistency_active_gt0": mean_score_act,
             "active_row_count": int(active_mask.sum()),
-            "shap_pass": bool(mean_score_all >= rule["pass_threshold"]),
+            "shap_pass": bool(np.isfinite(mean_score_all) and mean_score_all >= rule["pass_threshold"]),
             "perturbation_cp_wrong_step_rate": float(cp_wrong_rate),
             "perturbation_cp_rows_violated_rate": float(cp_row_rate),
             "perturbation_ni_balanced_wrong_step_rate": float(ni_wrong_rate) if ni_wrong_rate is not None else None,
@@ -224,7 +228,7 @@ def evaluate_models_audit(
         "y_true_log10": y,
         "y_pred_mean_log10": mean_pred,
     })
-    for r_i, rule in enumerate(AUDITED_RULES):
+    for r_i, rule in enumerate(active_rules):
         f = rule["feature"]
         oof_df[f"shap_{f}"] = mean_shap[:, feature_names.index(f)]
         oof_df[f"cp_viol_frac_{f}"] = cp_viol_any_rate[:, r_i]
@@ -243,42 +247,48 @@ def evaluate_models_audit(
     return summary, oof_df, shap_df, fold_records
 
 
-def investigate_failures(df: pd.DataFrame, oof_df: pd.DataFrame, rules_report: list[dict]) -> dict:
+def investigate_failures(df: pd.DataFrame, oof_df: pd.DataFrame, rules_report: list[dict], target_col: str = "life_h") -> dict:
     """Investigate why any audited rule failed via correlations & partial correlation."""
-    key_cols = ["temperature_C", "stress_MPa", "Re", "W", "Ta", "Mo", "Cr", "Co", "Al", "Ti", "Ru", "Ni"]
+    candidate_cols = ["temperature_C", "stress_MPa", "Re", "W", "Ta", "Mo", "Cr", "Co", "Al", "Ti", "Ru", "Ni"]
+    key_cols = [c for c in candidate_cols if c in df.columns]
+    for r in rules_report:
+        if r["feature"] in df.columns and r["feature"] not in key_cols:
+            key_cols.append(r["feature"])
     sub = df[key_cols].copy()
-    sub["log10_life_h"] = np.log10(df["life_h"].to_numpy(dtype=float))
+    sub["log10_life_h"] = np.log10(df[target_col].to_numpy(dtype=float))
     spear = sub.corr(method="spearman")
     pear = sub.corr(method="pearson")
 
     failed_feats = [r["feature"] for r in rules_report if not r["shap_pass"]]
     investigations = {}
     for feat in failed_feats:
-        # Top correlated features with `feat`
         corrs = spear[feat].drop(labels=[feat]).sort_values(key=lambda s: s.abs(), ascending=False)
-        # Partial Spearman correlation of `feat` with log10_life_h controlling for T, stress, Re
-        ctrl_cols = [c for c in ["temperature_C", "stress_MPa", "Re", "W", "Cr"] if c != feat]
-        C = sub[ctrl_cols].to_numpy(dtype=float)
-        C_aug = np.column_stack([np.ones(len(sub)), C])
-        x_f = sub[feat].to_numpy(dtype=float)
-        y_l = sub["log10_life_h"].to_numpy(dtype=float)
-        rx = x_f - C_aug @ np.linalg.lstsq(C_aug, x_f, rcond=None)[0]
-        ry = y_l - C_aug @ np.linalg.lstsq(C_aug, y_l, rcond=None)[0]
-        partial_rho = _safe_spearman(rx, ry)
+        ctrl_cols = [c for c in ["temperature_C", "stress_MPa", "Re", "W", "Cr"] if c in df.columns and c != feat]
+        if ctrl_cols:
+            C = sub[ctrl_cols].to_numpy(dtype=float)
+            C_aug = np.column_stack([np.ones(len(sub)), C])
+            x_f = sub[feat].to_numpy(dtype=float)
+            y_l = sub["log10_life_h"].to_numpy(dtype=float)
+            rx = x_f - C_aug @ np.linalg.lstsq(C_aug, x_f, rcond=None)[0]
+            ry = y_l - C_aug @ np.linalg.lstsq(C_aug, y_l, rcond=None)[0]
+            partial_rho = _safe_spearman(rx, ry)
+        else:
+            partial_rho = float("nan")
 
-        # Subgroup check: e.g. Gen 1 (Re==0) vs Re>0 for Mo
-        re_zero = df["Re"] == 0
-        investigations[feat] = {
+        entry = {
             "raw_spearman_with_log10_life": float(spear.loc[feat, "log10_life_h"]),
-            "partial_spearman_controlling_T_S_Re_W_Cr": float(partial_rho),
+            "partial_spearman_controlling_confounders": float(partial_rho),
             "top_spearman_confounders": {str(k): float(v) for k, v in corrs.head(6).items()},
-            "shap_consistency_when_Re_eq_0": float(
-                _safe_spearman(df.loc[re_zero, feat].to_numpy(), oof_df.loc[re_zero, f"shap_{feat}"].to_numpy())
-            ),
-            "shap_consistency_when_Re_gt_0": float(
-                _safe_spearman(df.loc[~re_zero, feat].to_numpy(), oof_df.loc[~re_zero, f"shap_{feat}"].to_numpy())
-            ),
         }
+        if "Re" in df.columns and f"shap_{feat}" in oof_df.columns:
+            re_zero = df["Re"] == 0
+            entry["shap_consistency_when_Re_eq_0"] = float(
+                _safe_spearman(df.loc[re_zero, feat].to_numpy(), oof_df.loc[re_zero, f"shap_{feat}"].to_numpy())
+            )
+            entry["shap_consistency_when_Re_gt_0"] = float(
+                _safe_spearman(df.loc[~re_zero, feat].to_numpy(), oof_df.loc[~re_zero, f"shap_{feat}"].to_numpy())
+            )
+        investigations[feat] = entry
     return {
         "failed_features": failed_feats,
         "spearman_matrix_key_cols": {k: {c: float(v) for c, v in row.items()} for k, row in spear.to_dict().items()},
