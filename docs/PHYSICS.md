@@ -13,12 +13,12 @@ Given an ML-predicted rupture life $t_r$ (h), temperature $T$ ($^\circ\text{C}$,
 1. **Primary creep (saturating transient):**
    $$\varepsilon_p(t) = \varepsilon_{p0}\left(1 - e^{-t / \tau_p}\right), \qquad \varepsilon_{p0} = 0.012\;(1.2\%),\quad \tau_p = 0.08\, t_r$$
 2. **Secondary + Tertiary creep (Norton–Arrhenius rate + Kachanov–Rabotnov damage):**
-   $$\frac{d\varepsilon_c}{dt} = \dot{\varepsilon}_{\min}(1 - \omega)^{-n}, \qquad \frac{d\omega}{dt} = \frac{1}{(\phi + 1)\, t_r\, (1 - \omega)^{\phi}}$$
-   with illustrative reference exponents $n = 6.5$, $\phi = 8.5$ ($\lambda = \frac{\phi+1}{\phi+1-n} = 3.167$), and Monkman–Grant minimum creep rate calibrated so $\omega \to 1$ and $\varepsilon(t_r) \to \varepsilon_f = 0.15\;(15\%)$ at exact $t = t_r$:
+   $$\frac{d\varepsilon_c}{dt} = \dot{\varepsilon}_{\min}(1 - \omega)^{-\nu}, \qquad \frac{d\omega}{dt} = \frac{1}{(\phi + 1)\, t_r\, (1 - \omega)^{\phi}}$$
+   with illustrative reference Norton stress exponent $n = 6.5$ and damage exponents $\nu = 3.5$, $\phi = 4.5$ ($\lambda = \frac{\phi+1}{\phi+1-\nu} = 2.75$, ensuring well-conditioned float64 ODE integration near rupture), and Monkman–Grant minimum creep rate calibrated so $\omega \to 1$ and $\varepsilon(t_r) \to \varepsilon_f = 0.15\;(15\%)$ at exact $t = t_r$:
    $$\dot{\varepsilon}_{\min} = \frac{\varepsilon_f - \varepsilon_{p0}}{\lambda\, t_r}, \qquad B = \dot{\varepsilon}_{\min}\,\sigma^{-n}\exp\!\left(\frac{Q_c}{R T_K}\right)$$
    *(where $Q_c = 500\text{ kJ/mol}$ is stored as an indicative Arrhenius scale).*
 
-- **Demo verification ([`results/phase3/creep_curve_demo.json`](../results/phase3/creep_curve_demo.json)):** On held-out Gen-2 alloy `Liu2020_Row_116` (`alloy_id=42`, $982\text{ }^\circ\text{C}$, $276\text{ MPa}$, lab truth $= 119.8\text{ h}$, held-out `xgb_fixed_all_rules` prediction $= 110.11\text{ h}$), numerical integration reaches $\omega = 0.999$ at **`110.11 h`** (relative calibration error `6.9e-9`, final strain `15.00%`).
+- **Demo verification ([`results/phase3/creep_curve_demo.json`](../results/phase3/creep_curve_demo.json)):** On held-out Gen-2 alloy `Liu2020_Row_116` (`alloy_id=42`, $982\text{ }^\circ\text{C}$, $276\text{ MPa}$, lab truth $= 119.8\text{ h}$, held-out `xgb_fixed_all_rules` prediction $= 110.11\text{ h}$), numerical integration terminates at the $\omega = 0.995$ rupture event at **`110.11 h`** (relative calibration error `8.0e-9`, final strain `15.00%`).
 
 ---
 
@@ -31,7 +31,7 @@ Given an ML-predicted rupture life $t_r$ (h), temperature $T$ ($^\circ\text{C}$,
 4. **Low-stress tip handling:** Near the free tip where $\sigma_{\text{cf}} < 70\text{ MPa}$ (below the training data minimum), local ML life is queried at the `70 MPa` boundary and scaled analytically by $(70 / \sigma)^n$ so the unloaded tip does not spuriously fail.
 5. **Illustrative elongation:** Axial tip stretch $\Delta L(t) = \int_0^L \varepsilon(z, t)\, dz$ assumes decoupled 1D section creep.
 
-- **Emergent blade result ([`results/phase3/blade_1d_demo.json`](../results/phase3/blade_1d_demo.json)):** For `Liu2020_Row_116`, failure emerges organically at **`37.5%` span (`30.0 mm` from root)** where `T = 977.2 °C` and `sigma = 162.9 MPa`, yielding blade life **`180.3 h`** and illustrative tip elongation **`4.31 mm`**.
+- **Emergent blade result ([`results/phase3/blade_1d_demo.json`](../results/phase3/blade_1d_demo.json)):** For `Liu2020_Row_116`, failure emerges organically at **`37.5%` span (`30.0 mm` from root)** where `T = 977.2 °C` and `sigma = 162.9 MPa`, yielding blade life **`180.3 h`** and illustrative tip elongation **`4.65 mm`**.
 
 ---
 

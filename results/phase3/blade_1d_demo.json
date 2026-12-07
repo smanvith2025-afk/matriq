@@ -20,7 +20,7 @@
     "critical_stress_MPa": 162.9056633490598,
     "critical_temperature_C": 977.1767543009257,
     "emergent_blade_life_h": 180.34396362304688,
-    "illustrative_tip_elongation_mm_at_failure": 4.307684419884582
+    "illustrative_tip_elongation_mm_at_failure": 4.649865101270185
   },
   "time_h": [
     0.0,
@@ -76,55 +76,55 @@
   ],
   "illustrative_elongation_mm": [
     0.0,
-    0.17217311148833583,
-    0.32188590812335316,
-    0.4534569663567137,
-    0.5703643647169406,
-    0.6754143214342307,
-    0.7708754870661154,
-    0.8585859689566092,
-    0.9400386955897364,
-    1.0164495667075542,
-    1.0888119152079605,
-    1.157940078583155,
-    1.2245043009314405,
-    1.289058729714417,
-    1.3520639094238605,
-    1.4139048873996478,
-    1.4749058195782094,
-    1.5353417836009207,
-    1.5954483637129226,
-    1.6554294585217553,
-    1.7154636728694173,
-    1.7757095839935457,
-    1.8363101160267514,
-    1.897396212735544,
-    1.9590899639132207,
-    2.0215073142269144,
-    2.0847604632293715,
-    2.148960050708307,
-    2.2142172119262207,
-    2.2806455822958847,
-    2.3483633306888247,
-    2.417495305354715,
-    2.4881753873649775,
-    2.560549165410809,
-    2.6347770757369284,
-    2.7110381970017023,
-    2.7895349602536523,
-    2.870499143106575,
-    2.9541996891729325,
-    3.0409531734049198,
-    3.1311382055899184,
-    3.2252158968860214,
-    3.3237600699883303,
-    3.4275040144593736,
-    3.5374174493566315,
-    3.654844385202306,
-    3.7817826422458807,
-    3.921575454377933,
-    4.081402877465888,
-    4.307684419884582
+    0.17850253931632953,
+    0.33457708975498,
+    0.47254276464175526,
+    0.5958781933121261,
+    0.7073901590580335,
+    0.8093478920546107,
+    0.9035900940918086,
+    0.9916103031624218,
+    1.074625043765085,
+    1.1536282889233418,
+    1.2294350316642078,
+    1.3027161869674415,
+    1.3740265883310911,
+    1.4438274810849165,
+    1.5125046276525476,
+    1.5803829124916149,
+    1.6477381540786915,
+    1.714806688291388,
+    1.7817931741589745,
+    1.848876983111771,
+    1.9162174617489214,
+    1.9839583019752105,
+    2.052231208154773,
+    2.121159016370013,
+    2.190858394163938,
+    2.2614422289263607,
+    2.333021798374154,
+    2.405708806720878,
+    2.479617364800309,
+    2.554865991610581,
+    2.6315797188915626,
+    2.709892390375028,
+    2.7899492649429174,
+    2.871910060923679,
+    2.9559526218105647,
+    3.0422774495171643,
+    3.1311134529323517,
+    3.2227254196728676,
+    3.3174239784823,
+    3.4155792559847113,
+    3.5176401986708954,
+    3.6241629578726884,
+    3.735854583129229,
+    3.8536444915776302,
+    3.978811516812087,
+    4.113239037316935,
+    4.260038161849115,
+    4.425749970369014,
+    4.649865101270185
   ],
   "sections": [
     {
@@ -136,8 +136,8 @@
       "stress_MPa": 227.0514255396749,
       "temperature_C": 820.0,
       "predicted_life_h": 272.2994079589844,
-      "damage_at_failure": 0.10780203722362292,
-      "strain_at_failure_pct": 5.198864830853739,
+      "damage_at_failure": 0.17883008682522772,
+      "strain_at_failure_pct": 5.694076480361822,
       "is_critical": false
     },
     {
@@ -149,8 +149,8 @@
       "stress_MPa": 220.7168104378611,
       "temperature_C": 828.6606080575453,
       "predicted_life_h": 316.811767578125,
-      "damage_at_failure": 0.08471119154073581,
-      "strain_at_failure_pct": 4.417364561892569,
+      "damage_at_failure": 0.14177641637623728,
+      "strain_at_failure_pct": 4.834659691176508,
       "is_critical": false
     },
     {
@@ -162,8 +162,8 @@
       "stress_MPa": 214.20022504225975,
       "temperature_C": 842.7075197600161,
       "predicted_life_h": 316.811767578125,
-      "damage_at_failure": 0.08471119154073581,
-      "strain_at_failure_pct": 4.417364561892569,
+      "damage_at_failure": 0.14177641637623728,
+      "strain_at_failure_pct": 4.834659691176508,
       "is_critical": false
     },
     {
@@ -175,8 +175,8 @@
       "stress_MPa": 207.49574682370707,
       "temperature_C": 859.6264020657658,
       "predicted_life_h": 316.811767578125,
-      "damage_at_failure": 0.08471119154073581,
-      "strain_at_failure_pct": 4.417364561892569,
+      "damage_at_failure": 0.14177641637623728,
+      "strain_at_failure_pct": 4.834659691176508,
       "is_critical": false
     },
     {
@@ -188,8 +188,8 @@
       "stress_MPa": 200.59688468555274,
       "temperature_C": 878.3816211201132,
       "predicted_life_h": 311.1156311035156,
-      "damage_at_failure": 0.08706241163816641,
-      "strain_at_failure_pct": 4.498822434826386,
+      "damage_at_failure": 0.14558085450926972,
+      "strain_at_failure_pct": 4.924695378913609,
       "is_critical": false
     },
     {
@@ -201,8 +201,8 @@
       "stress_MPa": 193.49641882510488,
       "temperature_C": 898.2334056625506,
       "predicted_life_h": 441.168212890625,
-      "damage_at_failure": 0.053752761741213684,
-      "strain_at_failure_pct": 3.300606587604417,
+      "damage_at_failure": 0.09102185138084007,
+      "strain_at_failure_pct": 3.590588847606566,
       "is_critical": false
     },
     {
@@ -214,8 +214,8 @@
       "stress_MPa": 186.18638964411065,
       "temperature_C": 918.5642704774363,
       "predicted_life_h": 441.168212890625,
-      "damage_at_failure": 0.053752761741213684,
-      "strain_at_failure_pct": 3.300606587604417,
+      "damage_at_failure": 0.09102185138084007,
+      "strain_at_failure_pct": 3.590588847606566,
       "is_critical": false
     },
     {
@@ -227,8 +227,8 @@
       "stress_MPa": 178.65800480961445,
       "temperature_C": 938.8250559405909,
       "predicted_life_h": 438.55352783203125,
-      "damage_at_failure": 0.054163436183624625,
-      "strain_at_failure_pct": 3.316041502079133,
+      "damage_at_failure": 0.09170315212280311,
+      "strain_at_failure_pct": 3.607893051089735,
       "is_critical": false
     },
     {
@@ -240,8 +240,8 @@
       "stress_MPa": 170.90141376615222,
       "temperature_C": 958.5153082538437,
       "predicted_life_h": 513.9837646484375,
-      "damage_at_failure": 0.044413943132971645,
-      "strain_at_failure_pct": 2.9432735425169616,
+      "damage_at_failure": 0.07547093056241683,
+      "strain_at_failure_pct": 3.1893876350187615,
       "is_critical": false
     },
     {
@@ -253,8 +253,8 @@
       "stress_MPa": 162.9056633490598,
       "temperature_C": 977.1767543009257,
       "predicted_life_h": 180.34396362304688,
-      "damage_at_failure": 0.5167069761428247,
-      "strain_at_failure_pct": 13.442199181241287,
+      "damage_at_failure": 0.7151964131564198,
+      "strain_at_failure_pct": 13.880634925276391,
       "is_critical": true
     },
     {
@@ -266,8 +266,8 @@
       "stress_MPa": 154.65854262440914,
       "temperature_C": 994.3925382763101,
       "predicted_life_h": 201.05580139160156,
-      "damage_at_failure": 0.21206338438032646,
-      "strain_at_failure_pct": 8.249219471717826,
+      "damage_at_failure": 0.33745982876180813,
+      "strain_at_failure_pct": 8.94234280558361,
       "is_critical": false
     },
     {
@@ -279,8 +279,8 @@
       "stress_MPa": 146.1462553924645,
       "temperature_C": 1009.7891330569208,
       "predicted_life_h": 201.05580139160156,
-      "damage_at_failure": 0.21206338438032646,
-      "strain_at_failure_pct": 8.249219471717826,
+      "damage_at_failure": 0.33745982876180813,
+      "strain_at_failure_pct": 8.94234280558361,
       "is_critical": false
     },
     {
@@ -292,8 +292,8 @@
       "stress_MPa": 137.35330497051933,
       "temperature_C": 1023.0394269730593,
       "predicted_life_h": 191.30670166015625,
-      "damage_at_failure": 0.25864032033498474,
-      "strain_at_failure_pct": 9.377018057436102,
+      "damage_at_failure": 0.40364540302205176,
+      "strain_at_failure_pct": 10.092175224334115,
       "is_critical": false
     },
     {
@@ -305,8 +305,8 @@
       "stress_MPa": 128.26222626327888,
       "temperature_C": 1033.8661720187397,
       "predicted_life_h": 204.40760803222656,
-      "damage_at_failure": 0.20101692422871664,
-      "strain_at_failure_pct": 7.961290492484255,
+      "damage_at_failure": 0.32133442531233547,
+      "strain_at_failure_pct": 8.643880224882341,
       "is_critical": false
     },
     {
@@ -318,8 +318,8 @@
       "stress_MPa": 118.85308741997713,
       "temperature_C": 1042.0453113803064,
       "predicted_life_h": 194.36203002929688,
-      "damage_at_failure": 0.24075502530550497,
-      "strain_at_failure_pct": 8.960156772986553,
+      "damage_at_failure": 0.3785775151363745,
+      "strain_at_failure_pct": 9.67089937041599,
       "is_critical": false
     },
     {
@@ -331,8 +331,8 @@
       "stress_MPa": 109.10322705861051,
       "temperature_C": 1047.408882295622,
       "predicted_life_h": 193.5681915283203,
-      "damage_at_failure": 0.24501410612207464,
-      "strain_at_failure_pct": 9.061231782043562,
+      "damage_at_failure": 0.38458640956399537,
+      "strain_at_failure_pct": 9.773461727746556,
       "is_critical": false
     },
     {
@@ -344,8 +344,8 @@
       "stress_MPa": 98.98677107535917,
       "temperature_C": 1049.8472962353294,
       "predicted_life_h": 194.7969970703125,
-      "damage_at_failure": 0.2385187902978162,
-      "strain_at_failure_pct": 8.906631052409605,
+      "damage_at_failure": 0.3754127013236527,
+      "strain_at_failure_pct": 9.61648031046845,
       "is_critical": false
     },
     {
@@ -357,8 +357,8 @@
       "stress_MPa": 88.47382479501321,
       "temperature_C": 1048.1557509049553,
       "predicted_life_h": 206.3594207763672,
-      "damage_at_failure": 0.19528354387899094,
-      "strain_at_failure_pct": 7.808672718709217,
+      "damage_at_failure": 0.3129006709969069,
+      "strain_at_failure_pct": 8.484922407723735,
       "is_critical": false
     },
     {
@@ -370,8 +370,8 @@
       "stress_MPa": 77.52989697414982,
       "temperature_C": 1042.838233908128,
       "predicted_life_h": 211.56983947753906,
-      "damage_at_failure": 0.18191959482791953,
-      "strain_at_failure_pct": 7.444404457599714,
+      "damage_at_failure": 0.2930724735065817,
+      "strain_at_failure_pct": 8.103469318347543,
       "is_critical": false
     },
     {
@@ -383,8 +383,8 @@
       "stress_MPa": 66.1149788529063,
       "temperature_C": 1035.570263484945,
       "predicted_life_h": 322.4983825683594,
-      "damage_at_failure": 0.08249427396673215,
-      "strain_at_failure_pct": 4.340157722941086,
+      "damage_at_failure": 0.1381827727062961,
+      "strain_at_failure_pct": 4.749227836289172,
       "is_critical": false
     },
     {
@@ -396,8 +396,8 @@
       "stress_MPa": 54.18212389818197,
       "temperature_C": 1026.7818326053853,
       "predicted_life_h": 1176.0140380859375,
-      "damage_at_failure": 0.017351798531113016,
-      "strain_at_failure_pct": 1.729158186734911,
+      "damage_at_failure": 0.02978187721642922,
+      "strain_at_failure_pct": 1.8329263069492598,
       "is_critical": false
     },
     {
@@ -409,8 +409,8 @@
       "stress_MPa": 41.676174413808255,
       "temperature_C": 1016.7014755163523,
       "predicted_life_h": 6929.27490234375,
-      "damage_at_failure": 0.002769247135167907,
-      "strain_at_failure_pct": 0.447300687583335,
+      "damage_at_failure": 0.004778427115191164,
+      "strain_at_failure_pct": 0.4645405364642761,
       "is_critical": false
     },
     {
@@ -422,8 +422,8 @@
       "stress_MPa": 28.5318775922857,
       "temperature_C": 1005.4775849915213,
       "predicted_life_h": 81341.375,
-      "damage_at_failure": 0.00023337950090884796,
-      "strain_at_failure_pct": 0.04242756359909463,
+      "damage_at_failure": 0.00040307583625431853,
+      "strain_at_failure_pct": 0.043890557970927085,
       "is_critical": false
     },
     {
@@ -435,8 +435,8 @@
       "stress_MPa": 14.671124115557811,
       "temperature_C": 993.2166639868367,
       "predicted_life_h": 6136867.5,
-      "damage_at_failure": 3.0903128709347527e-06,
-      "strain_at_failure_pct": 0.0005682215900740139,
+      "damage_at_failure": 5.337807142291595e-06,
+      "strain_at_failure_pct": 0.0005876061165232205,
       "is_critical": false
     },
     {
@@ -448,8 +448,8 @@
       "stress_MPa": 0.0,
       "temperature_C": 980.0,
       "predicted_life_h": 244268312559616.0,
-      "damage_at_failure": 7.760458942129844e-14,
-      "strain_at_failure_pct": 1.4277778959126408e-11,
+      "damage_at_failure": 1.341149413747189e-13,
+      "strain_at_failure_pct": 1.4764989231252913e-11,
       "is_critical": false
     }
   ],

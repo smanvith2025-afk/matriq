@@ -29,7 +29,8 @@ def simulate_blade_1d(
     peak_span_frac: float = 0.68,
     n_sections: int = 25,
     n_norton: float = 6.5,
-    phi_damage: float = 8.5,
+    nu_damage: float = 3.5,
+    phi_damage: float = 4.5,
     eps_rupture_total: float = 0.15,
 ) -> dict:
     """Simulate 1D radial blade sections from root (z=0) to tip (z=L)."""
@@ -96,7 +97,7 @@ def simulate_blade_1d(
     # Using exact closed-form Kachanov-Rabotnov solution per section:
     # omega_k(t) = 1 - (1 - t / t_r,k)^(1 / (phi + 1))
     # eps_c,k(t) = eps_c_target * [1 - (1 - t / t_r,k)^(1 / lambda)]
-    lam = (phi_damage + 1.0) / (phi_damage + 1.0 - n_norton)
+    lam = (phi_damage + 1.0) / (phi_damage + 1.0 - nu_damage)
     eps_p0 = 0.012
     eps_c_target = eps_rupture_total - eps_p0
 

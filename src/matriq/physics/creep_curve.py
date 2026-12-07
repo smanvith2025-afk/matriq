@@ -25,7 +25,8 @@ def simulate_creep_curve(
     temperature_C: float,
     stress_MPa: float,
     n_norton: float = 6.5,
-    phi_damage: float = 8.5,
+    nu_damage: float = 3.5,
+    phi_damage: float = 4.5,
     q_arrhenius_kj_mol: float = 500.0,
     eps_primary: float = 0.012,
     eps_rupture_total: float = 0.15,
@@ -34,16 +35,17 @@ def simulate_creep_curve(
     """Integrate primary + secondary + tertiary creep strain & damage until rupture.
 
     Uses coupled Kachanov-Rabotnov ODEs:
-      d(eps_c)/dt = eps_dot_min * (1 - omega)^(-n)
+      d(eps_c)/dt = eps_dot_min * (1 - omega)^(-nu_damage)
       d(omega)/dt = 1 / ((phi + 1) * t_r * (1 - omega)^phi)
     with analytical Monkman-Grant calibration eps_dot_min = (eps_f - eps_p0) / (lambda * t_r),
-    where lambda = (phi + 1) / (phi + 1 - n) > 1 ensures finite rupture strain eps_f at t = t_r.
+    where lambda = (phi + 1) / (phi + 1 - nu_damage) > 1 ensures finite rupture strain eps_f at t = t_r,
+    while preserving Norton stress exponent n_norton in the Arrhenius prefactor B.
     """
     t_r = float(max(life_h, 1e-3))
-    if phi_damage + 1.0 <= n_norton:
-        raise ValueError("Require phi_damage + 1 > n_norton for finite Monkman-Grant rupture strain.")
+    if phi_damage + 1.0 <= nu_damage:
+        raise ValueError("Require phi_damage + 1 > nu_damage for finite Monkman-Grant rupture strain.")
 
-    lam = (phi_damage + 1.0) / (phi_damage + 1.0 - n_norton)
+    lam = (phi_damage + 1.0) / (phi_damage + 1.0 - nu_damage)
     eps_creep_target = max(eps_rupture_total - eps_primary, 0.01)
     eps_dot_min = eps_creep_target / (lam * t_r)
     T_K = float(temperature_C) + 273.15
@@ -54,12 +56,12 @@ def simulate_creep_curve(
     def rhs(_t: float, state: np.ndarray) -> np.ndarray:
         _, omega = state
         one_m_w = max(1.0 - omega, 1e-6)
-        deps_c = eps_dot_min * (one_m_w ** (-n_norton))
+        deps_c = eps_dot_min * (one_m_w ** (-nu_damage))
         domega = 1.0 / ((phi_damage + 1.0) * t_r * (one_m_w ** phi_damage))
         return np.array([deps_c, domega], dtype=float)
 
     def hit_rupture(_t: float, state: np.ndarray) -> float:
-        return 0.999 - state[1]
+        return 0.995 - state[1]
 
     hit_rupture.terminal = True
     hit_rupture.direction = -1.0
@@ -77,7 +79,6 @@ def simulate_creep_curve(
 
     t_end = float(sol.t_events[0][0]) if len(sol.t_events[0]) > 0 else float(sol.t[-1])
     t_grid = np.linspace(0.0, t_end, n_points)
-    # Interpolate via dense_output or numpy interp from RK45 adaptive steps
     eps_c_grid = np.interp(t_grid, sol.t, sol.y[0])
     omega_grid = np.clip(np.interp(t_grid, sol.t, sol.y[1]), 0.0, 0.999)
     eps_p_grid = eps_primary * (1.0 - np.exp(-t_grid / tau_p))
@@ -87,7 +88,7 @@ def simulate_creep_curve(
 
     strain_rate_grid = (
         (eps_primary / tau_p) * np.exp(-t_grid / tau_p)
-        + eps_dot_min * ((1.0 - omega_grid) ** (-n_norton))
+        + eps_dot_min * ((1.0 - omega_grid) ** (-nu_damage))
     )
 
     # Stage boundary markers (approximate physical transitions)
@@ -103,6 +104,7 @@ def simulate_creep_curve(
         },
         "parameters": {
             "n_norton": float(n_norton),
+            "nu_damage": float(nu_damage),
             "phi_damage": float(phi_damage),
             "monkman_grant_lambda": float(lam),
             "q_arrhenius_kj_mol": float(q_arrhenius_kj_mol),
