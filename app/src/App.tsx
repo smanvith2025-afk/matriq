@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { AlertTriangle, Sun, Moon, Layers, BarChart3, ShieldCheck, FileText } from "lucide-react";
+import { AlertTriangle, Sun, Moon, Layers, BarChart3, ShieldCheck, FileText, Film } from "lucide-react";
 import type { AlloyCasePayload, TwinBundle } from "./types";
 import { BladeScene3D } from "./components/BladeScene3D";
 import { CreepCurveChart } from "./components/CreepCurveChart";
@@ -8,9 +8,35 @@ import { LiveSliderPanel } from "./components/LiveSliderPanel";
 import { FairTestingView } from "./components/FairTestingView";
 import { ErrorBudgetView } from "./components/ErrorBudgetView";
 import { ProtocolView } from "./components/ProtocolView";
+import { IntroSequence } from "./components/IntroSequence";
+import { INTRO_STORAGE_KEY, shouldShowIntro } from "./components/introLogic";
 
 type TabId = "twin" | "fair" | "budget" | "protocol";
 type ModeId = "static" | "live";
+
+function getInitialDontShowIntro(): boolean {
+  try {
+    return window.localStorage.getItem(INTRO_STORAGE_KEY) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function getInitialShowIntro(): boolean {
+  try {
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stored = window.localStorage.getItem(INTRO_STORAGE_KEY);
+    return shouldShowIntro({
+      reducedMotion: reduced,
+      search: window.location.search,
+      storedSkip: stored,
+    });
+  } catch {
+    return false;
+  }
+}
 
 export function App() {
   const [bundle, setBundle] = useState<TwinBundle | null>(null);
@@ -22,9 +48,20 @@ export function App() {
   const [liveAlloy, setLiveAlloy] = useState<AlloyCasePayload | null>(null);
   const [liveLoading, setLiveLoading] = useState(false);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const [showIntro, setShowIntro] = useState<boolean>(getInitialShowIntro);
+  const [dontShowIntro, setDontShowIntro] = useState<boolean>(getInitialDontShowIntro);
 
   const [timeHours, setTimeHours] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  const handleToggleDontShowIntro = (skip: boolean) => {
+    setDontShowIntro(skip);
+    try {
+      window.localStorage.setItem(INTRO_STORAGE_KEY, skip ? "true" : "false");
+    } catch {
+      // ignore storage errors in restricted contexts
+    }
+  };
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -101,6 +138,17 @@ export function App() {
     }
   };
 
+  if (showIntro) {
+    return (
+      <IntroSequence
+        onComplete={() => setShowIntro(false)}
+        initialDontShowAgain={dontShowIntro}
+        onToggleDontShowAgain={handleToggleDontShowIntro}
+        dataReady={Boolean(bundle && activeAlloy)}
+      />
+    );
+  }
+
   if (loadError) {
     return (
       <main className="main-container">
@@ -165,6 +213,14 @@ export function App() {
               Live API Sliders
             </button>
           </div>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={() => setShowIntro(true)}
+            aria-label="Replay cinematic intro"
+          >
+            <Film size={14} /> Replay Intro
+          </button>
           <button
             type="button"
             className="icon-btn"

@@ -157,3 +157,9 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 - **What:** Implemented `src/matriq/reporting/build_docs.py` (`python -m matriq.reporting.build_docs`) to populate every metric, CI, $p$-value, error-budget entry, and CMSX-6 number in `README.md` and `paper/matriq_ieee.tex` directly from `results/` JSON files, alongside `tests/test_phase5_release.py` drift guards.
 - **Why:** Enforces Non-Negotiable Rule #1 (zero hand-typed numbers in reports or manuscript).
 - **Effect:** `README.md` and `paper/matriq_ieee.tex` stay bit-exact with `results/`.
+
+### D5.4 — Optional Procedural Three.js Intro Sequence (Presentational Only)
+- **What:** Added an optional 6-stage (~18.5 s) procedural Three.js intro (`app/src/components/IntroSequence.tsx`, `introLogic.ts`) preceding the dashboard: twin-engine jet takeoff -> starboard turbofan intake fly-through -> single-crystal turbine blade close-up reusing `BladeScene3D.tsx`'s `heatColor` colormap -> `MATRIQ` title -> README-grounded turbine-blade problem statement -> `Enter the Lab` button.
+- **Why:** Provides an intuitive visual story connecting jet-engine hot-section turbine blades to MATRIQ's digital twin for live viva demos without affecting loading, reproducibility, or metrics.
+- **Controls & Accessibility:** Visible `Skip Intro` button from frame 0 (`Escape` shortcut), `Don't show intro again` checkbox (`localStorage`), URL bypass (`?skipIntro=1`), automatic bypass on `prefers-reduced-motion: reduce`, non-blocking background fetch of `twin_bundle.json`, and a topbar `Replay Intro` button.
+- **Effect on Results:** **None** — purely presentational; introduces zero new numbers, models, or claims.

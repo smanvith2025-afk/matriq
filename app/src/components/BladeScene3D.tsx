@@ -42,7 +42,7 @@ function interpCurve(curve: CreepCurveData | null, t: number): { strain: number;
   };
 }
 
-function heatColor(normT: number, damage: number, isCritical: boolean, ruptured: boolean): THREE.Color {
+export function heatColor(normT: number, damage: number, isCritical: boolean, ruptured: boolean): THREE.Color {
   if (ruptured && isCritical) return new THREE.Color("#ef4444");
   const base = new THREE.Color().setHSL(0.58 - normT * 0.56, 0.78, 0.45 + 0.12 * damage);
   if (isCritical) {
