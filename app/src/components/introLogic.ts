@@ -109,3 +109,36 @@ export function getIntroStage(elapsedSec: number): IntroStageState {
     showEnterButton: true,
   };
 }
+
+export type QualityTier = "high" | "reduced" | "minimal";
+
+export const FPS_DOWNGRADE_TO_REDUCED = 28;
+export const FPS_DOWNGRADE_TO_MINIMAL = 22;
+
+/** Detect software WebGL renderers upfront so initial post-processing degrades safely. */
+export function detectInitialQualityTier(rendererName: string): QualityTier {
+  if (/(swiftshader|llvmpipe|software|microsoft basic render)/i.test(rendererName)) {
+    return "minimal";
+  }
+  return "high";
+}
+
+/** Step down post-processing fidelity if rolling frame times drop below threshold FPS. */
+export function evaluateQualityTier(
+  recentFrameDeltasMs: number[],
+  currentTier: QualityTier
+): QualityTier {
+  if (recentFrameDeltasMs.length < 16 || currentTier === "minimal") {
+    return currentTier;
+  }
+  const sum = recentFrameDeltasMs.reduce((acc, v) => acc + v, 0);
+  const avgMs = sum / recentFrameDeltasMs.length;
+  const fps = 1000.0 / Math.max(avgMs, 1.0);
+  if (currentTier === "high" && fps < FPS_DOWNGRADE_TO_REDUCED) {
+    return "reduced";
+  }
+  if (currentTier === "reduced" && fps < FPS_DOWNGRADE_TO_MINIMAL) {
+    return "minimal";
+  }
+  return currentTier;
+}
