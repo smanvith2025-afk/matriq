@@ -98,7 +98,7 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 
 ### D3.1 — Coupled Kachanov–Rabotnov Calibration & Non-Validation Framing
 - **What:** Implemented a 3-stage creep ODE (`simulate_creep_curve` via `solve_ivp` RK45) whose Monkman–Grant minimum rate $\dot{\varepsilon}_{\min}$ is calibrated analytically to hit $\omega \to 1$ at the ML model's predicted rupture life $t_r$, and placed an explicit non-validation disclaimer before equations/results in `docs/PHYSICS.md` and JSON outputs.
-- **Why:** Ensures finite rupture strain ($\varepsilon_f = 15\%$, $\lambda = 3.167$) and makes clear that calibrated curves illustrate mechanical implications rather than independently validating ML predictions.
+- **Why:** Ensures finite rupture strain ($\varepsilon_f = 15\%$, $\lambda = 2.75$ with $n_{\text{Norton}} = 6.5$, $\nu_{\text{damage}} = 3.5$, $\phi_{\text{damage}} = 4.5$ for well-conditioned `float64` near-rupture integration) and makes clear that calibrated curves illustrate mechanical implications rather than independently validating ML predictions.
 - **Effect:** Relative calibration error $< 10^{-8}$ (`110.11 h` simulated vs `110.11 h` target on demo alloy).
 
 ### D3.2 — Primary Literature Benchmarks & Honest Flagging in Physics Audit
@@ -110,6 +110,11 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 - **What:** Reported both ML-perturbed SD and reduced-order physics-proxy SD ($n=8.0$, $Q=500\text{ kJ/mol}$) for $\pm 3\text{ °C}$ and $\pm 1\%$ stress errors, plus an explicit reduced-order $\cos(\theta)^{-2}$ misalignment proxy.
 - **Why:** Piecewise-constant XGBoost splits dampen small $\pm 1\%$ stress perturbations (`0.0122` ML SD vs `0.0349` physics SD), so reporting only ML perturbations would understate load sensitivity.
 - **Effect:** Ranked budget clearly shows epistemic (`0.3099`), unmodeled HT (`0.2791`), and repeat scatter (`0.1941`) dominate measurement errors (`0.035–0.087`).
+
+### D3.4 — Physical-Book Verification of Reed (2006) Citation
+- **What:** Updated `temperature_C` and `stress_MPa` rule citations in `rules/nickel_creep.yaml` and `docs/AUDIT.md` from Sec. 3.3.1 (now kept as secondary reference for CMSX-4 single-crystal deformation regimes, pp. 171–187) to **Primary: Sec. 1.3.1** (pp. 14–18, Monkman–Grant Eq. 1.8 and Larson–Miller Eq. 1.11, Fig. 1.16), and removed the pending-confirmation flag.
+- **Why:** Direct verification from the physical copy of Reed (2006) showed Sec. 3.3.1 only discusses CMSX-4 deformation regimes, whereas Sec. 1.3.1 directly formulates the temperature/stress rupture-life relationship.
+- **Effect:** Resolves the pending citation audit item and updates regenerated Trust Report outputs (`results/phase2/trust_report.{json,html}`).
 
 
 

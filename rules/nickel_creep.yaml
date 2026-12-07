@@ -23,10 +23,10 @@ rules:
       authors: "Reed, Roger C."
       year: 2006
       title: "The Superalloys: Fundamentals and Applications"
-      venue: "Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep)"
-      pages: "121-216 (Sec. 3.3.1 starts pp. 170-171)"
+      venue: "Cambridge University Press (Primary: Sec. 1.3.1 'Larson-Miller approach for the ranking of creep performance'; Secondary: Sec. 3.3.1 CMSX-4 creep deformation regimes)"
+      pages: "pp. 14-18 (Eqs. 1.8 & 1.11, Fig. 1.16); secondary Sec. 3.3.1 pp. 171-187"
       doi: "10.1017/CBO9780511541285"
-      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled — pending user confirmation via library."
+      evidence_note: "Verified directly from physical copy of Reed (2006) by project author: Sec. 1.3.1 (pp. 14-18) states Monkman-Grant (Eq. 1.8, t_r * eps_dot_ss = B) and derives Larson-Miller (Eq. 1.11, T[E + log10(t_r)] = P, Fig. 1.16), directly tying temperature and stress to rupture life; Sec. 3.3.1 (pp. 171-187) retained as secondary reference for CMSX-4 single-crystal deformation regimes (tertiary, primary, rafting)."
 
   - feature: stress_MPa
     direction: -1
@@ -40,10 +40,10 @@ rules:
       authors: "Reed, Roger C."
       year: 2006
       title: "The Superalloys: Fundamentals and Applications"
-      venue: "Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep)"
-      pages: "121-216 (Sec. 3.3.1 starts pp. 170-171)"
+      venue: "Cambridge University Press (Primary: Sec. 1.3.1 'Larson-Miller approach for the ranking of creep performance'; Secondary: Sec. 3.3.1 CMSX-4 creep deformation regimes)"
+      pages: "pp. 14-18 (Eqs. 1.8 & 1.11, Fig. 1.16); secondary Sec. 3.3.1 pp. 171-187"
       doi: "10.1017/CBO9780511541285"
-      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled — pending user confirmation via library."
+      evidence_note: "Verified directly from physical copy of Reed (2006) by project author: Sec. 1.3.1 (pp. 14-18) states Monkman-Grant (Eq. 1.8, t_r * eps_dot_ss = B) and derives Larson-Miller (Eq. 1.11, T[E + log10(t_r)] = P, Fig. 1.16), directly tying temperature and stress to rupture life; Sec. 3.3.1 (pp. 171-187) retained as secondary reference for CMSX-4 single-crystal deformation regimes (tertiary, primary, rafting)."
 
   - feature: Re
     direction: 1

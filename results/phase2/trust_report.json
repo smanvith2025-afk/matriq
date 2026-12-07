@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_utc": "2026-12-07T09:09:01.952165+00:00",
+    "generated_utc": "2026-12-07T09:24:52.433882+00:00",
     "matriq_version": "0.1.0",
     "mode": "precomputed_phase1",
     "dataset_path": "data\\processed\\headline_creep.csv",
@@ -128,7 +128,7 @@
         "shap_threshold": 0.5,
         "mechanism": "Thermally activated dislocation climb, gamma-prime coarsening, and Arrhenius diffusivity accelerate creep damage.",
         "caveat": "Valid across the high-temperature creep regime; excludes cryogenic/low-T anomalies.",
-        "reference": "Reed, Roger C. (2006). The Superalloys: Fundamentals and Applications. Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep) [DOI: 10.1017/CBO9780511541285]",
+        "reference": "Reed, Roger C. (2006). The Superalloys: Fundamentals and Applications. Cambridge University Press (Primary: Sec. 1.3.1 'Larson-Miller approach for the ranking of creep performance'; Secondary: Sec. 3.3.1 CMSX-4 creep deformation regimes) [DOI: 10.1017/CBO9780511541285]",
         "before": {
           "shap_consistency_all": 0.929954685721051,
           "shap_consistency_active_gt0": 0.929954685721051,
@@ -159,7 +159,7 @@
         "shap_threshold": 0.5,
         "mechanism": "Higher applied tensile stress increases Norton power-law creep strain rate and accelerates rupture.",
         "caveat": "Valid for positive tensile creep stresses within empirical test envelope.",
-        "reference": "Reed, Roger C. (2006). The Superalloys: Fundamentals and Applications. Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep) [DOI: 10.1017/CBO9780511541285]",
+        "reference": "Reed, Roger C. (2006). The Superalloys: Fundamentals and Applications. Cambridge University Press (Primary: Sec. 1.3.1 'Larson-Miller approach for the ranking of creep performance'; Secondary: Sec. 3.3.1 CMSX-4 creep deformation regimes) [DOI: 10.1017/CBO9780511541285]",
         "before": {
           "shap_consistency_all": 0.7875790646702674,
           "shap_consistency_active_gt0": 0.7875790646702674,
