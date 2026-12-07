@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "matriq"
+version = "0.1.0"
+description = "Metallurgy-audited ML framework and reduced-order virtual creep-test lab for Ni-based single-crystal superalloys"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = [
+    "numpy==2.5.5",
+    "pandas==2.3.3",
+    "scipy==1.16.3",
+    "openpyxl==3.1.5",
+    "xlrd==2.0.2",
+    "scikit-learn==1.9.1",
+    "xgboost==3.4.1",
+    "shap==0.54.1",
+    "pyyaml==6.0.4",
+    "matplotlib==3.11.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "pypdf==7.3.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

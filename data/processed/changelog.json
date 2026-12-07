@@ -1,0 +1,14 @@
+{
+  "generated_utc": "2026-12-07T07:02:55.798736+00:00",
+  "base_file": "data/processed/liu2020_clean.csv",
+  "extra_file": "data/processed/taylor2023_sc_creep_clean.csv",
+  "output_file": "data/processed/merged_creep.csv",
+  "operations": [
+    "Standardized base (266 rows) and extra (414 rows) to wt%, C, hours.",
+    "Element schema mode='union': 21 elements (extra-only=['Fe', 'Ir', 'Mn', 'Ru', 'Si', 'V', 'Zr']).",
+    "Removed 266 cross-dataset duplicates (life diff <= 5%).",
+    "Kept and flagged 0 cross-dataset conflicts (life diff > 5%) with flag='conflict_with_base'.",
+    "Detected 8 internal base matches and 33 internal extra matches (retained for audit).",
+    "Assigned alloy_id across 414 merged rows -> 154 distinct alloys (connected-component match=True)."
+  ]
+}

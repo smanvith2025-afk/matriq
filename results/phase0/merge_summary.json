@@ -1,0 +1,57 @@
+{
+  "generated_utc": "2026-12-07T07:02:55.798736+00:00",
+  "element_mode": "union",
+  "elements_used": [
+    "Al",
+    "B",
+    "C",
+    "Co",
+    "Cr",
+    "Fe",
+    "Hf",
+    "Ir",
+    "Mn",
+    "Mo",
+    "Nb",
+    "Ni",
+    "Re",
+    "Ru",
+    "Si",
+    "Ta",
+    "Ti",
+    "V",
+    "W",
+    "Y",
+    "Zr"
+  ],
+  "elements_only_in_base": [],
+  "elements_only_in_extra": [
+    "Fe",
+    "Ir",
+    "Mn",
+    "Ru",
+    "Si",
+    "V",
+    "Zr"
+  ],
+  "tolerances": {
+    "TOL_TEMP_C": 1.0,
+    "TOL_STRESS_REL": 0.01,
+    "TOL_COMP_WT": 0.15,
+    "TOL_LIFE_REL": 0.05
+  },
+  "base_rows": 266,
+  "extra_rows": 414,
+  "cross_duplicates_removed": 266,
+  "cross_conflicts_flagged": 0,
+  "internal_base_matches": 8,
+  "internal_extra_matches": 33,
+  "merged_rows": 414,
+  "distinct_alloys": 154,
+  "alloy_id_clustering_check": {
+    "greedy_distinct_alloys": 154,
+    "connected_components_distinct_alloys": 154,
+    "exact_partition_match": true
+  },
+  "random_split_leakage_5x10": 0.8340434910373199
+}

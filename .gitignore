@@ -1,0 +1,23 @@
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Raw downloaded data (do not redistribute upstream files whose licences are unspecified)
+data/raw/*
+!data/raw/MANIFEST.json
+!data/raw/README.md
+!data/raw/.gitkeep
+
+# OS & editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

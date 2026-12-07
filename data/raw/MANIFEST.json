@@ -1,0 +1,110 @@
+{
+  "generated_utc": "2026-12-07T06:59:05.877539+00:00",
+  "notes": "Raw files are never modified after acquisition. Taylor & Conduit (2023) CSVs were extracted verbatim from alloy_database.zip via HTTP Range requests and verified against ZIP CRC32 checksums.",
+  "files": [
+    {
+      "dataset": "Liu et al. (2020)",
+      "doi": "10.1016/j.actamat.2020.05.001",
+      "local_path": "liu2020/creeplife_superalloy_root.xlsx",
+      "source_url": "https://raw.githubusercontent.com/wujunming1/mla-shu/123acdbf5e6fd9a85398e3366fafa6a4aba4d01f/creeplife_superalloy.xlsx",
+      "git_commit": "123acdbf5e6fd9a85398e3366fafa6a4aba4d01f",
+      "licence": "Unspecified on GitHub (wujunming1/mla-shu); not redistributed in git",
+      "retrieved_utc": "2026-12-07T06:59:00.735131+00:00",
+      "size_bytes": 226703,
+      "sha256": "1d906157f7b3883f81e16e8d967d8c71a30aa9cc348a224753ca89d646c8ff08",
+      "md5": "b87ab752441e4c1f357e9ab55e777027"
+    },
+    {
+      "dataset": "Liu et al. (2020)",
+      "doi": "10.1016/j.actamat.2020.05.001",
+      "local_path": "liu2020/creeplife_superalloy_datafiles.xlsx",
+      "source_url": "https://raw.githubusercontent.com/wujunming1/mla-shu/123acdbf5e6fd9a85398e3366fafa6a4aba4d01f/%E4%BB%A3%E7%A0%81/data_files/creeplife_superalloy.xlsx",
+      "git_commit": "123acdbf5e6fd9a85398e3366fafa6a4aba4d01f",
+      "licence": "Unspecified on GitHub (wujunming1/mla-shu); not redistributed in git",
+      "retrieved_utc": "2026-12-07T06:59:00.741059+00:00",
+      "size_bytes": 60146,
+      "sha256": "063c70e149824782c8626802a41cdd4b8a8ac17b97b924e496d38a3229a42011",
+      "md5": "0cca2c6e564299742f5d2b6d3db34b74"
+    },
+    {
+      "dataset": "Liu et al. (2020)",
+      "doi": "10.1016/j.actamat.2020.05.001",
+      "local_path": "liu2020/multiscale_creep_revision.xlsx",
+      "source_url": "https://raw.githubusercontent.com/wujunming1/mla-shu/123acdbf5e6fd9a85398e3366fafa6a4aba4d01f/%E4%BB%A3%E7%A0%81/data_files/%E5%A4%9A%E5%B0%BA%E5%BA%A6%E6%A0%B7%E6%9C%AC_creep_revision.xlsx",
+      "git_commit": "123acdbf5e6fd9a85398e3366fafa6a4aba4d01f",
+      "licence": "Unspecified on GitHub (wujunming1/mla-shu); not redistributed in git",
+      "retrieved_utc": "2026-12-07T06:59:00.743791+00:00",
+      "size_bytes": 61510,
+      "sha256": "5609622ebbb3a05c3bce5f94c47051505516146d66376ac625db9303f4833bd2",
+      "md5": "61088526157efe76d1d724d1320e3675"
+    },
+    {
+      "dataset": "Liu et al. (2020)",
+      "doi": "10.1016/j.actamat.2020.05.001",
+      "local_path": "liu2020/8_new_validated_revision.xlsx",
+      "source_url": "https://raw.githubusercontent.com/wujunming1/mla-shu/123acdbf5e6fd9a85398e3366fafa6a4aba4d01f/8-new%20validated%20instance_revision.xlsx",
+      "git_commit": "123acdbf5e6fd9a85398e3366fafa6a4aba4d01f",
+      "licence": "Unspecified on GitHub (wujunming1/mla-shu); not redistributed in git",
+      "retrieved_utc": "2026-12-07T06:59:00.747278+00:00",
+      "size_bytes": 38268,
+      "sha256": "ab2dfebd43c75e7725f45c412ec5c04326d54531558520d6f56dacad5a206cd9",
+      "md5": "a5e6be76e78d06729826d791b80a7397"
+    },
+    {
+      "dataset": "Taylor & Conduit (2023) - Superalloy Database",
+      "doi": "10.17863/CAM.92063",
+      "handle": "https://www.repository.cam.ac.uk/handle/1810/344679",
+      "local_path": "taylor2023/alloy_spreadsheet_v3.1.csv",
+      "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/5cf35ed6-2bfc-4cdd-8c5d-d15e365b71a5/content",
+      "archive_member": "alloy_database/alloy_spreadsheet_v3.1.csv",
+      "archive_md5": "7f0c7fe5e8806da072971dbf80ac1eaa",
+      "member_crc32": "150b726b",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "retrieved_utc": "2026-12-07T06:59:00.762569+00:00",
+      "size_bytes": 1313729,
+      "sha256": "2bb34fada006db17dc727f6f620d2b4a8678e8d7bdecb1c054917a5ee235a92d",
+      "md5": "992dfea0c3edd791efcbe101882df214"
+    },
+    {
+      "dataset": "Taylor & Conduit (2023) - Superalloy Database",
+      "doi": "10.17863/CAM.92063",
+      "handle": "https://www.repository.cam.ac.uk/handle/1810/344679",
+      "local_path": "taylor2023/alloy_spreadsheet_v3.1_input.csv",
+      "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/5cf35ed6-2bfc-4cdd-8c5d-d15e365b71a5/content",
+      "archive_member": "alloy_database/alloy_spreadsheet_v3.1_input.csv",
+      "archive_md5": "7f0c7fe5e8806da072971dbf80ac1eaa",
+      "member_crc32": "9dfcfd63",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "retrieved_utc": "2026-12-07T06:59:00.772961+00:00",
+      "size_bytes": 1018272,
+      "sha256": "bae29eae1ef22adb297bf3b3e194a45d0bb886c8e1d626f1df1c7ffc8f6bf4b4",
+      "md5": "14fc842bf36d1bef1f8893d0230d8a79"
+    },
+    {
+      "dataset": "Taylor & Conduit (2023) - Superalloy Database",
+      "doi": "10.17863/CAM.92063",
+      "handle": "https://www.repository.cam.ac.uk/handle/1810/344679",
+      "local_path": "taylor2023/README.txt",
+      "source_url": "https://api.repository.cam.ac.uk/server/api/core/bitstreams/5cf35ed6-2bfc-4cdd-8c5d-d15e365b71a5/content",
+      "archive_member": "alloy_database/README.txt",
+      "archive_md5": "7f0c7fe5e8806da072971dbf80ac1eaa",
+      "member_crc32": "bdd3f3cb",
+      "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+      "retrieved_utc": "2026-12-07T06:59:00.778820+00:00",
+      "size_bytes": 2688,
+      "sha256": "8a8fe24e5952b800c5b8325c9eb5d9115faef6dbde2315f38738b11c1e399de0",
+      "md5": "94631f53afce100d297c4a4f75195a04"
+    },
+    {
+      "dataset": "Taylor & Conduit (2023) - arXiv Preprint",
+      "doi": "10.48550/arXiv.2212.06755",
+      "local_path": "taylor2023/arxiv_2212.06755.pdf",
+      "source_url": "https://arxiv.org/pdf/2212.06755",
+      "licence": "arXiv / CC BY 4.0 (associated with Apollo handle 1810/350299)",
+      "retrieved_utc": "2026-12-07T06:59:05.857715+00:00",
+      "size_bytes": 2588169,
+      "sha256": "fb15b237073a1cae3375118bf9a28fcd1245d1f28e7ffb8738fdd1add71fcd30",
+      "md5": "619a0bd198152d2d720c23f8c2444f29"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+title: "MATRIQ: Metallurgy-Audited ML Framework and Reduced-Order Virtual Creep-Test Lab for Ni-Based Single-Crystal Superalloys"
+message: "If you use MATRIQ in your research, please cite this software and the underlying public datasets documented in DATA_CARD.md."
+type: software
+authors:
+  - name: "MATRIQ Research Project"
+license: MIT
+version: 0.1.0-phase0
+date-released: "2026-12-07"
+references:
+  - type: article
+    title: "Predicting creep rupture life of Ni-based single crystal superalloys using divide-and-conquer approach based machine learning"
+    authors:
+      - family-names: Liu
+        given-names: Yue
+      - family-names: Wu
+        given-names: Junming
+      - family-names: Wang
+        given-names: Zhichao
+      - family-names: Lu
+        given-names: Xiao-Gang
+      - family-names: Avdeev
+        given-names: Maxim
+      - family-names: Shi
+        given-names: Siqi
+      - family-names: Wang
+        given-names: Chongyu
+      - family-names: Yu
+        given-names: Tao
+    journal: "Acta Materialia"
+    volume: 195
+    start: 454
+    end: 467
+    year: 2020
+    doi: "10.1016/j.actamat.2020.05.001"
+  - type: article
+    title: "Machine learning superalloy microchemistry and creep strength from physical descriptors"
+    authors:
+      - family-names: Taylor
+        given-names: Patrick L.
+      - family-names: Conduit
+        given-names: Gareth J.
+    journal: "Computational Materials Science"
+    volume: 227
+    year: 2023
+    doi: "10.1016/j.commatsci.2023.112265"

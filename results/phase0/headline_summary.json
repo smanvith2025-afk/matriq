@@ -1,0 +1,381 @@
+{
+  "generated_utc": "2026-12-07T07:21:53.931250+00:00",
+  "input_merged_rows": 414,
+  "input_merged_alloys": 154,
+  "exclusions": {
+    "temp_anomaly_total": 14,
+    "temp_1800F_US4719080": 10,
+    "temp_low_204_315": 4,
+    "comp_sum_outside_97_103": 6,
+    "commercial_datasheet_total": 23,
+    "commercial_datasheet_valid_comp": 17
+  },
+  "headline": {
+    "rows": 377,
+    "distinct_alloys": 139,
+    "source_breakdown": {
+      "base": 252,
+      "extra": 125
+    },
+    "experimental_commercial_flag_0_kept": 26,
+    "active_elements": [
+      "Al",
+      "B",
+      "C",
+      "Co",
+      "Cr",
+      "Hf",
+      "Ir",
+      "Mo",
+      "Nb",
+      "Ni",
+      "Re",
+      "Ru",
+      "Si",
+      "Ta",
+      "Ti",
+      "W",
+      "Y",
+      "Zr"
+    ],
+    "zero_variance_elements_excluded_from_features": [
+      "Fe",
+      "Mn",
+      "V"
+    ],
+    "rows_per_generation": {
+      "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 153,
+      "Gen 1 (Re = 0, Ru = 0)": 105,
+      "Gen 3 (Re > 4 wt%, Ru = 0)": 83,
+      "Gen 4+ (Ru > 0)": 36
+    },
+    "alloys_per_generation": {
+      "Gen 1 (Re = 0, Ru = 0)": 33,
+      "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 72,
+      "Gen 3 (Re > 4 wt%, Ru = 0)": 23,
+      "Gen 4+ (Ru > 0)": 11
+    },
+    "random_split_leakage_5x10": 0.8419087719298244,
+    "scatter_floor": {
+      "genuine_repeat_tests_same_ht": {
+        "n_repeated_groups": 3,
+        "rows_in_repeated_groups": 6,
+        "degrees_of_freedom": 3,
+        "pooled_within_group_sd_log10": 0.19414063285736324,
+        "pooled_factor_spread": 1.5636539017002666,
+        "dataset_rmse_floor_log10": 0.017318345249238174,
+        "dataset_mae_floor_log10": 0.0013838820510004412,
+        "dataset_r2_ceiling": 0.9990181529795351,
+        "groups": [
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_72",
+              "Liu2020_Row_75"
+            ],
+            "temp_C": 982.0,
+            "stress_MPa": 207.0,
+            "life_min_h": 76.8,
+            "life_max_h": 81.5,
+            "log10_sd": 0.018240801385879458
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_81",
+              "Liu2020_Row_88"
+            ],
+            "temp_C": 871.0,
+            "stress_MPa": 414.0,
+            "life_min_h": 86.4,
+            "life_max_h": 90.8,
+            "log10_sd": 0.01525378246690899
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "SRR99"
+            ],
+            "temp_C": 750.0,
+            "stress_MPa": 800.0,
+            "life_min_h": 105.0,
+            "life_max_h": 313.0,
+            "log10_sd": 0.3354196643967459
+          }
+        ]
+      },
+      "all_identical_core_inputs_incl_ht_variants": {
+        "n_repeated_groups": 21,
+        "rows_in_repeated_groups": 47,
+        "degrees_of_freedom": 26,
+        "pooled_within_group_sd_log10": 0.2790687020721888,
+        "pooled_factor_spread": 1.9013790397851151,
+        "dataset_rmse_floor_log10": 0.07328703158378355,
+        "dataset_mae_floor_log10": 0.018197329174677715,
+        "dataset_r2_ceiling": 0.9824173106603643,
+        "groups": [
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_72",
+              "Liu2020_Row_75"
+            ],
+            "temp_C": 982.0,
+            "stress_MPa": 207.0,
+            "life_min_h": 76.8,
+            "life_max_h": 81.5,
+            "log10_sd": 0.018240801385879458
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_81",
+              "Liu2020_Row_88"
+            ],
+            "temp_C": 871.0,
+            "stress_MPa": 414.0,
+            "life_min_h": 86.4,
+            "life_max_h": 90.8,
+            "log10_sd": 0.01525378246690899
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_195",
+              "Liu2020_Row_84"
+            ],
+            "temp_C": 871.0,
+            "stress_MPa": 448.5,
+            "life_min_h": 89.2,
+            "life_max_h": 502.3,
+            "log10_sd": 0.5307531646945163
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_112",
+              "Liu2020_Row_156"
+            ],
+            "temp_C": 982.0,
+            "stress_MPa": 220.8,
+            "life_min_h": 114.5,
+            "life_max_h": 276.7,
+            "log10_sd": 0.27096591537562226
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_128",
+              "Liu2020_Row_162"
+            ],
+            "temp_C": 982.0,
+            "stress_MPa": 220.8,
+            "life_min_h": 173.5,
+            "life_max_h": 304.6,
+            "log10_sd": 0.1728384074205662
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_142",
+              "Liu2020_Row_168"
+            ],
+            "temp_C": 1040.0,
+            "stress_MPa": 137.2,
+            "life_min_h": 232.2,
+            "life_max_h": 333.5,
+            "log10_sd": 0.11118096094777234
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "Liu2020_Row_203",
+              "Liu2020_Row_213"
+            ],
+            "temp_C": 1040.0,
+            "stress_MPa": 137.2,
+            "life_min_h": 555.5,
+            "life_max_h": 611.1,
+            "log10_sd": 0.02929417560769413
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "CMSX-2-HG-T1",
+              "CMSX-2-HG-T2"
+            ],
+            "temp_C": 760.0,
+            "stress_MPa": 750.0,
+            "life_min_h": 569.0,
+            "life_max_h": 1048.5,
+            "log10_sd": 0.18770585678788687
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "CMSX-2-HG-T1",
+              "CMSX-2-HG-T2"
+            ],
+            "temp_C": 850.0,
+            "stress_MPa": 500.0,
+            "life_min_h": 198.0,
+            "life_max_h": 346.0,
+            "log10_sd": 0.17141039725603582
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "CMSX-2-HG-T1",
+              "CMSX-2-HG-T2"
+            ],
+            "temp_C": 950.0,
+            "stress_MPa": 240.0,
+            "life_min_h": 263.5,
+            "life_max_h": 378.0,
+            "log10_sd": 0.11081153826985914
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "CMSX-2-HG-T1",
+              "CMSX-2-HG-T2"
+            ],
+            "temp_C": 1050.0,
+            "stress_MPa": 120.0,
+            "life_min_h": 464.5,
+            "life_max_h": 881.0,
+            "log10_sd": 0.19656874851059328
+          },
+          {
+            "n_rows": 3,
+            "alloys": [
+              "MXON"
+            ],
+            "temp_C": 950.0,
+            "stress_MPa": 240.0,
+            "life_min_h": 374.0,
+            "life_max_h": 531.0,
+            "log10_sd": 0.0792622384405999
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "MXON"
+            ],
+            "temp_C": 1050.0,
+            "stress_MPa": 140.0,
+            "life_min_h": 808.0,
+            "life_max_h": 829.0,
+            "log10_sd": 0.007879410912301548
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "MXON"
+            ],
+            "temp_C": 1000.0,
+            "stress_MPa": 200.0,
+            "life_min_h": 265.0,
+            "life_max_h": 273.0,
+            "log10_sd": 0.009133537852849725
+          },
+          {
+            "n_rows": 3,
+            "alloys": [
+              "AM1-R1",
+              "AM1-R2",
+              "AM1-R3"
+            ],
+            "temp_C": 760.0,
+            "stress_MPa": 840.0,
+            "life_min_h": 83.2,
+            "life_max_h": 164.9,
+            "log10_sd": 0.14931382565970625
+          },
+          {
+            "n_rows": 3,
+            "alloys": [
+              "MC544-R1",
+              "MC544-R2",
+              "MC544-R3"
+            ],
+            "temp_C": 760.0,
+            "stress_MPa": 840.0,
+            "life_min_h": 42.0,
+            "life_max_h": 250.0,
+            "log10_sd": 0.3962572191203601
+          },
+          {
+            "n_rows": 4,
+            "alloys": [
+              "SRR99"
+            ],
+            "temp_C": 750.0,
+            "stress_MPa": 800.0,
+            "life_min_h": 105.0,
+            "life_max_h": 313.0,
+            "log10_sd": 0.20392933060863555
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "ERBO/1-A",
+              "ERBO/1-C"
+            ],
+            "temp_C": 1050.0,
+            "stress_MPa": 160.0,
+            "life_min_h": 130.0,
+            "life_max_h": 191.0,
+            "log10_sd": 0.11815048263326536
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "ERBO/15-A",
+              "ERBO/15-C"
+            ],
+            "temp_C": 1050.0,
+            "stress_MPa": 160.0,
+            "life_min_h": 27.0,
+            "life_max_h": 315.0,
+            "log10_sd": 0.7544453101130233
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "ERBO/15-Mo-A",
+              "ERBO/15-Mo-C"
+            ],
+            "temp_C": 1050.0,
+            "stress_MPa": 160.0,
+            "life_min_h": 26.0,
+            "life_max_h": 111.0,
+            "log10_sd": 0.4457244984683169
+          },
+          {
+            "n_rows": 2,
+            "alloys": [
+              "ERBO/15-W-A",
+              "ERBO/15-W-C"
+            ],
+            "temp_C": 1050.0,
+            "stress_MPa": 160.0,
+            "life_min_h": 21.0,
+            "life_max_h": 101.0,
+            "log10_sd": 0.4823190055567948
+          }
+        ]
+      }
+    }
+  },
+  "sensitivity_us4719080": {
+    "rows": 387,
+    "distinct_alloys": 149,
+    "added_us4719080_rows": 10
+  },
+  "sensitivity_commercial": {
+    "rows": 394,
+    "distinct_alloys": 142,
+    "added_commercial_rows": 17
+  }
+}

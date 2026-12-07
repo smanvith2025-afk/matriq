@@ -1,0 +1,51 @@
+# Engineering & Scientific Decisions Log (`docs/DECISIONS.md`)
+
+Every engineering choice, data cleaning rule, or extension beyond the base prompt is documented here with **what** changed, **why**, and **its exact effect on the data/results**.
+
+---
+
+## Phase 0 — Data Acquisition, Standardization, and Merge
+
+### D0.1 — Windows Smart App Control Wheel Pinning
+- **What:** Pinned `pandas==2.3.3` and `scipy==1.16.3` in `pyproject.toml` instead of `pandas==3.1.2` and `scipy==1.18.1`.
+- **Why:** On Windows 11 with Smart App Control enabled (`SmartAppControlState: On`), newly published `.pyd` binaries (`pandas 3.1.2` `timezones.cp314-win_amd64.pyd` and `scipy 1.18.1` extension modules) were blocked by Windows Application Control policy. Established PyPI releases (`pandas 2.3.3`, `scipy 1.16.3`) loaded cleanly without bypassing any OS security control.
+- **Effect:** Full scientific stack (`numpy 2.5.5`, `pandas 2.3.3`, `scipy 1.16.3`, `scikit-learn 1.9.1`, `xgboost 3.4.1`, `shap 0.54.1`) runs reproducibly in `.venv`.
+
+### D0.2 — Targeted HTTP Range Extraction from Cambridge Apollo + arXiv Fallback for Paper PDF
+- **What:** Extracted only `alloy_spreadsheet_v3.1.csv`, `alloy_spreadsheet_v3.1_input.csv`, and `README.txt` from `alloy_database.zip` (308.7 MB) via bounded HTTP Range requests verified against ZIP central-directory `CRC32` checksums, and fetched the preprint PDF (`arXiv:2212.06755`, CC BY 4.0) when Apollo timed out on `published.pdf`.
+- **Why:** Avoids downloading 478 unrelated SEM/TEM micrograph PNGs (~306 MB) while preserving cryptographic integrity (`CRC32`, `MD5`, `SHA-256` in `data/raw/MANIFEST.json`).
+- **Effect:** Reproducible acquisition (`python -m matriq.data.acquire`) with zero modification to raw files.
+
+### D0.3 — Canonical Liu et al. (2020) Table Selection & Patent Provenance Mapping
+- **What:** Selected `creeplife_superalloy.xlsx` (sheet `多尺度数据集`, 266 rows) from `wujunming1/mla-shu` as the canonical Liu et al. (2020) dataset, and mapped US patent provenance (`来源（专利、文献）`) from `代码/data_files/多尺度样本_creep_revision.xlsx` (`Sheet1`) only where all 14 elements, temperature, stress, and creep life match within `1e-4`.
+- **Why:** Cross-checking against Taylor & Conduit's `'Liu et al 2020'` subset (266 rows) proved that all 8 rows differing between `creeplife_superalloy.xlsx` and `multiscale_creep_revision.xlsx` match `creeplife_superalloy.xlsx` (the published Table S1). The revision file represents a pre-submission draft where 4 rows differed (replaced by 4 validation rows in final Table S1). Meanwhile `宏观数据集` (267 rows) has 1 extra row (`Alloy 267`) and `8-new validated instance_revision.xlsx` has 8 held-out rows; both are excluded from the 266-row base table and documented.
+- **Effect:** 258/266 rows receive exact US patent IDs (`US5100484`, `US5925198`, `US6051083`, `US5888451`, `US4885216`, `US4719080`, `US5399313`, `US5077004`, `US4908183`, `US4707192`); 8 unmatched/swapped rows are explicitly labelled `"unmatched_in_revision"`.
+
+### D0.4 — Taylor & Conduit (2023) Unit Scaling (`wt fraction -> wt%`) & Single-Crystal (`sc`) Filtering
+- **What:** Multiplied Taylor & Conduit's `Composition | wt. %` columns (cols 77–97) by `100.0`, treated `"-"` as `0.0` for elements per `README.txt`, unpivoted all 14 `Creep strength` slots (720 total rupture-life rows across `sc=414`, `cc=294`, `ds=12`), and filtered to `casting_type == "sc"` (414 rows across 329 `Tag` entries) for merging with Liu's single-crystal dataset.
+- **Why:** Raw Taylor `wt. %` columns are stored as weight fractions (`0..1`, e.g., `0.6405` for Ni). Only `casting_type == "sc"` matches MATRIQ's single-crystal scope (excluding `cc` Co-base/polycrystalline and `ds` rows). In `alloy_spreadsheet_v3.1.csv`, `388` `sc` rows have `commercial_flag == 1` (matching the 388 count in Taylor & Conduit 2023 Section 2.5) plus `26` experimental `sc` rows (`commercial_flag == 0`), totaling `414`.
+- **Effect:** All 266 `'Liu et al 2020'` rows in Taylor's `sc` subset align cleanly (`266` cross-dataset duplicates removed), yielding `148` genuinely new `sc` entries (`414` total merged rows).
+
+### D0.5 — Flagging (Not Silently Editing) Temperature & Composition Anomalies
+- **What:** Preserved all raw numerical values in `data/processed/merged_creep.csv` and added `temp_anomaly_flag` and `comp_anomaly_flag`:
+  - `impossible_above_melting_possible_F`: 10 rows from `US4719080` stored with `temperature = 1800` (above Ni melting point 1455 °C; `1800 °F = 982.2 °C` at `248.4 MPa = 36 ksi`).
+  - `anomalous_low_T_creep`: 4 rows (`204 °C` at `759 MPa`, `315 °C` at `448.5 MPa`, matching `400 °F` and `600 °F` in `US4885216` / `8_new_validated`).
+  - `comp_sum_outside_97_103`: 6 commercial datasheet rows — `CMSX-2_0` (1 row, `Ni = 33.0 wt%`, `comp_sum = 67.20 wt%`, obvious transcription error) and `PWA 1484_0` (5 rows, `comp_sum = 103.20 wt%`, minor rounding).
+- **Why:** Never silently alter or drop upstream data without explicit user sign-off (`DATA_CARD.md` presents these for Phase 1 policy confirmation).
+- **Effect:** `merged_creep.csv` keeps all `414` deduplicated rows with explicit flags; a clean preview excluding the 14 temperature anomalies and 1 `CMSX-2_0` row yields `399` rows across `143` distinct alloys.
+
+### D0.6 — Extending `merge_creep_datasets.py` (`--element-mode union`, Internal Matches, CC Check)
+- **What:** Extended `merge_creep_datasets.py` (while preserving all original CLI options and tolerances) to default to `--element-mode union`, record internal within-dataset duplicates/conflicts (`find_internal_matches`), verify `assign_alloy_ids` against graph connected components (`verify_connected_components`), and emit machine-readable JSON summaries and changelogs.
+- **Why:** `intersection` mode would silently drop `Ru` (4th-generation single-crystal alloys, 36 rows in Taylor) plus `Fe, V, Ir, Mn, Zr, Si`! Also, greedy `assign_alloy_ids` could theoretically depend on row ordering if compositions chained within `0.15 wt%`; verifying against exact connected components proves whether chaining occurred.
+- **Effect:** All 21 union elements (`19` non-zero across `merged_creep.csv`) are preserved; `greedy_distinct_alloys == connected_components_distinct_alloys == 154` (`exact_partition_match = True`).
+
+### D0.7 — Approved Headline Dataset Filter, US4719080 Patent Verification, & Scatter Floor
+- **What:** Applied the user-approved pre-declared headline filter on `merged_creep.csv` via `src/matriq/data/prepare_headline.py`:
+  1. `600 <= temperature_C <= 1300` (excludes 10 `1800` rows + 4 `204/315` rows).
+  2. `97.0 <= comp_sum <= 103.0` (excludes `CMSX-2_0` [1 row, 67.20%] and `PWA 1484_0` [5 rows, 103.20%]).
+  3. `source_citation != "commercial_datasheet"` (excludes 23 commercial 100h/1000h interpolated rows; keeps all 26 experimental `commercial_flag == 0` rows).
+  4. Verified US Patent `4,719,080` (Duhl & Cetel, United Technologies, PWA 1484) specifies creep rupture testing at `1800 °F / 36 ksi` (`982.22 °C / 248.4 MPa`), and generated `sensitivity_us4719080_creep.csv` (`387` rows) + `sensitivity_commercial_creep.csv` (`394` rows).
+  5. Computed the experimental scatter floor across identical-core-input groups (`headline_summary.json`).
+- **Why:** Prevents unit errors, corrupted compositions, and interpolated datasheet curves from distorting headline ML metrics, while quantifying the irreducible scatter limit imposed by repeat tests and unmodeled heat-treatment variations.
+- **Effect:** Headline dataset has **`377` rows across `139` distinct alloys** (`18` active non-zero elements + `T` + `stress`), with an irreducible core-input RMSE floor of `0.0733` $\log_{10}\text{h}$ ($R^2_{\max} = 0.9824$) when heat-treatment variants share identical core inputs.
+

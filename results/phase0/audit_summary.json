@@ -1,0 +1,1178 @@
+{
+  "generated_utc": "2026-12-07T07:06:25.758023+00:00",
+  "liu2020": {
+    "label": "Liu et al. (2020) Table S1 (\u591a\u5c3a\u5ea6\u6570\u636e\u96c6)",
+    "rows": 266,
+    "columns_count": 39,
+    "elements_present": [
+      "Ni",
+      "Re",
+      "Co",
+      "Al",
+      "Ti",
+      "W",
+      "Mo",
+      "Cr",
+      "Ta",
+      "C",
+      "B",
+      "Y",
+      "Nb",
+      "Hf"
+    ],
+    "units": {
+      "composition": "wt% (0-100)",
+      "temperature": "deg C (raw)",
+      "stress": "MPa",
+      "life": "hours"
+    },
+    "missing_core_values": {},
+    "total_missing_core_cells": 0,
+    "comp_sum": {
+      "min": 99.99999999999996,
+      "median": 100.0,
+      "max": 100.00000000000004,
+      "outside_97_103_count": 0,
+      "outside_97_103_rows": []
+    },
+    "anomalies_and_impossible_values": {
+      "non_positive_stress_or_life": 0,
+      "negative_element_wt": 0,
+      "temp_above_1300_C_count": 10,
+      "temp_above_1300_C_values": [
+        1800
+      ],
+      "temp_below_600_C_count": 4,
+      "temp_below_600_C_values": [
+        204,
+        315
+      ]
+    },
+    "distributions_and_iqr_outliers": {
+      "temperature_C": {
+        "min": 204.0,
+        "q25": 950.0,
+        "median": 982.0,
+        "q75": 1093.0,
+        "max": 1800.0,
+        "iqr_bounds": [
+          735.5,
+          1307.5
+        ],
+        "iqr_outlier_count": 14
+      },
+      "stress_MPa": {
+        "min": 70.0,
+        "q25": 137.2,
+        "median": 203.5,
+        "q75": 276.0,
+        "max": 759.0,
+        "iqr_bounds": [
+          -71.00000000000003,
+          484.20000000000005
+        ],
+        "iqr_outlier_count": 51
+      },
+      "log10_life_h": {
+        "min": 1.4771212547196624,
+        "q25": 1.869670993238376,
+        "median": 2.326433918373197,
+        "q75": 2.722426923823649,
+        "max": 3.8334658601706924,
+        "iqr_bounds": [
+          0.590537097360466,
+          4.0015608197015595
+        ],
+        "iqr_outlier_count": 0
+      }
+    },
+    "distinct_alloys_tol_0_15_wt": 111,
+    "exact_unique_compositions_3dp": 113,
+    "rows_per_alloy": {
+      "min": 1,
+      "median": 2.0,
+      "mean": 2.3963963963963963,
+      "max": 6,
+      "single_test_alloys": 47,
+      "multi_test_alloys": 64,
+      "top_5_alloy_test_counts": [
+        6,
+        6,
+        6,
+        6,
+        6
+      ]
+    },
+    "rows_per_generation": {
+      "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 152,
+      "Gen 3 (Re > 4 wt%, Ru = 0)": 65,
+      "Gen 1 (Re = 0, Ru = 0)": 49
+    },
+    "alloys_per_generation": {
+      "Gen 1 (Re = 0, Ru = 0)": 18,
+      "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 76,
+      "Gen 3 (Re > 4 wt%, Ru = 0)": 17
+    },
+    "random_split_leakage_5x10": 0.7861076170510134,
+    "raw_file_comparison": {
+      "canonical_root_rows": 266,
+      "macro_sheet_rows": 267,
+      "val8_revision_rows": 8,
+      "matched_to_patent_sources": 258,
+      "patent_source_counts": {
+        "US5100484": 107,
+        "US5925198": 46,
+        "US6051083": 32,
+        "US5888451": 21,
+        "US4885216": 12,
+        "US4719080": 10,
+        "US5399313": 9,
+        "US5077004": 9,
+        "unmatched_in_revision": 8,
+        "US4908183": 6,
+        "US4707192": 6
+      }
+    },
+    "anomalous_temp_rows": [
+      {
+        "liu_alloy_idx": 107,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 107.5,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 125,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 164.7,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 135,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 219.6,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 147,
+        "source_citation": "unmatched_in_revision",
+        "temperature_C": 204,
+        "stress_MPa": 759.0,
+        "life_h": 256.2,
+        "temp_anomaly_flag": "anomalous_low_T_creep"
+      },
+      {
+        "liu_alloy_idx": 151,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 271.5,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 152,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 272.9,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 153,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 273.8,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 155,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 276.7,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 157,
+        "source_citation": "unmatched_in_revision",
+        "temperature_C": 315,
+        "stress_MPa": 448.5,
+        "life_h": 277.1,
+        "temp_anomaly_flag": "anomalous_low_T_creep"
+      },
+      {
+        "liu_alloy_idx": 161,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 299.2,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 165,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 319.6,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 178,
+        "source_citation": "US4719080",
+        "temperature_C": 1800,
+        "stress_MPa": 248.4,
+        "life_h": 406.8,
+        "temp_anomaly_flag": "impossible_above_melting_possible_F"
+      },
+      {
+        "liu_alloy_idx": 200,
+        "source_citation": "US4885216",
+        "temperature_C": 204,
+        "stress_MPa": 759.0,
+        "life_h": 528.5,
+        "temp_anomaly_flag": "anomalous_low_T_creep"
+      },
+      {
+        "liu_alloy_idx": 217,
+        "source_citation": "US4885216",
+        "temperature_C": 204,
+        "stress_MPa": 759.0,
+        "life_h": 697.6,
+        "temp_anomaly_flag": "anomalous_low_T_creep"
+      }
+    ]
+  },
+  "taylor2023": {
+    "full_csv_alloy_rows": 1337,
+    "all_creep_rupture_entries": 720,
+    "all_creep_casting_breakdown": {
+      "sc": 414,
+      "cc": 294,
+      "ds": 12
+    },
+    "all_creep_missing_stress": 1,
+    "sc_subset": {
+      "label": "Taylor & Conduit (2023) single-crystal ('sc') creep subset",
+      "rows": 414,
+      "columns_count": 47,
+      "elements_present": [
+        "Ni",
+        "Cr",
+        "Co",
+        "Re",
+        "Ru",
+        "Al",
+        "Ta",
+        "W",
+        "Ti",
+        "Mo",
+        "V",
+        "Ir",
+        "Y",
+        "C",
+        "B",
+        "Zr",
+        "Si",
+        "Nb",
+        "Hf"
+      ],
+      "units": {
+        "composition": "wt% (0-100)",
+        "temperature": "deg C (raw)",
+        "stress": "MPa",
+        "life": "hours"
+      },
+      "missing_core_values": {},
+      "total_missing_core_cells": 0,
+      "comp_sum": {
+        "min": 67.2,
+        "median": 100.0,
+        "max": 103.2,
+        "outside_97_103_count": 6,
+        "outside_97_103_rows": [
+          {
+            "alloy_name": "CMSX-2",
+            "comp_sum": 67.2,
+            "Ni": 33.0,
+            "source_citation": "commercial_datasheet"
+          },
+          {
+            "alloy_name": "PWA 1484",
+            "comp_sum": 103.2,
+            "Ni": 63.0,
+            "source_citation": "commercial_datasheet"
+          },
+          {
+            "alloy_name": "PWA 1484",
+            "comp_sum": 103.2,
+            "Ni": 63.0,
+            "source_citation": "commercial_datasheet"
+          },
+          {
+            "alloy_name": "PWA 1484",
+            "comp_sum": 103.2,
+            "Ni": 63.0,
+            "source_citation": "commercial_datasheet"
+          },
+          {
+            "alloy_name": "PWA 1484",
+            "comp_sum": 103.2,
+            "Ni": 63.0,
+            "source_citation": "commercial_datasheet"
+          },
+          {
+            "alloy_name": "PWA 1484",
+            "comp_sum": 103.2,
+            "Ni": 63.0,
+            "source_citation": "commercial_datasheet"
+          }
+        ]
+      },
+      "anomalies_and_impossible_values": {
+        "non_positive_stress_or_life": 0,
+        "negative_element_wt": 0,
+        "temp_above_1300_C_count": 10,
+        "temp_above_1300_C_values": [
+          1800.0
+        ],
+        "temp_below_600_C_count": 4,
+        "temp_below_600_C_values": [
+          204.0,
+          315.0
+        ]
+      },
+      "distributions_and_iqr_outliers": {
+        "temperature_C": {
+          "min": 204.0,
+          "q25": 871.0,
+          "median": 982.0,
+          "q75": 1050.0,
+          "max": 1800.0,
+          "iqr_bounds": [
+            602.5,
+            1318.5
+          ],
+          "iqr_outlier_count": 14
+        },
+        "stress_MPa": {
+          "min": 70.0,
+          "q25": 137.31,
+          "median": 240.0,
+          "q75": 445.125,
+          "max": 842.0,
+          "iqr_bounds": [
+            -324.41249999999997,
+            906.8475
+          ],
+          "iqr_outlier_count": 0
+        },
+        "log10_life_h": {
+          "min": 0.7481880270062004,
+          "q25": 1.9583247344710872,
+          "median": 2.3815660616423595,
+          "q75": 2.724582138721963,
+          "max": 3.8334658601706924,
+          "iqr_bounds": [
+            0.8089386280947735,
+            3.873968245098277
+          ],
+          "iqr_outlier_count": 1
+        }
+      },
+      "distinct_alloys_tol_0_15_wt": 154,
+      "exact_unique_compositions_3dp": 158,
+      "rows_per_alloy": {
+        "min": 1,
+        "median": 2.0,
+        "mean": 2.688311688311688,
+        "max": 11,
+        "single_test_alloys": 54,
+        "multi_test_alloys": 100,
+        "top_5_alloy_test_counts": [
+          11,
+          9,
+          8,
+          6,
+          6
+        ]
+      },
+      "rows_per_generation": {
+        "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 172,
+        "Gen 1 (Re = 0, Ru = 0)": 122,
+        "Gen 3 (Re > 4 wt%, Ru = 0)": 84,
+        "Gen 4+ (Ru > 0)": 36
+      },
+      "alloys_per_generation": {
+        "Gen 1 (Re = 0, Ru = 0)": 37,
+        "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 82,
+        "Gen 3 (Re > 4 wt%, Ru = 0)": 24,
+        "Gen 4+ (Ru > 0)": 11
+      },
+      "random_split_leakage_5x10": 0.8285013223626213,
+      "distinct_taylor_tags": 329,
+      "distinct_alloy_names": 319,
+      "commercial_flag_1_count": 388,
+      "commercial_flag_0_count": 26,
+      "citing_liu2020_count": 266,
+      "non_liu_sc_count": 148,
+      "citation_breakdown": {
+        "Liu et al 2020": 266,
+        "commercial_datasheet": 23,
+        "Caron 2000": 21,
+        "Koizumi et al 04": 18,
+        "Caron, Khan, Duret 84": 16,
+        "Khan, Caron 86": 11,
+        "Diologent and Caron 2004": 9,
+        "Nathal and Ebert, 1985": 9,
+        "Horst et al 2020": 8,
+        "Caron et al 08": 6,
+        "Durand-Charre 97": 6,
+        "Tian et al 12": 6,
+        "Hopgood and Martin 85": 4,
+        "Sugui et al 12": 3,
+        "Tian et al 16": 3,
+        "Zhang et al 10": 2,
+        "Harada et al 93": 1,
+        "Parsa et al 14": 1,
+        "Jovanovic et al 98": 1
+      }
+    }
+  },
+  "merge": {
+    "generated_utc": "2026-12-07T07:02:55.798736+00:00",
+    "element_mode": "union",
+    "elements_used": [
+      "Al",
+      "B",
+      "C",
+      "Co",
+      "Cr",
+      "Fe",
+      "Hf",
+      "Ir",
+      "Mn",
+      "Mo",
+      "Nb",
+      "Ni",
+      "Re",
+      "Ru",
+      "Si",
+      "Ta",
+      "Ti",
+      "V",
+      "W",
+      "Y",
+      "Zr"
+    ],
+    "elements_only_in_base": [],
+    "elements_only_in_extra": [
+      "Fe",
+      "Ir",
+      "Mn",
+      "Ru",
+      "Si",
+      "V",
+      "Zr"
+    ],
+    "tolerances": {
+      "TOL_TEMP_C": 1.0,
+      "TOL_STRESS_REL": 0.01,
+      "TOL_COMP_WT": 0.15,
+      "TOL_LIFE_REL": 0.05
+    },
+    "base_rows": 266,
+    "extra_rows": 414,
+    "cross_duplicates_removed": 266,
+    "cross_conflicts_flagged": 0,
+    "internal_base_matches": 8,
+    "internal_extra_matches": 33,
+    "merged_rows": 414,
+    "distinct_alloys": 154,
+    "alloy_id_clustering_check": {
+      "greedy_distinct_alloys": 154,
+      "connected_components_distinct_alloys": 154,
+      "exact_partition_match": true
+    },
+    "random_split_leakage_5x10": 0.8340434910373199,
+    "cross_match_rows_total": 282,
+    "cross_duplicate_pairs": 267,
+    "cross_conflict_pairs_all_from_internal_liu_pairs": 15,
+    "internal_non_redundant_details": [
+      {
+        "scope": "liu2020",
+        "row_i": 71,
+        "row_j": 74,
+        "name_i": "Liu2020_Row_72",
+        "name_j": "Liu2020_Row_75",
+        "source_citation": "US5077004 vs US5077004",
+        "temp_C": 982.0,
+        "stress_MPa": 207.0,
+        "life_i_h": 76.8,
+        "life_j_h": 81.5,
+        "life_rel_diff": 0.0611979166666667,
+        "verdict": "conflict",
+        "cause": "repeat_test_scatter"
+      },
+      {
+        "scope": "liu2020",
+        "row_i": 80,
+        "row_j": 87,
+        "name_i": "Liu2020_Row_81",
+        "name_j": "Liu2020_Row_88",
+        "source_citation": "US5077004 vs US5077004",
+        "temp_C": 871.0,
+        "stress_MPa": 414.0,
+        "life_i_h": 86.4,
+        "life_j_h": 90.8,
+        "life_rel_diff": 0.0509259259259258,
+        "verdict": "conflict",
+        "cause": "repeat_test_scatter"
+      },
+      {
+        "scope": "liu2020",
+        "row_i": 83,
+        "row_j": 194,
+        "name_i": "Liu2020_Row_84",
+        "name_j": "Liu2020_Row_195",
+        "source_citation": "US5077004 vs US5077004",
+        "temp_C": 871.0,
+        "stress_MPa": 448.5,
+        "life_i_h": 89.2,
+        "life_j_h": 502.3,
+        "life_rel_diff": 4.631165919282512,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "liu2020",
+        "row_i": 111,
+        "row_j": 155,
+        "name_i": "Liu2020_Row_112",
+        "name_j": "Liu2020_Row_156",
+        "source_citation": "US4885216 vs US4885216",
+        "temp_C": 982.0,
+        "stress_MPa": 220.8,
+        "life_i_h": 114.5,
+        "life_j_h": 276.7,
+        "life_rel_diff": 1.416593886462882,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "liu2020",
+        "row_i": 127,
+        "row_j": 161,
+        "name_i": "Liu2020_Row_128",
+        "name_j": "Liu2020_Row_162",
+        "source_citation": "US4885216 vs US4885216",
+        "temp_C": 982.0,
+        "stress_MPa": 220.8,
+        "life_i_h": 173.5,
+        "life_j_h": 304.6,
+        "life_rel_diff": 0.7556195965417869,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "liu2020",
+        "row_i": 141,
+        "row_j": 167,
+        "name_i": "Liu2020_Row_142",
+        "name_j": "Liu2020_Row_168",
+        "source_citation": "US6051083 vs US6051083",
+        "temp_C": 1040.0,
+        "stress_MPa": 137.2,
+        "life_i_h": 232.2,
+        "life_j_h": 333.5,
+        "life_rel_diff": 0.4362618432385875,
+        "verdict": "conflict",
+        "cause": "minor_composition_diff"
+      },
+      {
+        "scope": "liu2020",
+        "row_i": 146,
+        "row_j": 199,
+        "name_i": "Liu2020_Row_147",
+        "name_j": "Liu2020_Row_200",
+        "source_citation": "unmatched_in_revision vs US4885216",
+        "temp_C": 204.0,
+        "stress_MPa": 759.0,
+        "life_i_h": 256.2,
+        "life_j_h": 528.5,
+        "life_rel_diff": 1.062841530054645,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "liu2020",
+        "row_i": 202,
+        "row_j": 212,
+        "name_i": "Liu2020_Row_203",
+        "name_j": "Liu2020_Row_213",
+        "source_citation": "US6051083 vs US6051083",
+        "temp_C": 1040.0,
+        "stress_MPa": 137.2,
+        "life_i_h": 555.5,
+        "life_j_h": 611.1,
+        "life_rel_diff": 0.1000900090009001,
+        "verdict": "conflict",
+        "cause": "minor_composition_diff"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 1,
+        "row_j": 5,
+        "name_i": "CMSX-2-HG-T1",
+        "name_j": "CMSX-2-HG-T2",
+        "source_citation": "Khan, Caron 86",
+        "temp_C": 760.0,
+        "stress_MPa": 750.0,
+        "life_i_h": 569.0,
+        "life_j_h": 1048.5,
+        "life_rel_diff": 0.8427065026362038,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 2,
+        "row_j": 6,
+        "name_i": "CMSX-2-HG-T1",
+        "name_j": "CMSX-2-HG-T2",
+        "source_citation": "Khan, Caron 86",
+        "temp_C": 850.0,
+        "stress_MPa": 500.0,
+        "life_i_h": 198.0,
+        "life_j_h": 346.0,
+        "life_rel_diff": 0.7474747474747475,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 3,
+        "row_j": 8,
+        "name_i": "CMSX-2-HG-T1",
+        "name_j": "CMSX-2-HG-T2",
+        "source_citation": "Khan, Caron 86",
+        "temp_C": 950.0,
+        "stress_MPa": 240.0,
+        "life_i_h": 263.5,
+        "life_j_h": 378.0,
+        "life_rel_diff": 0.4345351043643263,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 4,
+        "row_j": 10,
+        "name_i": "CMSX-2-HG-T1",
+        "name_j": "CMSX-2-HG-T2",
+        "source_citation": "Khan, Caron 86",
+        "temp_C": 1050.0,
+        "stress_MPa": 120.0,
+        "life_i_h": 464.5,
+        "life_j_h": 881.0,
+        "life_rel_diff": 0.8966630785791173,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 17,
+        "row_j": 19,
+        "name_i": "MXON",
+        "name_j": "MXON",
+        "source_citation": "Caron, Khan, Duret 84",
+        "temp_C": 950.0,
+        "stress_MPa": 240.0,
+        "life_i_h": 374.0,
+        "life_j_h": 408.0,
+        "life_rel_diff": 0.0909090909090909,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 17,
+        "row_j": 22,
+        "name_i": "MXON",
+        "name_j": "MXON",
+        "source_citation": "Caron, Khan, Duret 84",
+        "temp_C": 950.0,
+        "stress_MPa": 240.0,
+        "life_i_h": 374.0,
+        "life_j_h": 531.0,
+        "life_rel_diff": 0.4197860962566845,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 18,
+        "row_j": 21,
+        "name_i": "MXON",
+        "name_j": "MXON",
+        "source_citation": "Caron, Khan, Duret 84",
+        "temp_C": 1050.0,
+        "stress_MPa": 140.0,
+        "life_i_h": 808.0,
+        "life_j_h": 829.0,
+        "life_rel_diff": 0.0259900990099009,
+        "verdict": "duplicate",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 19,
+        "row_j": 22,
+        "name_i": "MXON",
+        "name_j": "MXON",
+        "source_citation": "Caron, Khan, Duret 84",
+        "temp_C": 950.0,
+        "stress_MPa": 240.0,
+        "life_i_h": 408.0,
+        "life_j_h": 531.0,
+        "life_rel_diff": 0.3014705882352941,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 20,
+        "row_j": 23,
+        "name_i": "MXON",
+        "name_j": "MXON",
+        "source_citation": "Caron, Khan, Duret 84",
+        "temp_C": 1000.0,
+        "stress_MPa": 200.0,
+        "life_i_h": 273.0,
+        "life_j_h": 265.0,
+        "life_rel_diff": 0.030188679245283,
+        "verdict": "duplicate",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 28,
+        "row_j": 29,
+        "name_i": "AM1-R1",
+        "name_j": "AM1-R2",
+        "source_citation": "Diologent and Caron 2004",
+        "temp_C": 760.0,
+        "stress_MPa": 840.0,
+        "life_i_h": 124.4,
+        "life_j_h": 164.9,
+        "life_rel_diff": 0.3255627009646302,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 28,
+        "row_j": 30,
+        "name_i": "AM1-R1",
+        "name_j": "AM1-R3",
+        "source_citation": "Diologent and Caron 2004",
+        "temp_C": 760.0,
+        "stress_MPa": 840.0,
+        "life_i_h": 124.4,
+        "life_j_h": 83.2,
+        "life_rel_diff": 0.4951923076923077,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 29,
+        "row_j": 30,
+        "name_i": "AM1-R2",
+        "name_j": "AM1-R3",
+        "source_citation": "Diologent and Caron 2004",
+        "temp_C": 760.0,
+        "stress_MPa": 840.0,
+        "life_i_h": 164.9,
+        "life_j_h": 83.2,
+        "life_rel_diff": 0.981971153846154,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 32,
+        "row_j": 33,
+        "name_i": "MC544-R1",
+        "name_j": "MC544-R2",
+        "source_citation": "Diologent and Caron 2004",
+        "temp_C": 760.0,
+        "stress_MPa": 840.0,
+        "life_i_h": 42.0,
+        "life_j_h": 143.0,
+        "life_rel_diff": 2.4047619047619047,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 32,
+        "row_j": 34,
+        "name_i": "MC544-R1",
+        "name_j": "MC544-R3",
+        "source_citation": "Diologent and Caron 2004",
+        "temp_C": 760.0,
+        "stress_MPa": 840.0,
+        "life_i_h": 42.0,
+        "life_j_h": 250.0,
+        "life_rel_diff": 4.9523809523809526,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 33,
+        "row_j": 34,
+        "name_i": "MC544-R2",
+        "name_j": "MC544-R3",
+        "source_citation": "Diologent and Caron 2004",
+        "temp_C": 760.0,
+        "stress_MPa": 840.0,
+        "life_i_h": 143.0,
+        "life_j_h": 250.0,
+        "life_rel_diff": 0.7482517482517482,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 60,
+        "row_j": 61,
+        "name_i": "SRR99",
+        "name_j": "SRR99",
+        "source_citation": "Hopgood and Martin 85",
+        "temp_C": 750.0,
+        "stress_MPa": 800.0,
+        "life_i_h": 145.0,
+        "life_j_h": 137.0,
+        "life_rel_diff": 0.0583941605839416,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 60,
+        "row_j": 62,
+        "name_i": "SRR99",
+        "name_j": "SRR99",
+        "source_citation": "Hopgood and Martin 85",
+        "temp_C": 750.0,
+        "stress_MPa": 800.0,
+        "life_i_h": 145.0,
+        "life_j_h": 105.0,
+        "life_rel_diff": 0.3809523809523809,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 60,
+        "row_j": 63,
+        "name_i": "SRR99",
+        "name_j": "SRR99",
+        "source_citation": "Hopgood and Martin 85",
+        "temp_C": 750.0,
+        "stress_MPa": 800.0,
+        "life_i_h": 145.0,
+        "life_j_h": 313.0,
+        "life_rel_diff": 1.1586206896551725,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 61,
+        "row_j": 62,
+        "name_i": "SRR99",
+        "name_j": "SRR99",
+        "source_citation": "Hopgood and Martin 85",
+        "temp_C": 750.0,
+        "stress_MPa": 800.0,
+        "life_i_h": 137.0,
+        "life_j_h": 105.0,
+        "life_rel_diff": 0.3047619047619048,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 61,
+        "row_j": 63,
+        "name_i": "SRR99",
+        "name_j": "SRR99",
+        "source_citation": "Hopgood and Martin 85",
+        "temp_C": 750.0,
+        "stress_MPa": 800.0,
+        "life_i_h": 137.0,
+        "life_j_h": 313.0,
+        "life_rel_diff": 1.284671532846715,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 62,
+        "row_j": 63,
+        "name_i": "SRR99",
+        "name_j": "SRR99",
+        "source_citation": "Hopgood and Martin 85",
+        "temp_C": 750.0,
+        "stress_MPa": 800.0,
+        "life_i_h": 105.0,
+        "life_j_h": 313.0,
+        "life_rel_diff": 1.980952380952381,
+        "verdict": "conflict",
+        "cause": "repeat_test_scatter"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 96,
+        "row_j": 100,
+        "name_i": "ERBO/1-C",
+        "name_j": "ERBO/1-A",
+        "source_citation": "Horst et al 2020",
+        "temp_C": 1050.0,
+        "stress_MPa": 160.0,
+        "life_i_h": 191.0,
+        "life_j_h": 130.0,
+        "life_rel_diff": 0.4692307692307692,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 97,
+        "row_j": 101,
+        "name_i": "ERBO/15-C",
+        "name_j": "ERBO/15-A",
+        "source_citation": "Horst et al 2020",
+        "temp_C": 1050.0,
+        "stress_MPa": 160.0,
+        "life_i_h": 315.0,
+        "life_j_h": 27.0,
+        "life_rel_diff": 10.666666666666666,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 98,
+        "row_j": 102,
+        "name_i": "ERBO/15-Mo-C",
+        "name_j": "ERBO/15-Mo-A",
+        "source_citation": "Horst et al 2020",
+        "temp_C": 1050.0,
+        "stress_MPa": 160.0,
+        "life_i_h": 111.0,
+        "life_j_h": 26.0,
+        "life_rel_diff": 3.269230769230769,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      },
+      {
+        "scope": "taylor2023_new_sc",
+        "row_i": 99,
+        "row_j": 103,
+        "name_i": "ERBO/15-W-C",
+        "name_j": "ERBO/15-W-A",
+        "source_citation": "Horst et al 2020",
+        "temp_C": 1050.0,
+        "stress_MPa": 160.0,
+        "life_i_h": 101.0,
+        "life_j_h": 21.0,
+        "life_rel_diff": 3.809523809523809,
+        "verdict": "conflict",
+        "cause": "different_heat_treatment"
+      }
+    ],
+    "internal_cause_summary": {
+      "different_heat_treatment": 28,
+      "repeat_test_scatter": 3,
+      "minor_composition_diff": 2
+    }
+  },
+  "merged": {
+    "label": "Merged Deduplicated Ni-SX Dataset (raw merged)",
+    "rows": 414,
+    "columns_count": 57,
+    "elements_present": [
+      "Al",
+      "B",
+      "C",
+      "Co",
+      "Cr",
+      "Hf",
+      "Ir",
+      "Mo",
+      "Nb",
+      "Ni",
+      "Re",
+      "Ru",
+      "Si",
+      "Ta",
+      "Ti",
+      "V",
+      "W",
+      "Y",
+      "Zr"
+    ],
+    "units": {
+      "composition": "wt% (0-100)",
+      "temperature": "deg C (raw)",
+      "stress": "MPa",
+      "life": "hours"
+    },
+    "missing_core_values": {},
+    "total_missing_core_cells": 0,
+    "comp_sum": {
+      "min": 67.19999999999999,
+      "median": 100.0,
+      "max": 103.2,
+      "outside_97_103_count": 6,
+      "outside_97_103_rows": [
+        {
+          "alloy_name": "CMSX-2",
+          "comp_sum": 67.19999999999999,
+          "Ni": 33.0,
+          "source_citation": "commercial_datasheet"
+        },
+        {
+          "alloy_name": "PWA 1484",
+          "comp_sum": 103.2,
+          "Ni": 63.0,
+          "source_citation": "commercial_datasheet"
+        },
+        {
+          "alloy_name": "PWA 1484",
+          "comp_sum": 103.2,
+          "Ni": 63.0,
+          "source_citation": "commercial_datasheet"
+        },
+        {
+          "alloy_name": "PWA 1484",
+          "comp_sum": 103.2,
+          "Ni": 63.0,
+          "source_citation": "commercial_datasheet"
+        },
+        {
+          "alloy_name": "PWA 1484",
+          "comp_sum": 103.2,
+          "Ni": 63.0,
+          "source_citation": "commercial_datasheet"
+        },
+        {
+          "alloy_name": "PWA 1484",
+          "comp_sum": 103.2,
+          "Ni": 63.0,
+          "source_citation": "commercial_datasheet"
+        }
+      ]
+    },
+    "anomalies_and_impossible_values": {
+      "non_positive_stress_or_life": 0,
+      "negative_element_wt": 0,
+      "temp_above_1300_C_count": 10,
+      "temp_above_1300_C_values": [
+        1800.0
+      ],
+      "temp_below_600_C_count": 4,
+      "temp_below_600_C_values": [
+        204.0,
+        315.0
+      ]
+    },
+    "distributions_and_iqr_outliers": {
+      "temperature_C": {
+        "min": 204.0,
+        "q25": 871.0,
+        "median": 982.0,
+        "q75": 1050.0,
+        "max": 1800.0,
+        "iqr_bounds": [
+          602.5,
+          1318.5
+        ],
+        "iqr_outlier_count": 14
+      },
+      "stress_MPa": {
+        "min": 70.0,
+        "q25": 137.31,
+        "median": 240.0,
+        "q75": 445.125,
+        "max": 842.0,
+        "iqr_bounds": [
+          -324.41249999999997,
+          906.8475
+        ],
+        "iqr_outlier_count": 0
+      },
+      "log10_life_h": {
+        "min": 0.7481880270062004,
+        "q25": 1.9583247344710872,
+        "median": 2.3815660616423595,
+        "q75": 2.724582138721963,
+        "max": 3.8334658601706924,
+        "iqr_bounds": [
+          0.8089386280947735,
+          3.873968245098277
+        ],
+        "iqr_outlier_count": 1
+      }
+    },
+    "distinct_alloys_tol_0_15_wt": 154,
+    "exact_unique_compositions_3dp": 158,
+    "rows_per_alloy": {
+      "min": 1,
+      "median": 2.0,
+      "mean": 2.688311688311688,
+      "max": 11,
+      "single_test_alloys": 54,
+      "multi_test_alloys": 100,
+      "top_5_alloy_test_counts": [
+        11,
+        9,
+        8,
+        6,
+        6
+      ]
+    },
+    "rows_per_generation": {
+      "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 172,
+      "Gen 1 (Re = 0, Ru = 0)": 122,
+      "Gen 3 (Re > 4 wt%, Ru = 0)": 84,
+      "Gen 4+ (Ru > 0)": 36
+    },
+    "alloys_per_generation": {
+      "Gen 1 (Re = 0, Ru = 0)": 37,
+      "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 82,
+      "Gen 3 (Re > 4 wt%, Ru = 0)": 24,
+      "Gen 4+ (Ru > 0)": 11
+    },
+    "random_split_leakage_5x10": 0.8340434910373199,
+    "source_breakdown": {
+      "base": 266,
+      "extra": 148
+    },
+    "clean_range_preview_excluding_temp_anomalies_and_CMSX2_0": {
+      "rows": 399,
+      "distinct_alloys": 143,
+      "excluded_rows": 15,
+      "random_split_leakage_5x10": 0.8554050632911392
+    }
+  }
+}
