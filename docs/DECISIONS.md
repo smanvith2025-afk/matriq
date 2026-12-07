@@ -119,3 +119,22 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 
 
 
+
+---
+
+## Phase 4 — Virtual Creep-Test Lab (Static-First Twin + Optional FastAPI)
+
+### D4.1 — Static Precomputed Default + Optional Local FastAPI Architecture
+- **What:** Built `src/matriq/api/export_static.py` to compile all Phases 0–3 outputs into `results/phase4/twin_bundle.json` (mirrored to `app/public/data/twin_bundle.json`), making static precomputed demo mode the **default** on page load, alongside an optional local FastAPI backend (`src/matriq/api/server.py`) for live slider inference.
+- **Why:** Guarantees zero dependency on a running Python server during offline demos, viva presentations, and static hosting (`npm run build`), while preserving live interactive experimentation when desired.
+- **Effect:** Production bundle works 100% offline with zero hardcoded UI metrics.
+
+### D4.2 — Pre-Declared Deterministic Demo Alloy Selection Rule
+- **What:** Selected View 1's four showcase alloys programmatically by sorting all 377 held-out `xgb_fixed_all_rules` OOF rows by `(|err_after|, row_idx)` and extracting `q05` (`best_case_q05`: `Liu2020_Row_32`), `q50` (`near_median_q50`: `TMS-138NbRu`), `q95` (`worst_case_q95`: `Liu2020_Row_88`), plus the maximum leave-one-alloy-out kNN-3 standardized OOD distance row (`highest_ood_distance`: `IN939`).
+- **Why:** Prevents cherry-picking and naturally surfaces both a clean success, a near-median improvement, a genuine tail failure (`outside 90% conformal`), and an explicit OOD alert (`IN939`).
+- **Effect:** Every demo alloy badge displays its selection rule and held-out error verbatim.
+
+### D4.3 — Strict UI Separation of Per-Prediction Trust vs. Model-Level Audit + Visible Disclaimers
+- **What:** Separated View 1's evidence cards into **Per-Prediction Reliability Signal** (held-out ground truth, 80%/90% cross-conformal intervals, kNN-3 OOD novelty distance) and **Model-Level Physics & Metallurgy Audit** (TreeSHAP contributions, global 6/6 monotone rule pass, finite-difference $n/Q_{\text{app}}$ flags), and pinned the NOT-FEA and calibration-circularity banners directly above the 3D blade & creep view.
+- **Why:** Reflects Phase 1's flag-validation finding that SHAP-sign/sweep flags are model diagnostics rather than reliable per-row error detectors, and makes physics calibration circularity transparent at point of use.
+- **Effect:** Prevents conflating model-level plausibility with instance-level prediction confidence.
