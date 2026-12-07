@@ -1,0 +1,75 @@
+{
+  "generated_utc": "2026-12-07T09:18:43.605197+00:00",
+  "n_mc": 2000,
+  "seed": 42,
+  "n_reference_conditions": 30,
+  "note": "Tree models (XGBoost) are piecewise-constant on small +/-3 C or +/-1% steps, so ML-perturbed SD can underestimate continuous physical sensitivity; therefore both ML-perturbed and reduced-order physics-proxy sensitivities (n=8.0, Q=500 kJ/mol) are reported for T and stress.",
+  "input_measurement_rss_log10": 0.11170894366962424,
+  "ranked_budget": [
+    {
+      "source": "Model epistemic uncertainty (unseen alloy RMSE, Phase 1)",
+      "kind": "model_epistemic",
+      "assumption": "Alloy-grouped 5x10 CV RMSE of xgb_fixed_all_rules",
+      "sigma_log10_life": 0.3098866925033981,
+      "factor_1sigma": 2.0412053244115707,
+      "physics_proxy_sigma_log10": null,
+      "rank": 1
+    },
+    {
+      "source": "Unmodeled heat-treatment + repeat-test scatter (Phase 0)",
+      "kind": "experimental_and_process",
+      "assumption": "Pooled within-group SD across 21 identical-core-input groups (47 rows)",
+      "sigma_log10_life": 0.2790687020721888,
+      "factor_1sigma": 1.9013790397851151,
+      "physics_proxy_sigma_log10": null,
+      "rank": 2
+    },
+    {
+      "source": "Pure specimen repeat-test scatter (same HT, Phase 0)",
+      "kind": "experimental_repeat",
+      "assumption": "Pooled within-group SD across 3 pure repeat groups (6 rows)",
+      "sigma_log10_life": 0.19414063285736324,
+      "factor_1sigma": 1.5636539017002666,
+      "physics_proxy_sigma_log10": null,
+      "rank": 3
+    },
+    {
+      "source": "Composition measurement error (+/-0.10 wt% per active element)",
+      "kind": "input_mc_ml",
+      "assumption": "Gaussian sigma=0.10 wt% on active minor elements balanced on Ni (N_MC=2000)",
+      "sigma_log10_life": 0.08689527958631516,
+      "factor_1sigma": 1.2215050859839913,
+      "physics_proxy_sigma_log10": null,
+      "rank": 4
+    },
+    {
+      "source": "Test temperature error (+/-3.0 deg C)",
+      "kind": "input_mc_ml_and_physics",
+      "assumption": "Gaussian sigma_T=3.0 C; physics proxy uses Q_app=500 kJ/mol",
+      "sigma_log10_life": 0.057922352105379105,
+      "ml_perturbed_sigma_log10": 0.057922352105379105,
+      "physics_proxy_sigma_log10": 0.04970853609301966,
+      "factor_1sigma": 1.142674016826879,
+      "rank": 5
+    },
+    {
+      "source": "Crystal misalignment (+/-5 deg off [001], reduced-order proxy)",
+      "kind": "assumed_physics_proxy",
+      "assumption": "Assumed geometric cos(theta)^-2 stress amplification with n=8.0 (not ML-derived)",
+      "sigma_log10_life": 0.035171368341274566,
+      "factor_1sigma": 1.084354705341596,
+      "physics_proxy_sigma_log10": 0.035171368341274566,
+      "rank": 6
+    },
+    {
+      "source": "Applied load / stress error (+/-1.0%)",
+      "kind": "input_mc_ml_and_physics",
+      "assumption": "Gaussian sigma_stress/stress=1.0%; physics proxy uses n=8.0",
+      "sigma_log10_life": 0.03493042756524392,
+      "ml_perturbed_sigma_log10": 0.012204291298985481,
+      "physics_proxy_sigma_log10": 0.03493042756524392,
+      "factor_1sigma": 1.0837532866838815,
+      "rank": 7
+    }
+  ]
+}

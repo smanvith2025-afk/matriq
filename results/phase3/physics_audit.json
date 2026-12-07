@@ -1,0 +1,261 @@
+{
+  "generated_utc": "2026-12-07T09:18:43.465756+00:00",
+  "primary_step_sizes": {
+    "rel_stress_step": 0.15,
+    "temp_step_K": 25.0
+  },
+  "literature_ranges": {
+    "n_stress_exponent": {
+      "range": [
+        5.5,
+        16.0
+      ],
+      "sources": [
+        {
+          "citation": "Kamaraj, Serin, Kolbe & Neuking (2003), Materialwissenschaft und Werkstofftechnik, DOI 10.1002/mawe.200390095",
+          "reported_range": [
+            5.5,
+            9.7
+          ],
+          "conditions": "CMSX-4 double-shear creep, 950-1100 C, 80-155 MPa: 'Norton plots yield power law stress exponents ranging from 5.5 to 9.7.'"
+        },
+        {
+          "citation": "Burger, Dlouhy, Yoshimi & Eggeler (2020), Materials Science and Engineering A, DOI 10.1016/j.msea.2020.139961",
+          "reported_range": [
+            14.0,
+            16.0
+          ],
+          "conditions": "Ni-base single crystal low-T/high-stress shear creep (750 C, 300 MPa): 'stress exponents ... were identified as 16 (MCSS [01-1](111)) and 14 (MCSS [11-2](111)).'"
+        }
+      ]
+    },
+    "q_app_kj_mol": {
+      "range": [
+        460.0,
+        690.0
+      ],
+      "sources": [
+        {
+          "citation": "Li, Tian, Fushun & Li (2011), Rare Metals, DOI 10.1007/s12598-011-0325-2",
+          "reported_range": [
+            465.0,
+            465.0
+          ],
+          "conditions": "9%W single-crystal Ni-base superalloy uniaxial creep (1040 C): 'the apparent creep activation energy is measured to be about 465 kJ/mol.'"
+        },
+        {
+          "citation": "Burger, Dlouhy, Yoshimi & Eggeler (2020), Materials Science and Engineering A, DOI 10.1016/j.msea.2020.139961",
+          "reported_range": [
+            460.0,
+            620.0
+          ],
+          "conditions": "Ni-base single crystal shear creep (750 C, 300 MPa): 'apparent activation energies were identified as ... 620 kJ/mol and ... 460 kJ/mol.'"
+        },
+        {
+          "citation": "Kamaraj, Serin, Kolbe & Neuking (2003), Materialwissenschaft und Werkstofftechnik, DOI 10.1002/mawe.200390095",
+          "reported_range": [
+            549.0,
+            690.0
+          ],
+          "conditions": "CMSX-4 creep (950-1100 C): 'apparent activation energies between 549 and 690 kJ/mol were found.'"
+        }
+      ]
+    }
+  },
+  "models": {
+    "xgb_unconstrained": {
+      "n_stress_exponent": {
+        "median": 0.4727212268071826,
+        "mean": 0.7761195562946466,
+        "q25": 0.033334926872548756,
+        "q75": 1.4865179877037928,
+        "min": -1.6926297202434475,
+        "max": 4.004684311553087,
+        "pct_within_cited_range": 0.0,
+        "pct_below_cited_range": 1.0,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.16710875331564987,
+        "outside_cited_range_flag": true
+      },
+      "q_app_kj_mol": {
+        "median": 90.82295490482404,
+        "mean": 113.5361635950037,
+        "q25": 44.3685619640086,
+        "q75": 154.1887341304892,
+        "min": -19.97094991533348,
+        "max": 445.3614861404746,
+        "pct_within_cited_range": 0.0,
+        "pct_below_cited_range": 1.0,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.042440318302387266,
+        "outside_cited_range_flag": true
+      }
+    },
+    "xgb_fixed_all_rules": {
+      "n_stress_exponent": {
+        "median": 0.916738638892458,
+        "mean": 1.177593739662908,
+        "q25": 0.36419519983236154,
+        "q75": 1.6829806618684122,
+        "min": -0.0,
+        "max": 4.12526394297647,
+        "pct_within_cited_range": 0.0,
+        "pct_below_cited_range": 1.0,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.03183023872679045,
+        "outside_cited_range_flag": true
+      },
+      "q_app_kj_mol": {
+        "median": 105.27679981551496,
+        "mean": 132.96915323914936,
+        "q25": 38.81841555911748,
+        "q75": 186.80044871431426,
+        "min": -0.0,
+        "max": 439.2278827539721,
+        "pct_within_cited_range": 0.0,
+        "pct_below_cited_range": 1.0,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.01856763925729443,
+        "outside_cited_range_flag": true
+      }
+    },
+    "LarsonMiller_Comp": {
+      "n_stress_exponent": {
+        "median": 4.461030134898639,
+        "mean": 4.57415166808361,
+        "q25": 3.8802332802936386,
+        "q75": 5.3770673299517355,
+        "min": 3.0047895570019434,
+        "max": 6.757078949827585,
+        "pct_within_cited_range": 0.2413793103448276,
+        "pct_below_cited_range": 0.7586206896551724,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.0,
+        "outside_cited_range_flag": true
+      },
+      "q_app_kj_mol": {
+        "median": 384.8687713109394,
+        "mean": 379.7033881232118,
+        "q25": 355.0985916384666,
+        "q75": 404.89417311914485,
+        "min": 306.32981310703144,
+        "max": 450.7748290110011,
+        "pct_within_cited_range": 0.0,
+        "pct_below_cited_range": 1.0,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.0,
+        "outside_cited_range_flag": true
+      }
+    },
+    "GaussianProcess": {
+      "n_stress_exponent": {
+        "median": 2.627028983208352,
+        "mean": 2.979930068175569,
+        "q25": 1.7883006134611243,
+        "q75": 3.9780525781790566,
+        "min": 0.6670774638396917,
+        "max": 8.04307617913295,
+        "pct_within_cited_range": 0.058355437665782495,
+        "pct_below_cited_range": 0.9416445623342176,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.0,
+        "outside_cited_range_flag": true
+      },
+      "q_app_kj_mol": {
+        "median": 271.8133590266304,
+        "mean": 266.6061190763032,
+        "q25": 246.80903626171636,
+        "q75": 293.7300347212593,
+        "min": 54.698245416754105,
+        "max": 390.8386352501871,
+        "pct_within_cited_range": 0.0,
+        "pct_below_cited_range": 1.0,
+        "pct_above_cited_range": 0.0,
+        "pct_non_positive_or_flat": 0.0,
+        "outside_cited_range_flag": true
+      }
+    }
+  },
+  "step_size_sensitivity": {
+    "xgb_unconstrained": {
+      "dS_5pct_dT_10K": {
+        "n_median": 0.08308451800722036,
+        "n_pct_flat": 0.44562334217506633,
+        "q_median_kj_mol": 35.69553061750886,
+        "q_pct_flat": 0.3129973474801061
+      },
+      "dS_15pct_dT_25K": {
+        "n_median": 0.4727212268071826,
+        "n_pct_flat": 0.16710875331564987,
+        "q_median_kj_mol": 90.82295490482404,
+        "q_pct_flat": 0.042440318302387266
+      },
+      "dS_25pct_dT_50K": {
+        "n_median": 0.24966440181701835,
+        "n_pct_flat": 0.1724137931034483,
+        "q_median_kj_mol": 82.75054653349899,
+        "q_pct_flat": 0.08488063660477453
+      }
+    },
+    "xgb_fixed_all_rules": {
+      "dS_5pct_dT_10K": {
+        "n_median": 0.6378260274904465,
+        "n_pct_flat": 0.1962864721485411,
+        "q_median_kj_mol": 49.90360334585922,
+        "q_pct_flat": 0.32360742705570295
+      },
+      "dS_15pct_dT_25K": {
+        "n_median": 0.916738638892458,
+        "n_pct_flat": 0.03183023872679045,
+        "q_median_kj_mol": 105.27679981551496,
+        "q_pct_flat": 0.01856763925729443
+      },
+      "dS_25pct_dT_50K": {
+        "n_median": 0.7229534726077539,
+        "n_pct_flat": 0.015915119363395226,
+        "q_median_kj_mol": 102.69689142492481,
+        "q_pct_flat": 0.0
+      }
+    },
+    "LarsonMiller_Comp": {
+      "dS_5pct_dT_10K": {
+        "n_median": 4.469266958673894,
+        "n_pct_flat": 0.0,
+        "q_median_kj_mol": 384.86877131094127,
+        "q_pct_flat": 0.0
+      },
+      "dS_15pct_dT_25K": {
+        "n_median": 4.461030134898639,
+        "n_pct_flat": 0.0,
+        "q_median_kj_mol": 384.8687713109394,
+        "q_pct_flat": 0.0
+      },
+      "dS_25pct_dT_50K": {
+        "n_median": 4.444038451074629,
+        "n_pct_flat": 0.0,
+        "q_median_kj_mol": 384.86877131093803,
+        "q_pct_flat": 0.0
+      }
+    },
+    "GaussianProcess": {
+      "dS_5pct_dT_10K": {
+        "n_median": 2.645554839526742,
+        "n_pct_flat": 0.0,
+        "q_median_kj_mol": 271.96820789071836,
+        "q_pct_flat": 0.0
+      },
+      "dS_15pct_dT_25K": {
+        "n_median": 2.627028983208352,
+        "n_pct_flat": 0.0,
+        "q_median_kj_mol": 271.8133590266304,
+        "q_pct_flat": 0.0
+      },
+      "dS_25pct_dT_50K": {
+        "n_median": 2.5894197995143133,
+        "n_pct_flat": 0.0,
+        "q_median_kj_mol": 271.2611832715635,
+        "q_pct_flat": 0.0
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ rules:
       venue: "Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep)"
       pages: "121-216 (Sec. 3.3.1 starts pp. 170-171)"
       doi: "10.1017/CBO9780511541285"
-      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled."
+      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled — pending user confirmation via library."
 
   - feature: stress_MPa
     direction: -1
@@ -43,7 +43,7 @@ rules:
       venue: "Cambridge University Press (Ch. 3: Single-crystal superalloys for blade applications, Sec. 3.3.1: Performance in creep)"
       pages: "121-216 (Sec. 3.3.1 starts pp. 170-171)"
       doi: "10.1017/CBO9780511541285"
-      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled."
+      evidence_note: "Chapter 3 and Section 3.3.1 TOC/publisher metadata verified publicly; book full text is paywalled — pending user confirmation via library."
 
   - feature: Re
     direction: 1

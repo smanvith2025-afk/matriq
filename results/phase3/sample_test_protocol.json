@@ -1,0 +1,73 @@
+{
+  "generated_utc": "2026-12-07T09:18:43.607441+00:00",
+  "standard_references": [
+    "ASTM E139 \u2014 Standard Test Methods for Conducting Creep, Creep-Rupture, and Stress-Rupture Tests of Metallic Materials",
+    "ISO 204 \u2014 Metallic materials \u2014 Uniaxial creep testing in tension \u2014 Method of test"
+  ],
+  "lab_verification_warning": "DRAFT ONLY: Confirm the latest active editions of ASTM E139 and ISO 204, specimen geometry, thermocouple calibration tolerances, and extensometry setup with your accredited testing laboratory before execution.",
+  "alloy": {
+    "name": "Liu2020_Row_116",
+    "composition_wt": {
+      "Al": 6.5,
+      "B": 0.004,
+      "C": 0.05,
+      "Co": 10.0,
+      "Cr": 5.0,
+      "Hf": 0.15,
+      "Mo": 1.5,
+      "Ni": 61.781,
+      "Re": 4.0,
+      "Ta": 7.0,
+      "W": 4.0,
+      "Y": 0.015
+    },
+    "ood_status": {
+      "is_ood": false,
+      "knn3_distance": 1.1281,
+      "threshold_p95": 4.0683
+    }
+  },
+  "design_basis": {
+    "repeat_scatter_sd_log10": 0.1941,
+    "conformal_90pct_factor": 3.54
+  },
+  "test_matrix": [
+    {
+      "condition_id": "C1_blade_critical",
+      "temperature_C": 977.2,
+      "stress_MPa": 162.9,
+      "predicted_life_h": 180.3,
+      "conformal_90pct_window_h": [
+        50.9,
+        638.6
+      ],
+      "recommended_replicates": 2,
+      "rationale": "Emergent critical section from 1D rotating-blade reduced-order profile."
+    },
+    {
+      "condition_id": "C2_high_stress_accelerated",
+      "temperature_C": 977.2,
+      "stress_MPa": 195.5,
+      "predicted_life_h": null,
+      "conformal_90pct_window_h": null,
+      "recommended_replicates": 2,
+      "rationale": "+20% stress check to measure local Norton stress exponent n and validate power-law slope."
+    },
+    {
+      "condition_id": "C3_elevated_temp_screen",
+      "temperature_C": 1007.2,
+      "stress_MPa": 162.9,
+      "predicted_life_h": null,
+      "conformal_90pct_window_h": null,
+      "recommended_replicates": 2,
+      "rationale": "+30 C check to estimate apparent activation energy Q_app and gamma-prime rafting stability."
+    }
+  ],
+  "model_blind_spots": [
+    "Casting microporosity and interdendritic shrinkage voids (model trained on nominal composition only).",
+    "Solution & multi-step aging heat-treatment schedule (Phase 1 ablation showed HT adds +0.067 R2; unmodeled HT variants exhibit 1.90x pooled scatter).",
+    "Crystal misorientation off [001] beyond +/-5 deg and secondary [010]/[110] orientation effects.",
+    "High-temperature oxidation, hot corrosion, and thin-wall thickness debit in hollow turbine airfoils.",
+    "Long-term (>5,000 h) microstructural instability and brittle TCP phase precipitation."
+  ]
+}

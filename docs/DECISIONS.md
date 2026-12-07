@@ -92,5 +92,25 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 - **Why:** Empirically honest evaluation showed per-row sweep/SHAP-sign flags do not selectively detect large errors.
 - **Effect:** Trust Report separates model-level audit checks from per-prediction trust signals, and Phase 4's digital twin verdict will be designed around ground truth, conformal intervals, and OOD flags.
 
+---
+
+## Phase 3 — Reduced-Order Physics, Physics Audit, Error Budget, & Protocol
+
+### D3.1 — Coupled Kachanov–Rabotnov Calibration & Non-Validation Framing
+- **What:** Implemented a 3-stage creep ODE (`simulate_creep_curve` via `solve_ivp` RK45) whose Monkman–Grant minimum rate $\dot{\varepsilon}_{\min}$ is calibrated analytically to hit $\omega \to 1$ at the ML model's predicted rupture life $t_r$, and placed an explicit non-validation disclaimer before equations/results in `docs/PHYSICS.md` and JSON outputs.
+- **Why:** Ensures finite rupture strain ($\varepsilon_f = 15\%$, $\lambda = 3.167$) and makes clear that calibrated curves illustrate mechanical implications rather than independently validating ML predictions.
+- **Effect:** Relative calibration error $< 10^{-8}$ (`110.11 h` simulated vs `110.11 h` target on demo alloy).
+
+### D3.2 — Primary Literature Benchmarks & Honest Flagging in Physics Audit
+- **What:** Benchmarked finite-difference $n_{\text{ML}}$ and $Q_{\text{app,ML}}$ against verified OpenAlex/CrossRef abstracts: Kamaraj et al. (2003, `10.1002/mawe.200390095`, `n = 5.5–9.7`, `Q_app = 549–690 kJ/mol`), Bürger et al. (2020, `10.1016/j.msea.2020.139961`, `n = 14–16`, `Q_app = 460–620 kJ/mol`), and Li et al. (2011, `10.1007/s12598-011-0325-2`, `Q_app ≈ 465 kJ/mol`).
+- **Why:** Avoids guessing textbook values and exposes tree-model step-function flatness + cross-alloy $T/\sigma$ confounding honestly.
+- **Effect:** All 4 evaluated ML models are explicitly flagged `outside_cited_range_flag: True` (`xgb_fixed_all_rules`: `n = 0.92`, `Q_app = 105.3 kJ/mol`; `LarsonMiller_Comp`: `n = 4.46`, `Q_app = 384.9 kJ/mol`).
+
+### D3.3 — Dual ML + Physics-Proxy Sensitivity in Error Budget
+- **What:** Reported both ML-perturbed SD and reduced-order physics-proxy SD ($n=8.0$, $Q=500\text{ kJ/mol}$) for $\pm 3\text{ °C}$ and $\pm 1\%$ stress errors, plus an explicit reduced-order $\cos(\theta)^{-2}$ misalignment proxy.
+- **Why:** Piecewise-constant XGBoost splits dampen small $\pm 1\%$ stress perturbations (`0.0122` ML SD vs `0.0349` physics SD), so reporting only ML perturbations would understate load sensitivity.
+- **Effect:** Ranked budget clearly shows epistemic (`0.3099`), unmodeled HT (`0.2791`), and repeat scatter (`0.1941`) dominate measurement errors (`0.035–0.087`).
+
+
 
 

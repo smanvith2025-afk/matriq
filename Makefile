@@ -1,6 +1,6 @@
 PYTHON := .venv\Scripts\python.exe
 
-.PHONY: acquire parse merge audit phase0 phase1 test all
+.PHONY: acquire parse merge audit phase0 phase1 phase2 phase3 test all
 
 acquire:
 	$(PYTHON) -m matriq.data.acquire
@@ -33,8 +33,11 @@ phase2:
 	$(PYTHON) -m matriq.cli splits-report --data data/processed/headline_creep.csv --out-json results/phase2/splits_report.json
 	$(PYTHON) -m matriq.cli fix --data data/processed/headline_creep.csv --rules rules/nickel_creep.yaml --from-precomputed results/phase1 --out-dir results/phase2
 
+phase3:
+	$(PYTHON) -m matriq.physics.run_phase3
+
 test:
 	$(PYTHON) -m pytest -v
 
-# Full reproduction pipeline (expanded in Phases 3-5)
-all: phase0 phase1 phase2 test
+# Full reproduction pipeline (expanded in Phases 4-5)
+all: phase0 phase1 phase2 phase3 test
