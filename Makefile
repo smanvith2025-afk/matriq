@@ -29,8 +29,12 @@ phase0: parse merge audit
 phase1:
 	$(PYTHON) -m matriq.models.run_phase1
 
+phase2:
+	$(PYTHON) -m matriq.cli splits-report --data data/processed/headline_creep.csv --out-json results/phase2/splits_report.json
+	$(PYTHON) -m matriq.cli fix --data data/processed/headline_creep.csv --rules rules/nickel_creep.yaml --from-precomputed results/phase1 --out-dir results/phase2
+
 test:
 	$(PYTHON) -m pytest -v
 
-# Full reproduction pipeline (expanded in Phases 2-5)
-all: phase0 phase1 test
+# Full reproduction pipeline (expanded in Phases 3-5)
+all: phase0 phase1 phase2 test
