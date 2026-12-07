@@ -1,6 +1,6 @@
 PYTHON := .venv\Scripts\python.exe
 
-.PHONY: acquire parse merge audit test phase0 all
+.PHONY: acquire parse merge audit phase0 phase1 test all
 
 acquire:
 	$(PYTHON) -m matriq.data.acquire
@@ -24,10 +24,13 @@ audit:
 	$(PYTHON) -m matriq.data.audit_raw
 	$(PYTHON) -m matriq.data.prepare_headline
 
+phase0: parse merge audit
+
+phase1:
+	$(PYTHON) -m matriq.models.run_phase1
+
 test:
 	$(PYTHON) -m pytest -v
 
-phase0: parse merge audit test
-
-# Full reproduction pipeline (expanded in Phases 1-5)
-all: phase0
+# Full reproduction pipeline (expanded in Phases 2-5)
+all: phase0 phase1 test

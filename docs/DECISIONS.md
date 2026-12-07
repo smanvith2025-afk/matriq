@@ -49,3 +49,28 @@ Every engineering choice, data cleaning rule, or extension beyond the base promp
 - **Why:** Prevents unit errors, corrupted compositions, and interpolated datasheet curves from distorting headline ML metrics, while quantifying the irreducible scatter limit imposed by repeat tests and unmodeled heat-treatment variations.
 - **Effect:** Headline dataset has **`377` rows across `139` distinct alloys** (`18` active non-zero elements + `T` + `stress`), with an irreducible core-input RMSE floor of `0.0733` $\log_{10}\text{h}$ ($R^2_{\max} = 0.9824$) when heat-treatment variants share identical core inputs.
 
+---
+
+## Phase 1 — Core Science Decisions
+
+### D1.1 — Active Core Feature Set (`20` features) & Unregularized OLS vs Ridge
+- **What:** Used the `18` active non-zero elements in `headline_creep.csv` + `temperature_C` + `stress_MPa` (`Fe, Mn, V` are strictly zero in headline and omitted), and evaluated both unregularized `LinearRegression` and `Ridge` (inner-CV tuned `alpha`).
+- **Why:** Zero-variance columns carry no signal, and exact composition sum closure ($\sum \text{wt}\% = 100\%$) plus rare trace elements (`Zr, Ir, Si, Y`) caused unregularized OLS `LinearRegression` to blow up under alloy-grouped CV ($R^2 = -202.8$, `RMSE = 2.840`).
+- **Effect:** `Ridge` stabilizes linear baseline generalization to $R^2 = 0.386$ (`RMSE = 0.407`, `63.3%` within 2×), while OLS instability is documented transparently.
+
+### D1.2 — Connected `(source_citation, alloy_id)` Supergroups for Source-Grouped CV
+- **What:** Built connected components linking `alloy_id` and `source_citation` (`23` supergroups across `27` sources and `139` alloys, since `8` alloys span multiple citations) before running 5-fold × 10-repeat source-grouped CV.
+- **Why:** Splitting purely on `source_citation` without merging multi-source alloys would leak those `8` alloys across train and test.
+- **Effect:** Guaranteed zero alloy AND zero source leakage on every source-grouped fold.
+
+### D1.3 — `tree_method="exact"`, Compact Nested Grid, & Fold Hyperparameter Reuse
+- **What:** Used `tree_method="exact"` with `n_jobs=4` and a 6-config inner 3-fold `GroupKFold` grid (`max_depth in {3,4,5}`, `n_estimators in {150,250}`, `lr=0.05`, `min_child_weight=3`) for XGBoost, and a 4-config grid (`max_depth in {8, None}`, `min_samples_leaf in {1, 3}`) for Random Forest, reusing per-fold tuned XGBoost hyperparameters in `shap_audit.py` and `conformal.py`.
+- **Why:** On ~300 training rows, `exact` + `n_jobs=4` was ~5× faster than `hist` + `n_jobs=1`, keeping full 5×10 nested CV + SHAP + conformal calibration under ~10 minutes without compromising nested-CV hygiene.
+- **Effect:** Deterministic, zero-leakage nested CV across all 50 folds.
+
+### D1.4 — Both `failed_only` (`Mo`) and `all_rules` (6 rules) Monotone Fixes + Nadeau–Bengio Test
+- **What:** Evaluated both constraining only the SHAP-failed rule (`Mo: +1`) and constraining all 6 audited rules (`T:-1, stress:-1, Re:+1, W:+1, Ta:+1, Mo:+1`), compared via Nadeau & Bengio (2003) corrected resampled $t$-tests ($df=49$).
+- **Why:** Although only `Mo` failed observational SHAP consistency (`-0.817`), the other 5 unconstrained features still exhibited `12.6%–23.4%` wrong-direction ceteris-paribus perturbation moves.
+- **Effect:** `xgb_fixed_all_rules` eliminates all ceteris-paribus violations (`0.0%` across all 6 rules) and improves mean alloy-grouped accuracy ($R^2: 0.647 \to 0.665$, `RMSE: 0.317 -> 0.310`, statistically indistinguishable from unconstrained at $p = 0.443$, i.e. zero accuracy penalty for physical consistency).
+
+

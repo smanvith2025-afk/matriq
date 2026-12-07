@@ -1,0 +1,204 @@
+{
+  "generated_utc": "2026-12-07T07:50:28.525500+00:00",
+  "conformal": {
+    "xgb_unconstrained": {
+      "nominal_80pct": {
+        "empirical_coverage": 0.8177718832891246,
+        "mean_width_log10": 0.7633753692601966,
+        "mean_half_width_log10": 0.3816876846300983,
+        "mean_factor_half_width": 2.4081730098468452,
+        "per_generation": {
+          "Gen 1 (Re = 0, Ru = 0)": {
+            "n_evals": 1050,
+            "coverage": 0.7047619047619048,
+            "mean_width_log10": 0.7574589856528695
+          },
+          "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": {
+            "n_evals": 1530,
+            "coverage": 0.8686274509803922,
+            "mean_width_log10": 0.7641995999464068
+          },
+          "Gen 3 (Re > 4 wt%, Ru = 0)": {
+            "n_evals": 830,
+            "coverage": 0.880722891566265,
+            "mean_width_log10": 0.7706819504232612
+          },
+          "Gen 4+ (Ru > 0)": {
+            "n_evals": 360,
+            "coverage": 0.7861111111111111,
+            "mean_width_log10": 0.7602827789058858
+          }
+        }
+      },
+      "nominal_90pct": {
+        "empirical_coverage": 0.906631299734748,
+        "mean_width_log10": 1.1336352452751157,
+        "mean_half_width_log10": 0.5668176226375579,
+        "mean_factor_half_width": 3.6882268287012687,
+        "per_generation": {
+          "Gen 1 (Re = 0, Ru = 0)": {
+            "n_evals": 1050,
+            "coverage": 0.8171428571428572,
+            "mean_width_log10": 1.126988556104551
+          },
+          "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": {
+            "n_evals": 1530,
+            "coverage": 0.9411764705882353,
+            "mean_width_log10": 1.1309107550678112
+          },
+          "Gen 3 (Re > 4 wt%, Ru = 0)": {
+            "n_evals": 830,
+            "coverage": 0.9662650602409638,
+            "mean_width_log10": 1.149867879555651
+          },
+          "Gen 4+ (Ru > 0)": {
+            "n_evals": 360,
+            "coverage": 0.8833333333333333,
+            "mean_width_log10": 1.1271752652568503
+          }
+        }
+      }
+    },
+    "xgb_fixed_all_rules": {
+      "nominal_80pct": {
+        "empirical_coverage": 0.8175066312997348,
+        "mean_width_log10": 0.7452419560347581,
+        "mean_half_width_log10": 0.37262097801737903,
+        "mean_factor_half_width": 2.35841907082306,
+        "per_generation": {
+          "Gen 1 (Re = 0, Ru = 0)": {
+            "n_evals": 1050,
+            "coverage": 0.6895238095238095,
+            "mean_width_log10": 0.7440046309784313
+          },
+          "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": {
+            "n_evals": 1530,
+            "coverage": 0.8699346405228758,
+            "mean_width_log10": 0.744751435732824
+          },
+          "Gen 3 (Re > 4 wt%, Ru = 0)": {
+            "n_evals": 830,
+            "coverage": 0.8951807228915662,
+            "mean_width_log10": 0.7502489252159228
+          },
+          "Gen 4+ (Ru > 0)": {
+            "n_evals": 360,
+            "coverage": 0.7888888888888889,
+            "mean_width_log10": 0.7393916864534686
+          }
+        }
+      },
+      "nominal_90pct": {
+        "empirical_coverage": 0.9076923076923077,
+        "mean_width_log10": 1.0982400691830843,
+        "mean_half_width_log10": 0.5491200345915421,
+        "mean_factor_half_width": 3.5409519588179075,
+        "per_generation": {
+          "Gen 1 (Re = 0, Ru = 0)": {
+            "n_evals": 1050,
+            "coverage": 0.8180952380952381,
+            "mean_width_log10": 1.0940282083535364
+          },
+          "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": {
+            "n_evals": 1530,
+            "coverage": 0.9411764705882353,
+            "mean_width_log10": 1.098083960745481
+          },
+          "Gen 3 (Re > 4 wt%, Ru = 0)": {
+            "n_evals": 830,
+            "coverage": 0.9686746987951808,
+            "mean_width_log10": 1.1077253692769964
+          },
+          "Gen 4+ (Ru > 0)": {
+            "n_evals": 360,
+            "coverage": 0.8861111111111111,
+            "mean_width_log10": 1.0893192378014491
+          }
+        }
+      }
+    }
+  },
+  "quantile_xgb": {
+    "nominal_80pct": {
+      "empirical_coverage": 0.6570291777188328,
+      "mean_width_log10": 0.6465201646010502,
+      "mean_half_width_log10": 0.3232600823005251,
+      "mean_factor_half_width": 2.1050386892680315,
+      "per_generation": {
+        "Gen 1 (Re = 0, Ru = 0)": {
+          "n_evals": 1050,
+          "coverage": 0.6295238095238095,
+          "mean_width_log10": 0.787390071891603
+        },
+        "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": {
+          "n_evals": 1530,
+          "coverage": 0.6745098039215687,
+          "mean_width_log10": 0.5516178580670575
+        },
+        "Gen 3 (Re > 4 wt%, Ru = 0)": {
+          "n_evals": 830,
+          "coverage": 0.6385542168674698,
+          "mean_width_log10": 0.5812201683779797
+        },
+        "Gen 4+ (Ru > 0)": {
+          "n_evals": 360,
+          "coverage": 0.7055555555555556,
+          "mean_width_log10": 0.7895371735095977
+        }
+      }
+    },
+    "nominal_90pct": {
+      "empirical_coverage": 0.8220159151193634,
+      "mean_width_log10": 1.0101288931755552,
+      "mean_half_width_log10": 0.5050644465877776,
+      "mean_factor_half_width": 3.1993698409626807,
+      "per_generation": {
+        "Gen 1 (Re = 0, Ru = 0)": {
+          "n_evals": 1050,
+          "coverage": 0.7685714285714286,
+          "mean_width_log10": 1.1239829321134658
+        },
+        "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": {
+          "n_evals": 1530,
+          "coverage": 0.8398692810457516,
+          "mean_width_log10": 0.9347857796288783
+        },
+        "Gen 3 (Re > 4 wt%, Ru = 0)": {
+          "n_evals": 830,
+          "coverage": 0.8506024096385543,
+          "mean_width_log10": 0.9705202313790838
+        },
+        "Gen 4+ (Ru > 0)": {
+          "n_evals": 360,
+          "coverage": 0.8361111111111111,
+          "mean_width_log10": 1.0895828157663345
+        }
+      }
+    }
+  },
+  "ood_detection_knn3_p95": {
+    "n_evals": 3770,
+    "ood_flagged_evals": 180,
+    "ood_flagged_rate": 0.04774535809018567,
+    "ood_rate_by_generation": {
+      "Gen 1 (Re = 0, Ru = 0)": 0.11428571428571428,
+      "Gen 2 (0 < Re <= 4 wt%, Ru = 0)": 0.02483660130718954,
+      "Gen 3 (Re > 4 wt%, Ru = 0)": 0.010843373493975903,
+      "Gen 4+ (Ru > 0)": 0.03611111111111111
+    },
+    "in_domain_metrics_fixed_xgb": {
+      "r2": 0.6835819128472114,
+      "rmse": 0.3104906677594366,
+      "mae": 0.22389036133637152,
+      "within_2x": 0.7442896935933148,
+      "within_3x": 0.8816155988857939
+    },
+    "ood_metrics_fixed_xgb": {
+      "r2": 0.5125996557062434,
+      "rmse": 0.3790986253671951,
+      "mae": 0.26817985776138137,
+      "within_2x": 0.6888888888888889,
+      "within_3x": 0.8222222222222222
+    }
+  }
+}

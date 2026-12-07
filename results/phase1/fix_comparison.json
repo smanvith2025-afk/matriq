@@ -1,0 +1,962 @@
+{
+  "generated_utc": "2026-12-07T07:49:57.226485+00:00",
+  "xgb_fixed_failed_only": {
+    "constraints": {
+      "Mo": 1
+    },
+    "paired_fold_tests_nadeau_bengio": {
+      "r2": {
+        "before_mean": 0.6471906556494126,
+        "after_mean": 0.6507951713917468,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": 0.003604515742334149,
+        "std_diff": 0.035035574861274066,
+        "corrected_se": 0.01820501871963288,
+        "ci95_corrected": [
+          -0.032979839068114344,
+          0.04018887055278264
+        ],
+        "t_stat": 0.19799571743625413,
+        "p_value": 0.8438675558490579
+      },
+      "rmse": {
+        "before_mean": 0.31723646789206444,
+        "after_mean": 0.3155740866375969,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": -0.001662381254467521,
+        "std_diff": 0.015981840985425072,
+        "corrected_se": 0.008304408175572863,
+        "ci95_corrected": [
+          -0.018350714283112354,
+          0.015025951774177312
+        ],
+        "t_stat": -0.20018058112284984,
+        "p_value": 0.8421678658415147
+      },
+      "mae": {
+        "before_mean": 0.2270072231546204,
+        "after_mean": 0.22943174285248502,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": 0.002424519697864621,
+        "std_diff": 0.013425778857263813,
+        "corrected_se": 0.006976239333589484,
+        "ci95_corrected": [
+          -0.011594758115203795,
+          0.01644379751093304
+        ],
+        "t_stat": 0.3475396387550731,
+        "p_value": 0.7296743994347166
+      },
+      "within_2x": {
+        "before_mean": 0.7439294228888076,
+        "after_mean": 0.7325476696519715,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": -0.011381753236836151,
+        "std_diff": 0.033983064555354034,
+        "corrected_se": 0.017658118322029872,
+        "ci95_corrected": [
+          -0.0468670705510855,
+          0.024103564077413202
+        ],
+        "t_stat": -0.6445620665389092,
+        "p_value": 0.5222172692575373
+      },
+      "within_3x": {
+        "before_mean": 0.8763210214959795,
+        "after_mean": 0.8803536554998463,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": 0.004032634003866879,
+        "std_diff": 0.026138580484779753,
+        "corrected_se": 0.01358200483121006,
+        "ci95_corrected": [
+          -0.023261426575502557,
+          0.031326694583236316
+        ],
+        "t_stat": 0.2969100699036933,
+        "p_value": 0.767790168245591
+      }
+    },
+    "per_alloy_comparison": {
+      "distinct_alloys": 139,
+      "closer_count": 61,
+      "worse_count": 76,
+      "tied_count": 2,
+      "closer_fraction": 0.43884892086330934,
+      "worse_fraction": 0.5467625899280576,
+      "median_delta_mae": 0.003027907013892994,
+      "top_5_improved_alloys": [
+        {
+          "alloy_id": 6,
+          "alloy_name": "Liu2020_Row_10",
+          "n_tests": 3,
+          "mae_before": 0.4565064842852466,
+          "mae_after": 0.26747888876522724,
+          "delta_mae": -0.18902759552001935
+        },
+        {
+          "alloy_id": 111,
+          "alloy_name": "TMS-63",
+          "n_tests": 1,
+          "mae_before": 1.0997430310795893,
+          "mae_after": 0.9354936347554315,
+          "delta_mae": -0.1642493963241578
+        },
+        {
+          "alloy_id": 49,
+          "alloy_name": "Liu2020_Row_132",
+          "n_tests": 1,
+          "mae_before": 0.203393627660593,
+          "mae_after": 0.06803631927283638,
+          "delta_mae": -0.13535730838775661
+        },
+        {
+          "alloy_id": 143,
+          "alloy_name": "ERBO/15-Mo-C",
+          "n_tests": 2,
+          "mae_before": 0.5442078680391088,
+          "mae_after": 0.4098647088403481,
+          "delta_mae": -0.13434315919876072
+        },
+        {
+          "alloy_id": 140,
+          "alloy_name": "TMS-162",
+          "n_tests": 3,
+          "mae_before": 0.4833737849287125,
+          "mae_after": 0.3704991896045143,
+          "delta_mae": -0.11287459532419825
+        }
+      ],
+      "top_5_degraded_alloys": [
+        {
+          "alloy_id": 146,
+          "alloy_name": "MC645",
+          "n_tests": 3,
+          "mae_before": 0.0920047954914498,
+          "mae_after": 0.17905315122977203,
+          "delta_mae": 0.08704835573832223
+        },
+        {
+          "alloy_id": 109,
+          "alloy_name": "Liu2020_Row_240",
+          "n_tests": 2,
+          "mae_before": 0.2680196296553552,
+          "mae_after": 0.354600192246908,
+          "delta_mae": 0.08658056259155278
+        },
+        {
+          "alloy_id": 1,
+          "alloy_name": "Liu2020_Row_2",
+          "n_tests": 4,
+          "mae_before": 0.1407163856179266,
+          "mae_after": 0.21840741910047823,
+          "delta_mae": 0.07769103348255163
+        },
+        {
+          "alloy_id": 117,
+          "alloy_name": "MC534",
+          "n_tests": 4,
+          "mae_before": 0.3685827990737199,
+          "mae_after": 0.4448131223883867,
+          "delta_mae": 0.07623032331466684
+        },
+        {
+          "alloy_id": 85,
+          "alloy_name": "Liu2020_Row_185",
+          "n_tests": 1,
+          "mae_before": 0.5726763092986875,
+          "mae_after": 0.6420779549590878,
+          "delta_mae": 0.0694016456604003
+        }
+      ]
+    },
+    "fold_best_params": [
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      }
+    ]
+  },
+  "xgb_fixed_all_rules": {
+    "constraints": {
+      "temperature_C": -1,
+      "stress_MPa": -1,
+      "Re": 1,
+      "W": 1,
+      "Ta": 1,
+      "Mo": 1
+    },
+    "paired_fold_tests_nadeau_bengio": {
+      "r2": {
+        "before_mean": 0.6471906556494126,
+        "after_mean": 0.665031156325734,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": 0.017840500676321397,
+        "std_diff": 0.044421131945214305,
+        "corrected_se": 0.023081897237649626,
+        "ci95_corrected": [
+          -0.028544308438421095,
+          0.06422530979106389
+        ],
+        "t_stat": 0.7729217617008182,
+        "p_value": 0.4432812750609578
+      },
+      "rmse": {
+        "before_mean": 0.31723646789206444,
+        "after_mean": 0.3098866925033981,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": -0.007349775388666349,
+        "std_diff": 0.019335319079615366,
+        "corrected_se": 0.010046926507934916,
+        "ci95_corrected": [
+          -0.0275398301082697,
+          0.012840279330937003
+        ],
+        "t_stat": -0.7315446552596562,
+        "p_value": 0.4679308160599228
+      },
+      "mae": {
+        "before_mean": 0.2270072231546204,
+        "after_mean": 0.2260421940690104,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": -0.0009650290856099836,
+        "std_diff": 0.015310358315166767,
+        "corrected_se": 0.007955495545186044,
+        "ci95_corrected": [
+          -0.01695219593230784,
+          0.015022137761087871
+        ],
+        "t_stat": -0.1213034537105527,
+        "p_value": 0.903946771022108
+      },
+      "within_2x": {
+        "before_mean": 0.7439294228888076,
+        "after_mean": 0.7416072729799957,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": -0.0023221499088117658,
+        "std_diff": 0.04357442313884947,
+        "corrected_se": 0.02264193443609766,
+        "ci95_corrected": [
+          -0.04782282067229742,
+          0.04317852085467389
+        ],
+        "t_stat": -0.10255969583188973,
+        "p_value": 0.9187310094774319
+      },
+      "within_3x": {
+        "before_mean": 0.8763210214959795,
+        "after_mean": 0.8787042110079362,
+        "k_folds": 50,
+        "df": 49,
+        "mean_diff": 0.0023831895119566272,
+        "std_diff": 0.029350047222089913,
+        "corrected_se": 0.015250731897961655,
+        "ci95_corrected": [
+          -0.028264303658284126,
+          0.03303068268219738
+        ],
+        "t_stat": 0.15626722231443554,
+        "p_value": 0.8764644448879642
+      }
+    },
+    "per_alloy_comparison": {
+      "distinct_alloys": 139,
+      "closer_count": 65,
+      "worse_count": 71,
+      "tied_count": 3,
+      "closer_fraction": 0.4676258992805755,
+      "worse_fraction": 0.5107913669064749,
+      "median_delta_mae": 0.0003084619839986598,
+      "top_5_improved_alloys": [
+        {
+          "alloy_id": 111,
+          "alloy_name": "TMS-63",
+          "n_tests": 1,
+          "mae_before": 1.0997430310795893,
+          "mae_after": 0.8284864888737786,
+          "delta_mae": -0.27125654220581064
+        },
+        {
+          "alloy_id": 6,
+          "alloy_name": "Liu2020_Row_10",
+          "n_tests": 3,
+          "mae_before": 0.4565064842852466,
+          "mae_after": 0.28599277092541414,
+          "delta_mae": -0.17051371335983245
+        },
+        {
+          "alloy_id": 49,
+          "alloy_name": "Liu2020_Row_132",
+          "n_tests": 1,
+          "mae_before": 0.203393627660593,
+          "mae_after": 0.06654703761847847,
+          "delta_mae": -0.13684659004211452
+        },
+        {
+          "alloy_id": 143,
+          "alloy_name": "ERBO/15-Mo-C",
+          "n_tests": 2,
+          "mae_before": 0.5442078680391088,
+          "mae_after": 0.4280793280000462,
+          "delta_mae": -0.11612854003906259
+        },
+        {
+          "alloy_id": 140,
+          "alloy_name": "TMS-162",
+          "n_tests": 3,
+          "mae_before": 0.4833737849287125,
+          "mae_after": 0.3866225162239805,
+          "delta_mae": -0.09675126870473205
+        }
+      ],
+      "top_5_degraded_alloys": [
+        {
+          "alloy_id": 125,
+          "alloy_name": "IN939",
+          "n_tests": 1,
+          "mae_before": 0.1383861977416463,
+          "mae_after": 0.3153876382667018,
+          "delta_mae": 0.1770014405250555
+        },
+        {
+          "alloy_id": 109,
+          "alloy_name": "Liu2020_Row_240",
+          "n_tests": 2,
+          "mae_before": 0.2680196296553552,
+          "mae_after": 0.42969719284581553,
+          "delta_mae": 0.16167756319046034
+        },
+        {
+          "alloy_id": 85,
+          "alloy_name": "Liu2020_Row_185",
+          "n_tests": 1,
+          "mae_before": 0.5726763092986875,
+          "mae_after": 0.7229490959159666,
+          "delta_mae": 0.15027278661727905
+        },
+        {
+          "alloy_id": 146,
+          "alloy_name": "MC645",
+          "n_tests": 3,
+          "mae_before": 0.0920047954914498,
+          "mae_after": 0.22984758577719622,
+          "delta_mae": 0.13784279028574642
+        },
+        {
+          "alloy_id": 117,
+          "alloy_name": "MC534",
+          "n_tests": 4,
+          "mae_before": 0.3685827990737199,
+          "mae_after": 0.4978869994845629,
+          "delta_mae": 0.129304200410843
+        }
+      ]
+    },
+    "fold_best_params": [
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 150,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 4,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      },
+      {
+        "max_depth": 5,
+        "learning_rate": 0.05,
+        "n_estimators": 250,
+        "min_child_weight": 3
+      }
+    ]
+  }
+}
